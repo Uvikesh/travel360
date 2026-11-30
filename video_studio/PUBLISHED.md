@@ -20,3 +20,4 @@
 | 16 | 2026-11-27 | भारत के 7 सबसे शानदार किले | `episodes/ep16_shandar_kile.json` | `output/ep16_shandar_kile/ep16_shandar_kile.mp4` |
 | 17 | 2026-11-27 | भारत की 6 अद्भुत गुफाएँ | `episodes/ep17_adbhut_gufaen.json` | `output/ep17_adbhut_gufaen/ep17_adbhut_gufaen.mp4` |
 | 18 | 2026-11-30 | भारत के 7 बेहतरीन जंगल सफ़ारी नेशनल पार्क | `episodes/ep18_jungle_safari.json` | `output/ep18_jungle_safari/ep18_jungle_safari.mp4` |
+| 19 | 2026-11-30 | भारत की 7 सबसे खूबसूरत घाटियाँ | `episodes/ep19_khoobsurat_ghatiyan.json` | `output/ep19_khoobsurat_ghatiyan/ep19_khoobsurat_ghatiyan.mp4` |
