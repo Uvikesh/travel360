@@ -1732,5 +1732,47 @@
   "page": "https://commons.wikimedia.org/wiki/File:Mawsmai_cave.jpg",
   "license": "CC0",
   "artist": "Wann Majaw"
+ },
+ "park_corbett.png": {
+  "title": "File:Elephants Grass Sal Dhikala Corbett Reserve Dec2019 R16 02266.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Elephants_Grass_Sal_Dhikala_Corbett_Reserve_Dec2019_R16_02266.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Timothy Gonsalves"
+ },
+ "park_ranth.png": {
+  "title": "File:The Powerful Yawn of a Bengal Tiger at Ranthambore national park.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:The_Powerful_Yawn_of_a_Bengal_Tiger_at_Ranthambore_national_park.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Rohit Sharma"
+ },
+ "park_gir.png": {
+  "title": "File:Asiatic Lion Royal Walk at Gir National Park, Gujrat, India.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Asiatic_Lion_Royal_Walk_at_Gir_National_Park,_Gujrat,_India.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Rohit Sharma"
+ },
+ "park_sundar.png": {
+  "title": "File:Tourist Boat in Sundarbans, West Bengal, India 03.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Tourist_Boat_in_Sundarbans,_West_Bengal,_India_03.jpg",
+  "license": "CC BY 4.0",
+  "artist": "Kingshuk Mondal"
+ },
+ "park_bandhav.png": {
+  "title": "File:Bengal tiger in Bandhavgarh National Park 02.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Bengal_tiger_in_Bandhavgarh_National_Park_02.jpg",
+  "license": "CC BY 4.0",
+  "artist": "Bernard Gagnon"
+ },
+ "park_periyar.png": {
+  "title": "File:Elephants in lake.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Elephants_in_lake.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Priyamurugesan2306"
+ },
+ "park_kanha.png": {
+  "title": "File:Sambar in Kanha National Park.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Sambar_in_Kanha_National_Park.jpg",
+  "license": "CC BY 4.0",
+  "artist": "Bernard Gagnon"
  }
 }
