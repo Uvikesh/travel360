@@ -1,0 +1,267 @@
+{
+ "title": "भारत की 7 सबसे खूबसूरत घाटियाँ",
+ "voice": "hi-IN-MadhurNeural",
+ "rate": "+22%",
+ "gap": 0.04,
+ "watermark": null,
+ "music": "synth",
+ "music_gain_db": -21,
+ "sticker_height": 470,
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "thumbnail": {
+  "lines": [
+   "भारत की 7",
+   "सबसे खूबसूरत",
+   "घाटियाँ"
+  ],
+  "colors": [
+   "white",
+   "yellow",
+   "white"
+  ],
+  "size": 124,
+  "pill": "दो फूलों की घाटियाँ!"
+ },
+ "tts": {
+  "engine": "gemini",
+  "voice": "Hali",
+  "models": [
+   "gemini-3.8-flash-tts"
+  ],
+  "model": "gemini-3.8-flash-tts",
+  "per_segment": false,
+  "style": "Read this in Hindi like a fun, energetic, excited Indian travel YouTuber talking to friends. Fast, punchy, smiling voice, with a short pause between paragraphs:"
+ },
+ "logo": "assets/brand/storyspark_logo.png",
+ "logo_size": 150,
+ "endcard": {
+  "title": "वीडियो पसंद आया?",
+  "buttons": [
+   [
+    "👍",
+    "लाइक"
+   ],
+   [
+    "🔁",
+    "शेयर"
+   ],
+   [
+    "🔔",
+    "सब्सक्राइब"
+   ]
+  ],
+  "ask": "अगली वीडियो किस पर बनाएँ?",
+  "ask2": "कमेंट करके बताओ"
+ },
+ "tail": 1.6,
+ "segments": [
+  {
+   "text": "भारत में एक नहीं, दो फूलों की घाटियाँ हैं! और दूसरी ऐसी जगह है, जहाँ आप सोच भी नहीं सकते। चलो देखते हैं भारत की सात सबसे खूबसूरत घाटियाँ।",
+   "beats": [
+    {
+     "camera": {
+      "fit": "india",
+      "pad": 1.1
+     },
+     "transition": "cut"
+    }
+   ]
+  },
+  {
+   "text": "पहली, उत्तराखंड की फूलों की घाटी। ऊँचे पहाड़ों के बीच, यहाँ के मैदान ऐसे फूलों से भरे रहते हैं, जो दुनिया में कहीं और नहीं मिलते।",
+   "beats": [
+    {
+     "camera": {
+      "point": [
+       79.6175,
+       30.73
+      ],
+      "span": 140
+     },
+     "transition": "clouds",
+     "show": {
+      "state": "ut",
+      "label": "फूलों की घाटी • उत्तराखंड",
+      "sticker": "valley_vof.png",
+      "lonlat": [
+       79.6175,
+       30.73
+      ],
+      "scale": 0.92
+     }
+    }
+   ]
+  },
+  {
+   "text": "और दूसरी फूलों की घाटी है लद्दाख की नुब्रा! इसके तिब्बती नाम डुमरा का मतलब ही है, फूलों की घाटी। पर यहाँ आपको रेत के टीले और ऊँट भी मिलेंगे!",
+   "beats": [
+    {
+     "camera": {
+      "point": [
+       77.7,
+       34.6
+      ],
+      "span": 140
+     },
+     "transition": "fly",
+     "show": {
+      "state": "la",
+      "label": "नुब्रा • डुमरा = फूलों की घाटी",
+      "sticker": "valley_nubra.png",
+      "lonlat": [
+       77.7,
+       34.6
+      ],
+      "scale": 0.92
+     }
+    }
+   ]
+  },
+  {
+   "text": "कश्मीर में पहलगाम के पास बेताब घाटी, हरे मैदान, बर्फ़ीले पहाड़, और बीच से बहती नदी।",
+   "beats": [
+    {
+     "camera": {
+      "point": [
+       75.364,
+       34.05
+      ],
+      "span": 140
+     },
+     "transition": "fly",
+     "show": {
+      "state": "jk",
+      "label": "बेताब घाटी • पहलगाम",
+      "sticker": "valley_betaab.png",
+      "lonlat": [
+       75.364,
+       34.05
+      ],
+      "scale": 0.92
+     }
+    }
+   ]
+  },
+  {
+   "text": "हिमाचल के किन्नौर में सांगला घाटी, तिब्बत की सीमा के पास, जो सर्दियों में पूरी बर्फ़ से ढक जाती है।",
+   "beats": [
+    {
+     "camera": {
+      "point": [
+       78.265,
+       31.426
+      ],
+      "span": 140
+     },
+     "transition": "fly",
+     "show": {
+      "state": "hp",
+      "label": "सांगला घाटी • किन्नौर",
+      "sticker": "valley_sangla.png",
+      "lonlat": [
+       78.265,
+       31.426
+      ],
+      "scale": 0.92
+     }
+    }
+   ]
+  },
+  {
+   "text": "अब नॉर्थ ईस्ट! अरुणाचल की ज़ीरो घाटी, अपातानी जनजाति का घर, जो यूनेस्को की संभावित धरोहरों की सूची में है। और नागालैंड-मणिपुर की सीमा पर दज़ुकोउ घाटी, जहाँ हरी लहराती पहाड़ियाँ और मौसमी जंगली फूल हैं।",
+   "beats": [
+    {
+     "camera": {
+      "point": [
+       93.9,
+       26.6
+      ],
+      "span": 230
+     },
+     "transition": "fly"
+    },
+    {
+     "at": "ज़ीरो",
+     "show": {
+      "state": "ar",
+      "label": "ज़ीरो • अपातानी",
+      "sticker": "valley_ziro.png",
+      "lonlat": [
+       93.816,
+       27.542
+      ],
+      "scale": 0.72,
+      "dx": -10,
+      "dy": -20
+     }
+    },
+    {
+     "at": "दज़ुकोउ",
+     "show": {
+      "state": "nl",
+      "label": "दज़ुकोउ घाटी",
+      "sticker": "valley_dzukou.png",
+      "lonlat": [
+       94.067,
+       25.553
+      ],
+      "scale": 0.72,
+      "dx": -10,
+      "dy": 20
+     }
+    }
+   ]
+  },
+  {
+   "text": "और सातवीं, केरल की साइलेंट वैली, नीलगिरि पहाड़ियों का घना जंगल, जहाँ दुर्लभ पेड़-पौधे और जानवर रहते हैं।",
+   "beats": [
+    {
+     "camera": {
+      "point": [
+       76.467,
+       11.133
+      ],
+      "span": 140
+     },
+     "transition": "fly",
+     "show": {
+      "state": "kl",
+      "label": "साइलेंट वैली • केरल",
+      "sticker": "valley_silent.png",
+      "lonlat": [
+       76.467,
+       11.133
+      ],
+      "scale": 0.92
+     }
+    }
+   ]
+  },
+  {
+   "text": "इनमें से आप कौन सी घाटी सबसे पहले देखना चाहोगे? कमेंट में बताओ, और जिसके साथ जाना है उसे ये वीडियो भेजो!",
+   "beats": [
+    {
+     "camera": {
+      "fit": "india",
+      "pad": 1.04
+     },
+     "transition": "clouds",
+     "collage": true,
+     "collage_scale": 0.4
+    }
+   ]
+  },
+  {
+   "text": "वीडियो अच्छा लगा तो लाइक, शेयर और सब्सक्राइब ज़रूर करना। और कमेंट करके बताओ, अगली वीडियो किस टॉपिक पर बनाएँ!",
+   "beats": [
+    {
+     "endcard": true
+    }
+   ]
+  }
+ ]
+}
