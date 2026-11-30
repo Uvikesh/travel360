@@ -34,7 +34,11 @@
   ],
   "model": "gemini-3.8-flash-tts",
   "per_segment": false,
-  "style": "Read this in Hindi like a fun, energetic, excited Indian travel YouTuber talking to friends about a wildlife adventure. Fast, punchy, thrilled, smiling voice, with a short pause between paragraphs:"
+  "style": "Read this in Hindi like a fun, energetic, excited Indian travel YouTuber talking to friends about a wildlife adventure. Fast, punchy, thrilled, smiling voice, with a short pause between paragraphs:",
+  "revoice": [
+   5,
+   6
+  ]
  },
  "logo": "assets/brand/storyspark_logo.png",
  "logo_size": 150,
