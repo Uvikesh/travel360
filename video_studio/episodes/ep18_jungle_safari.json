@@ -1,0 +1,268 @@
+{
+ "title": "भारत के 7 बेहतरीन जंगल सफ़ारी वाले नेशनल पार्क",
+ "voice": "hi-IN-MadhurNeural",
+ "rate": "+22%",
+ "gap": 0.04,
+ "watermark": null,
+ "music": "synth",
+ "music_gain_db": -21,
+ "sticker_height": 470,
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "thumbnail": {
+  "lines": [
+   "भारत के 7",
+   "जंगल सफ़ारी",
+   "नेशनल पार्क"
+  ],
+  "colors": [
+   "white",
+   "yellow",
+   "white"
+  ],
+  "size": 122,
+  "pill": "बाघ, शेर और हाथी!"
+ },
+ "tts": {
+  "engine": "gemini",
+  "voice": "Hali",
+  "models": [
+   "gemini-3.8-flash-tts"
+  ],
+  "model": "gemini-3.8-flash-tts",
+  "per_segment": false,
+  "style": "Read this in Hindi like a fun, energetic, excited Indian travel YouTuber talking to friends about a wildlife adventure. Fast, punchy, thrilled, smiling voice, with a short pause between paragraphs:"
+ },
+ "logo": "assets/brand/storyspark_logo.png",
+ "logo_size": 150,
+ "endcard": {
+  "title": "वीडियो पसंद आया?",
+  "buttons": [
+   [
+    "👍",
+    "लाइक"
+   ],
+   [
+    "🔁",
+    "शेयर"
+   ],
+   [
+    "🔔",
+    "सब्सक्राइब"
+   ]
+  ],
+  "ask": "अगली वीडियो किस पर बनाएँ?",
+  "ask2": "कमेंट करके बताओ"
+ },
+ "tail": 1.6,
+ "segments": [
+  {
+   "text": "जंगल में खुली जीप, सामने बाघ, शेर या जंगली हाथी! अगर आपको भी ये रोमांच चाहिए, तो चलो देखते हैं भारत के सात बेहतरीन जंगल सफ़ारी वाले नेशनल पार्क।",
+   "beats": [
+    {
+     "camera": {
+      "fit": "india",
+      "pad": 1.1
+     },
+     "transition": "cut"
+    }
+   ]
+  },
+  {
+   "text": "पहला, उत्तराखंड का जिम कॉर्बेट, उन्नीस सौ छत्तीस में बना भारत का पहला नेशनल पार्क, और प्रोजेक्ट टाइगर में शामिल होने वाला भी पहला!",
+   "beats": [
+    {
+     "camera": {
+      "point": [
+       78.935,
+       29.549
+      ],
+      "span": 140
+     },
+     "transition": "clouds",
+     "show": {
+      "state": "ut",
+      "label": "जिम कॉर्बेट • भारत का पहला",
+      "sticker": "park_corbett.png",
+      "lonlat": [
+       78.935,
+       29.549
+      ],
+      "scale": 0.92
+     }
+    }
+   ]
+  },
+  {
+   "text": "दूसरा, राजस्थान का रणथंभौर। इसके अंदर ही खड़ा है ऐतिहासिक रणथंभौर किला, यानी जंगल और इतिहास, दोनों एक साथ!",
+   "beats": [
+    {
+     "camera": {
+      "point": [
+       76.503,
+       26.017
+      ],
+      "span": 140
+     },
+     "transition": "fly",
+     "show": {
+      "state": "rj",
+      "label": "रणथंभौर • जंगल में किला",
+      "sticker": "park_ranth.png",
+      "lonlat": [
+       76.503,
+       26.017
+      ],
+      "scale": 0.92
+     }
+    }
+   ]
+  },
+  {
+   "text": "तीसरा, गुजरात का गिर, जिसे सासन गिर भी कहते हैं। कभी ये जूनागढ़ के नवाब का शिकारगाह था, आज यहाँ एशियाई शेर देखने लोग दूर-दूर से आते हैं।",
+   "beats": [
+    {
+     "camera": {
+      "point": [
+       70.797,
+       21.136
+      ],
+      "span": 140
+     },
+     "transition": "fly",
+     "show": {
+      "state": "gj",
+      "label": "गिर • एशियाई शेर",
+      "sticker": "park_gir.png",
+      "lonlat": [
+       70.797,
+       21.136
+      ],
+      "scale": 0.92
+     }
+    }
+   ]
+  },
+  {
+   "text": "चौथा, पश्चिम बंगाल का सुंदरबन, मैंग्रोव के घने जंगल, बंगाल टाइगर का बड़ा ठिकाना, और यूनेस्को विश्व धरोहर। यहाँ सफ़ारी जीप से नहीं, नाव से होती है!",
+   "beats": [
+    {
+     "camera": {
+      "point": [
+       88.885,
+       21.838
+      ],
+      "span": 140
+     },
+     "transition": "fly",
+     "show": {
+      "state": "wb",
+      "label": "सुंदरबन • नाव सफ़ारी",
+      "sticker": "park_sundar.png",
+      "lonlat": [
+       88.885,
+       21.838
+      ],
+      "scale": 0.92,
+      "dy": -20
+     }
+    }
+   ]
+  },
+  {
+   "text": "पाँचवाँ और छठा, मध्य प्रदेश से! बांधवगढ़, जो बाघों के लिए मशहूर टाइगर रिज़र्व है, और कान्हा, मध्य प्रदेश का सबसे बड़ा नेशनल पार्क, जहाँ बारहसिंगा भी दिखता है, और उसका मैस्कॉट है भूरसिंह बारहसिंगा!",
+   "beats": [
+    {
+     "camera": {
+      "point": [
+       80.8,
+       23.0
+      ],
+      "span": 200
+     },
+     "transition": "fly"
+    },
+    {
+     "at": "बांधवगढ़",
+     "show": {
+      "state": "mp",
+      "label": "बांधवगढ़ • टाइगर रिज़र्व",
+      "sticker": "park_bandhav.png",
+      "lonlat": [
+       80.962,
+       23.699
+      ],
+      "scale": 0.72,
+      "dx": 10,
+      "dy": -30
+     }
+    },
+    {
+     "at": "कान्हा",
+     "show": {
+      "state": "mp",
+      "label": "कान्हा • बारहसिंगा",
+      "sticker": "park_kanha.png",
+      "lonlat": [
+       80.645,
+       22.228
+      ],
+      "scale": 0.72,
+      "dx": -10,
+      "dy": 30
+     }
+    }
+   ]
+  },
+  {
+   "text": "और सातवाँ, केरल का पेरियार, हाथियों और बाघों का रिज़र्व, जहाँ झील किनारे जंगली हाथियों के झुंड दिखते हैं।",
+   "beats": [
+    {
+     "camera": {
+      "point": [
+       77.18,
+       9.578
+      ],
+      "span": 140
+     },
+     "transition": "fly",
+     "show": {
+      "state": "kl",
+      "label": "पेरियार • हाथी",
+      "sticker": "park_periyar.png",
+      "lonlat": [
+       77.18,
+       9.578
+      ],
+      "scale": 0.92
+     }
+    }
+   ]
+  },
+  {
+   "text": "इनमें से आप किस जंगल सफ़ारी पर जाना चाहोगे? कमेंट में बताओ, और जिसके साथ जाना है उसे ये वीडियो भेजो!",
+   "beats": [
+    {
+     "camera": {
+      "fit": "india",
+      "pad": 1.04
+     },
+     "transition": "clouds",
+     "collage": true,
+     "collage_scale": 0.4
+    }
+   ]
+  },
+  {
+   "text": "वीडियो अच्छा लगा तो लाइक, शेयर और सब्सक्राइब ज़रूर करना। और कमेंट करके बताओ, अगली वीडियो किस टॉपिक पर बनाएँ!",
+   "beats": [
+    {
+     "endcard": true
+    }
+   ]
+  }
+ ]
+}
