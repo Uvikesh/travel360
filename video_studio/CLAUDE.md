@@ -62,6 +62,14 @@ The owner uploads these Shorts to earn from Shorts ad revenue. Every decision mu
 7. Voice/script language: Hinglish (Devanagari), conversational, energetic. Not robotic, not a plain list:
    every ~10 s needs a surprise fact, a question or a twist.
 
+## Length + next-story teaser (owner's update, 2026-12-02)
+- **Length: 45–60 s** (hard max 65 s), not 75–100 s. Short Shorts get better completion and loops. Cut the weakest
+  items rather than speeding up the voice.
+- **Hook in the first 2 s, no intro.** The last content line flows into the end card so the video loops.
+- **Next-story teaser on the end card:** a line saying "अगली वीडियो: <next topic>, सब्सक्राइब कर लो ताकि छूटे नहीं".
+  The teased topic MUST really be the next video made. Keep the queue in `NEXT.md`: the top line is what the current
+  video teases, and when a video is published, move its line to PUBLISHED.md.
+
 ## End card (every video)
 The last segment is always the CTA end card (`"beats": [{"endcard": true}]` + the episode's `"endcard"` block):
 big StorySpark logo, "वीडियो पसंद आया?", 👍 लाइक / 🔁 शेयर / 🔔 सब्सक्राइब buttons, and
