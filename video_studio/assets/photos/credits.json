@@ -154,5 +154,59 @@
   "page": "https://commons.wikimedia.org/wiki/File:Kachori_Sabzi.JPG",
   "license": "CC BY-SA 4.0",
   "artist": "Srutiagarwal123"
+ },
+ "rk_hook.jpg": {
+  "title": "File:Rishikesh (Ganges View).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Rishikesh_(Ganges_View).jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Arpan Mahajan"
+ },
+ "rk_rafting.jpg": {
+  "title": "File:River rafting at Rishikesh Photographed By Sumita Roy.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:River_rafting_at_Rishikesh_Photographed_By_Sumita_Roy.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Sumita Roy Dutta"
+ },
+ "rk_aarti.jpg": {
+  "title": "File:Aarti at Triveni Ghat Rishikesh.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Aarti_at_Triveni_Ghat_Rishikesh.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "ArmouredCyborg"
+ },
+ "rk_beatles.jpg": {
+  "title": "File:A cave at Beatles Ashram at Rishikesh.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:A_cave_at_Beatles_Ashram_at_Rishikesh.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "SnehaShrivastava"
+ },
+ "rk_ramjhula.jpg": {
+  "title": "File:Ram Jhula footbridge - Rishikesh.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Ram_Jhula_footbridge_-_Rishikesh.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Paradise Chronicle"
+ },
+ "rk_bus.jpg": {
+  "title": "File:Uttarakhand roadways bus.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Uttarakhand_roadways_bus.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Pankaj890"
+ },
+ "rk_thali.jpg": {
+  "title": "File:North Indian thali.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:North_Indian_thali.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Subashinideviv"
+ },
+ "rk_thumb.jpg": {
+  "title": "File:River rafting at Rishikesh Photographed By Sumita Roy.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:River_rafting_at_Rishikesh_Photographed_By_Sumita_Roy.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Sumita Roy Dutta"
+ },
+ "rk_dorm.jpg": {
+  "title": "File:Hostel Dormitory.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Hostel_Dormitory.jpg",
+  "license": "CC BY-SA 3.0",
+  "artist": "Let99"
  }
 }

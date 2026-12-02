@@ -12,7 +12,8 @@
   "voice": "Hali",
   "model": "gemini-3.8-flash-tts",
   "style": "Read this in Hindi like a fun, energetic, excited Indian YouTuber talking to friends. Fast, punchy, smiling voice, with a short pause between paragraphs:",
-  "per_segment": false
+  "per_segment": false,
+  "strip_spoken_style": false
  },
  "logo": "assets/brand/storyspark_logo.png",
  "logo_size": 140,
