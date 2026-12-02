@@ -25,3 +25,4 @@
 | 21 | 2026-12-02 | ₹5000 में गोवा कैसे घूमें (नया फ़ॉर्मेट: बजट ट्रिप) | `episodes/ep21_5000_me_goa.json` | `output/ep21_5000_me_goa/ep21_5000_me_goa.mp4` |
 | 22 | 2026-12-02 | एक दिन में वाराणसी (एक शहर, एक दिन) | `episodes/ep22_ek_din_me_varanasi.json` | `output/ep22_ek_din_me_varanasi/ep22_ek_din_me_varanasi.mp4` |
 | 23 | 2026-12-02 | ₹3000 में ऋषिकेश (बजट ट्रिप) | `episodes/ep23_3000_me_rishikesh.json` | `output/ep23_3000_me_rishikesh/ep23_3000_me_rishikesh.mp4` |
+| 24 | 2026-12-02 | एक दिन में अमृतसर (एक शहर, एक दिन) | `episodes/ep24_ek_din_me_amritsar.json` | `output/ep24_ek_din_me_amritsar/ep24_ek_din_me_amritsar.mp4` |

@@ -259,8 +259,11 @@ class Story:
             txt = f"{seg.get('time', '')}  •  {seg['place']}"
             cost = seg.get("recap_cost") or (seg.get("cost_label") if not self.ep.get("budget") else None) \
                 or (f"₹{seg['cost']}" if seg.get("cost") else "फ़्री")
-            rows.append((graphics.label_pill(txt, size=int(44 * self.s), fill=(255, 255, 255)),
-                         graphics.label_pill(cost, size=int(44 * self.s))))
+            left = graphics.label_pill(txt, size=int(44 * self.s), fill=(255, 255, 255))
+            right = graphics.label_pill(cost, size=int(44 * self.s))
+            if left.width + right.width > self.W * 0.86:     # too long -> short cost so the pills never overlap
+                right = graphics.label_pill(f"₹{seg['cost']}" if seg.get("cost") else "फ़्री", size=int(44 * self.s))
+            rows.append((left, right))
         return rows
 
     def _init_endcard(self):

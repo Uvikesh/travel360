@@ -208,5 +208,59 @@
   "page": "https://commons.wikimedia.org/wiki/File:Hostel_Dormitory.jpg",
   "license": "CC BY-SA 3.0",
   "artist": "Let99"
+ },
+ "am_hook.jpg": {
+  "title": "File:Golden Temple, Amritsar 02.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Golden_Temple,_Amritsar_02.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Bernard Gagnon"
+ },
+ "am_gt.jpg": {
+  "title": "File:Golden Temple, Amritsar 03.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Golden_Temple,_Amritsar_03.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Bernard Gagnon"
+ },
+ "am_gtnight.jpg": {
+  "title": "File:Photograph of the Golden Temple at-night, Amritsar, Punjab, India, April 2023.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Photograph_of_the_Golden_Temple_at-night,_Amritsar,_Punjab,_India,_April_2023.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "MaplesyrupSushi"
+ },
+ "am_langar.jpg": {
+  "title": "File:Guru Ram Das Langar in the golden temple complex in Amritsar 02.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Guru_Ram_Das_Langar_in_the_golden_temple_complex_in_Amritsar_02.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Kritzolina"
+ },
+ "am_jallian.jpg": {
+  "title": "File:Panorama of Jallianwala Bagh-IMG 6348.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Panorama_of_Jallianwala_Bagh-IMG_6348.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Bijay chaurasia"
+ },
+ "am_partition.jpg": {
+  "title": "File:Partition Museum, Amritsar, India.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Partition_Museum,_Amritsar,_India.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Nalbarian"
+ },
+ "am_kulcha.jpg": {
+  "title": "File:Amritsari kulcha with cholle.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Amritsari_kulcha_with_cholle.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Vipul7229"
+ },
+ "am_wagah.jpg": {
+  "title": "File:Attari Wagah border, Punjab.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Attari_Wagah_border,_Punjab.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Tamjeed Ahmed"
+ },
+ "am_thumb.jpg": {
+  "title": "File:Photograph of the Golden Temple at-night, Amritsar, Punjab, India, April 2023.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Photograph_of_the_Golden_Temple_at-night,_Amritsar,_Punjab,_India,_April_2023.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "MaplesyrupSushi"
  }
 }
