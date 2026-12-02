@@ -63,6 +63,7 @@ The owner uploads these Shorts to earn from Shorts ad revenue. Every decision mu
    every ~10 s needs a surprise fact, a question or a twist.
 
 ## Length + next-story teaser (owner's update, 2026-12-02)
+- **Series: "एक शहर, एक दिन"** (owner chose this format for many videos; no more map videos unless asked). One city per video, morning → night with time + cost per stop, full photos shown uncut.
 - **Length: 45–60 s** (hard max 65 s), not 75–100 s. Short Shorts get better completion and loops. Cut the weakest
   items rather than speeding up the voice.
 - **Hook in the first 2 s, no intro.** The last content line flows into the end card so the video loops.
