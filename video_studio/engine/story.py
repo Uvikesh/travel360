@@ -85,7 +85,7 @@ def _pop(frame, img, cx, cy, dt, dur=0.4, fade_out=None):
 # ------------------------------------------------------------------ scene art
 def _scene_layers(photo_path, W, H, box):
     """(background W×H RGBA, foreground card RGBA). The foreground shows the WHOLE photo."""
-    im = Image.open(photo_path).convert("RGB")
+    im = grade(Image.open(photo_path).convert("RGB"))
     s = max(W / im.width, H / im.height) * 1.12
     bg = im.resize((int(im.width * s), int(im.height * s)), Image.BILINEAR)
     bg = bg.crop(((bg.width - int(W * 1.12)) // 2, (bg.height - int(H * 1.12)) // 2,
@@ -110,6 +110,15 @@ def _scene_layers(photo_path, W, H, box):
                                            fill=(255, 255, 255, 255))
     card.alpha_composite(fg, (pad, pad))
     return bg, card
+
+
+def grade(im):
+    """Gentle 'pro' look for Commons photos: auto levels (clip 0.5%), a bit more contrast, colour and sharpness."""
+    from PIL import ImageEnhance, ImageOps
+    im = ImageOps.autocontrast(im, cutoff=0.5, preserve_tone=True)
+    im = ImageEnhance.Contrast(im).enhance(1.06)
+    im = ImageEnhance.Color(im).enhance(1.12)
+    return ImageEnhance.Sharpness(im).enhance(1.15)
 
 
 def _clock(hour, size):

@@ -89,6 +89,12 @@ Round stickers center-crop photos. For tall/portrait photos, statues, towers, pe
 `commons.pick(..., fit=True)` so the WHOLE subject (head to feet / top to bottom) is visible. Check every sticker
 before rendering: no cut heads, faces, tops of monuments or statues.
 
+## Photo quality (owner's rule, 2026-12-02): the video must look professional
+Pick the BEST-looking correct photo, not just a correct one: sharp, well lit, clean composition, the subject large
+and fully visible, styled food shots (top-down plate showing every part of the dish named), no clutter, no
+blur, no watermarks, no faces close up. Search 2–3 different queries and compare before choosing. If every candidate
+is weak, change the stop/item. `engine.story` also applies a gentle colour grade (`grade()`).
+
 ## Practical
 - Photo-story formats (no map): `python3 -m engine.story episodes/<ep>.json [--stills ...]`; see ep20 for the JSON
   (segments: photo/place/time/clock/cost/cost_label/fact, hook, recap, endcard + endcard.next). Full-size photos:
