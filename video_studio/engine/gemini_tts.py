@@ -310,7 +310,8 @@ def _cut_end_burst(x, win=0.05):
     quiet = 0
     while tail + quiet < k and r[k - 1 - tail - quiet] <= 0.02:
         quiet += 1
-    if 0 < tail * win <= 0.4 and quiet * win >= 0.15:
+    loud = r[k - tail:].max() if tail else 0
+    if 0 < tail * win <= 0.4 and (quiet * win >= 0.15 or (quiet >= 1 and loud > 0.35)):
         print(f"  cut {tail * win:.2f}s glitch at the end of the take")
         return x[: (k - tail - quiet // 2) * n]
     return x

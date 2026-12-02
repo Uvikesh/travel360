@@ -100,5 +100,59 @@
   "page": "https://commons.wikimedia.org/wiki/File:Hostel_Dormitory.jpg",
   "license": "CC BY-SA 3.0",
   "artist": "Let99"
+ },
+ "vn_hook.jpg": {
+  "title": "File:Varanasi Munshi Ghat3.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Varanasi_Munshi_Ghat3.jpg",
+  "license": "CC BY-SA 3.0",
+  "artist": "Marcin Białek"
+ },
+ "vn_assi.jpg": {
+  "title": "File:Morning Aarti at Assi Ghat, Varanasi 13.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Morning_Aarti_at_Assi_Ghat,_Varanasi_13.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Rangan Datta Wiki"
+ },
+ "vn_boat.jpg": {
+  "title": "File:Varanasi Sunrise.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Varanasi_Sunrise.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Jay.Jarosz"
+ },
+ "vn_aarti.jpg": {
+  "title": "File:Evening Ganga Aarti at Dashashwamedh Ghat.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Evening_Ganga_Aarti_at_Dashashwamedh_Ghat.JPG",
+  "license": "CC BY-SA 4.0",
+  "artist": "AKS.9955"
+ },
+ "vn_dhamek.jpg": {
+  "title": "File:Dhamek Stupa, 2025.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Dhamek_Stupa,_2025.jpg",
+  "license": "CC0",
+  "artist": "Hardy Explorer"
+ },
+ "vn_lassi.jpg": {
+  "title": "File:Lassi in a kulhad.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Lassi_in_a_kulhad.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Reema Jalihal"
+ },
+ "vn_thumb.jpg": {
+  "title": "File:Boat ride at Sunrise, on the Ganges, Varanasi.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Boat_ride_at_Sunrise,_on_the_Ganges,_Varanasi.jpg",
+  "license": "CC BY 2.0",
+  "artist": "orvalrochefort"
+ },
+ "vn_kashi.jpg": {
+  "title": "File:The Golden Temple, Benares (NBY 438851).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:The_Golden_Temple,_Benares_(NBY_438851).jpg",
+  "license": "Public domain",
+  "artist": "Unknown authorUnknown author"
+ },
+ "vn_kachori.jpg": {
+  "title": "File:Kachori Sabzi.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Kachori_Sabzi.JPG",
+  "license": "CC BY-SA 4.0",
+  "artist": "Srutiagarwal123"
  }
 }

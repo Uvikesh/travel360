@@ -23,3 +23,4 @@
 | 19 | 2026-11-30 | भारत की 7 सबसे खूबसूरत घाटियाँ | `episodes/ep19_khoobsurat_ghatiyan.json` | `output/ep19_khoobsurat_ghatiyan/ep19_khoobsurat_ghatiyan.mp4` |
 | 20 | 2026-12-02 | एक दिन में जयपुर (नया फ़ॉर्मेट: एक शहर, एक दिन) | `episodes/ep20_ek_din_me_jaipur.json` | `output/ep20_ek_din_me_jaipur/ep20_ek_din_me_jaipur.mp4` |
 | 21 | 2026-12-02 | ₹5000 में गोवा कैसे घूमें (नया फ़ॉर्मेट: बजट ट्रिप) | `episodes/ep21_5000_me_goa.json` | `output/ep21_5000_me_goa/ep21_5000_me_goa.mp4` |
+| 22 | 2026-12-02 | एक दिन में वाराणसी (एक शहर, एक दिन) | `episodes/ep22_ek_din_me_varanasi.json` | `output/ep22_ek_din_me_varanasi/ep22_ek_din_me_varanasi.mp4` |
