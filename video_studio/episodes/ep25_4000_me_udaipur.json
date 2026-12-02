@@ -1,0 +1,126 @@
+{
+ "format": "budget",
+ "budget": 4000,
+ "title": "₹4000 में उदयपुर",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "tts": {
+  "engine": "gemini",
+  "voice": "Hali",
+  "model": "gemini-3.8-flash-tts",
+  "style": "Read this in Hindi like a fun, energetic, excited Indian YouTuber talking to friends. Fast, punchy, smiling voice, with a short pause between paragraphs:",
+  "per_segment": false
+ },
+ "logo": "assets/brand/storyspark_logo.png",
+ "logo_size": 140,
+ "music_gain_db": -21,
+ "gap": 0.05,
+ "bpm": 100,
+ "music_seed": 13,
+ "thumbnail": {
+  "photo": "ud_thumb.jpg",
+  "lines": [
+   "₹4000 में",
+   "उदयपुर?"
+  ],
+  "colors": [
+   "yellow",
+   "white"
+  ],
+  "size": 140,
+  "pill": "झीलों का शहर, 2 दिन",
+  "pill_icon": "👛"
+ },
+ "segments": [
+  {
+   "text": "चार हज़ार रुपये में, झीलों का शहर उदयपुर, दो दिन! ऊपर वॉलेट देखते रहो।",
+   "photo": "ud_hook.jpg",
+   "hook": {
+    "lines": [
+     "₹4000 में",
+     "उदयपुर"
+    ],
+    "pill": "2 दिन का पूरा बजट",
+    "pill_icon": "👛"
+   }
+  },
+  {
+   "text": "ओल्ड सिटी में हॉस्टल का डॉर्म, और घूमने को स्कूटी। दो दिन में, लगभग तेरह सौ।",
+   "photo": "ud_oldcity.jpg",
+   "place": "हॉस्टल + स्कूटी",
+   "time": "2 दिन",
+   "cost": 1300,
+   "cost_label": "डॉर्म ₹500 + स्कूटी ₹800",
+   "cost_icon": "🛵",
+   "fact": "ओल्ड सिटी में रुकें"
+  },
+  {
+   "text": "दिन एक: सिटी पैलेस! पिछोला झील के किनारे, शाही महल। टिकट, लगभग चार सौ।",
+   "photo": "ud_city.jpg",
+   "place": "सिटी पैलेस",
+   "time": "दिन 1",
+   "cost": 400,
+   "cost_label": "टिकट ₹400",
+   "fact": "झील किनारे शाही महल"
+  },
+  {
+   "text": "फिर पिछोला झील में नाव! बीच में जग मंदिर, और लेक पैलेस। लगभग छह सौ।",
+   "photo": "ud_pichola.jpg",
+   "place": "पिछोला झील",
+   "time": "दिन 1",
+   "cost": 600,
+   "cost_label": "नाव ₹600",
+   "cost_icon": "🚤",
+   "fact": "जग मंदिर + लेक पैलेस"
+  },
+  {
+   "text": "शाम सात बजे, बागोर की हवेली में, राजस्थानी डांस शो! लगभग डेढ़ सौ।",
+   "photo": "ud_bagore.jpg",
+   "place": "बागोर की हवेली",
+   "time": "दिन 1 शाम",
+   "cost": 150,
+   "cost_label": "डांस शो ₹150",
+   "cost_icon": "💃"
+  },
+  {
+   "text": "दिन दो: फ़तेह सागर झील, सुबह की सैर। बिल्कुल फ़्री!",
+   "photo": "ud_fateh.jpg",
+   "place": "फ़तेह सागर",
+   "time": "दिन 2",
+   "cost": 0,
+   "cost_label": "फ़्री",
+   "cost_icon": "🌅"
+  },
+  {
+   "text": "खाना: राजस्थानी थाली, दो दिन में, लगभग सात सौ।",
+   "photo": "ud_thali.jpg",
+   "place": "राजस्थानी थाली",
+   "time": "2 दिन",
+   "cost": 700,
+   "cost_label": "खाना ₹700",
+   "cost_icon": "🍛"
+  },
+  {
+   "text": "कुल ख़र्च, इकतीस सौ पचास! बचे साढ़े आठ सौ, शॉपिंग कर लो! बस, उदयपुर तक का किराया अलग।",
+   "photo": "ud_hook.jpg",
+   "recap": {
+    "title": "पूरा बजट",
+    "total": "कुल ₹3150 • बचे ₹850"
+   }
+  },
+  {
+   "text": "पसंद आया तो लाइक, शेयर, सब्सक्राइब! अगली वीडियो: एक दिन में मैसूर। सब्सक्राइब कर लो, ताकि छूटे नहीं! और कमेंट करो, अगला बजट ट्रिप कहाँ का?",
+   "photo": "ud_city.jpg",
+   "endcard": true
+  }
+ ],
+ "endcard": {
+  "title": "बजट पसंद आया?",
+  "next": "एक दिन में मैसूर",
+  "ask": "अगला बजट ट्रिप कहाँ का?",
+  "ask2": "कमेंट करके बताओ"
+ }
+}
