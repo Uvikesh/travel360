@@ -74,7 +74,7 @@ def candidates(query, key, limit=8, width=500):
             im = Image.open(io.BytesIO(data)).convert("RGB")
             im.thumbnail((1000, 1000) if width <= 500 else (2000, 2000))
             im.save(path, quality=92)
-            time.sleep(4.0)
+            time.sleep(4.0 if width <= 500 else 7.0)
         r["file"] = path
     res = [r for r in res if r.get("file") and os.path.exists(r["file"]) and os.path.getsize(r["file"]) > 0]
     json.dump(res, open(os.path.join(d, "meta.json"), "w"), ensure_ascii=False, indent=1)

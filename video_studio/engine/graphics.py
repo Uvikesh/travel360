@@ -102,9 +102,9 @@ def emoji_sticker(emoji, height, bg=(255, 236, 190)):
     return outline_and_shadow(badge, stroke=9)
 
 
-def label_pill(text, size=46, fill=(255, 196, 30), fg=(20, 16, 10)):
+def label_pill(text, size=46, fill=(255, 196, 30), fg=(20, 16, 10), hindi=None):
     """Rounded yellow name tag like the reference (Hindi or English text)."""
-    f = font(size, hindi=_has_devanagari(text))
+    f = font(size, hindi=_has_devanagari(text) or "₹" in text if hindi is None else hindi)
     tmp = ImageDraw.Draw(Image.new("RGBA", (10, 10)))
     l, t, r, b = tmp.textbbox((0, 0), text, font=f, anchor="ls")
     asc, desc = f.getmetrics()

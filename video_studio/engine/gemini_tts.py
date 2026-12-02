@@ -376,7 +376,7 @@ def narrate(ep):
                     print(f"  voicing line {i + 1} with {pm}")
                     np.save(raw_p, _request(t, voice, pm))  # no instruction text: it tends to get read aloud
                     time.sleep(6)
-                p = np.load(raw_p)
+                p = _cut_end_burst(np.load(raw_p))
         if i in tts.get("drop_tail", []):
             # remove words that belong to the next line: cut at the last clear pause in the final 3 s
             runs, first, last = _silences(p)

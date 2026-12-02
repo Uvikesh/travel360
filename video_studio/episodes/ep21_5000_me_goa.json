@@ -1,0 +1,132 @@
+{
+ "format": "budget",
+ "budget": 5000,
+ "title": "₹5000 में गोवा",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "tts": {
+  "engine": "gemini",
+  "voice": "Hali",
+  "model": "gemini-3.8-flash-tts",
+  "style": "Read this in Hindi like a fun, energetic, excited Indian YouTuber talking to friends. Fast, punchy, smiling voice, with a short pause between paragraphs:",
+  "per_segment": false,
+  "revoice": [
+   2,
+   4
+  ]
+ },
+ "logo": "assets/brand/storyspark_logo.png",
+ "logo_size": 140,
+ "music_gain_db": -21,
+ "gap": 0.05,
+ "bpm": 112,
+ "music_seed": 5,
+ "thumbnail": {
+  "photo": "goa_thumb.jpg",
+  "lines": [
+   "₹5000 में",
+   "गोवा?"
+  ],
+  "colors": [
+   "yellow",
+   "white"
+  ],
+  "size": 140,
+  "pill": "3 दिन का पूरा बजट",
+  "pill_icon": "👛"
+ },
+ "segments": [
+  {
+   "text": "सिर्फ़ पाँच हज़ार रुपये में, तीन दिन गोवा? हाँ, मुमकिन है! ऊपर वॉलेट देखते रहो।",
+   "photo": "goa_hook.jpg",
+   "hook": {
+    "lines": [
+     "₹5000 में",
+     "गोवा"
+    ],
+    "pill": "3 दिन का पूरा बजट",
+    "pill_icon": "👛"
+   }
+  },
+  {
+   "text": "रहना: हॉस्टल का डॉर्म बेड, लगभग छह सौ रुपये रात। दो रातें, बारह सौ।",
+   "photo": "goa_dorm.jpg",
+   "place": "हॉस्टल डॉर्म",
+   "time": "2 रातें",
+   "cost": 1200,
+   "cost_label": "₹600 × 2 = ₹1200",
+   "cost_icon": "🛏️",
+   "fact": "सबसे सस्ता रहना"
+  },
+  {
+   "text": "घूमने के लिए, स्कूटी किराए पर लो! लगभग चार सौ रोज़। पेट्रोल मिलाकर, सत्रह सौ।",
+   "photo": "goa_scooter.jpg",
+   "place": "किराए की स्कूटी",
+   "time": "3 दिन",
+   "cost": 1700,
+   "cost_label": "स्कूटी + पेट्रोल ₹1700",
+   "cost_icon": "🛵",
+   "fact": "लाइसेंस साथ रखना!"
+  },
+  {
+   "text": "दिन एक: नॉर्थ गोवा का बागा बीच! दिन भर मस्ती, शाम को सूर्यास्त, और सब फ़्री!",
+   "photo": "goa_baga.jpg",
+   "place": "बागा बीच",
+   "time": "दिन 1",
+   "cost": 0,
+   "cost_label": "फ़्री",
+   "cost_icon": "🌅",
+   "fact": "नॉर्थ गोवा की मस्ती"
+  },
+  {
+   "text": "दिन दो: ओल्ड गोवा का बॉम जीसस चर्च, यूनेस्को विश्व धरोहर, और एंट्री फ़्री!",
+   "photo": "goa_bomjesus.jpg",
+   "place": "बॉम जीसस चर्च",
+   "time": "दिन 2",
+   "cost": 0,
+   "cost_label": "एंट्री फ़्री",
+   "fact": "यूनेस्को विश्व धरोहर"
+  },
+  {
+   "text": "खाना: गोअन फ़िश थाली, सिर्फ़ दो सौ के आसपास। तीन दिन का खाना, पंद्रह सौ।",
+   "photo": "goa_thali.jpg",
+   "place": "गोअन फ़िश थाली",
+   "time": "3 दिन",
+   "cost": 1500,
+   "cost_label": "थाली ₹200 • कुल ₹1500",
+   "cost_icon": "🍛"
+  },
+  {
+   "text": "दिन तीन: साउथ गोवा का पालोलेम बीच। शांत, साफ़, और फ़्री!",
+   "photo": "goa_palolem.jpg",
+   "place": "पालोलेम बीच",
+   "time": "दिन 3",
+   "cost": 0,
+   "cost_label": "फ़्री",
+   "cost_icon": "🏖️",
+   "fact": "साउथ गोवा का शांत बीच"
+  },
+  {
+   "text": "कुल ख़र्च, चौवालीस सौ! बचे छह सौ, काजू ले आना! बस, न्यू ईयर पर दाम बढ़ जाते हैं, और गोवा तक का किराया अलग।",
+   "photo": "goa_palolem.jpg",
+   "recap": {
+    "title": "पूरा बजट",
+    "total": "कुल ₹4400 • बचे ₹600"
+   }
+  },
+  {
+   "text": "पसंद आया तो लाइक, शेयर, सब्सक्राइब! अगली वीडियो: एक दिन में वाराणसी। सब्सक्राइब कर लो, ताकि छूटे नहीं! और कमेंट करो, अगला बजट ट्रिप कहाँ का?",
+   "photo": "goa_hook.jpg",
+   "endcard": true
+  }
+ ],
+ "endcard": {
+  "title": "बजट पसंद आया?",
+  "next": "एक दिन में वाराणसी",
+  "ask": "अगला बजट ट्रिप कहाँ का?",
+  "ask2": "कमेंट करके बताओ"
+ }
+}

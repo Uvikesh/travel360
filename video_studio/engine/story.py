@@ -121,6 +121,34 @@ def grade(im):
     return ImageEnhance.Sharpness(im).enhance(1.15)
 
 
+_WCACHE = {}
+
+
+def _wallet(left, budget, W):
+    """Wallet meter: '👛 बचे ₹X' pill + a bar that empties (green → orange → red)."""
+    left = int(round(left / 10.0) * 10)
+    key = (left, budget, W)
+    if key in _WCACHE:
+        return _WCACHE[key]
+    s = W / 1080
+    pill = graphics.icon_pill("👛", f"बचे ₹{left}", size=int(52 * s), fill=(255, 255, 255))
+    w, h = int(W * 0.50), int(24 * s)
+    frac = max(0.0, min(1.0, left / budget))
+    col = (60, 200, 90) if frac > 0.5 else (250, 160, 30) if frac > 0.2 else (235, 60, 50)
+    bar = Image.new("RGBA", (w + 8, h + 12), (0, 0, 0, 0))
+    d = ImageDraw.Draw(bar)
+    d.rounded_rectangle((4, 8, w + 4, h + 8), radius=h // 2, fill=(0, 0, 0, 110))
+    d.rounded_rectangle((4, 4, w + 4, h + 4), radius=h // 2, fill=(255, 255, 255, 230))
+    if frac > 0.02:
+        d.rounded_rectangle((7, 7, 4 + max(h, int(w * frac)) - 3, h + 1), radius=h // 2 - 3, fill=col + (255,))
+    out = Image.new("RGBA", (max(pill.width, bar.width), pill.height + bar.height + 4), (0, 0, 0, 0))
+    out.alpha_composite(pill, ((out.width - pill.width) // 2, 0))
+    out.alpha_composite(bar, ((out.width - bar.width) // 2, pill.height + 4))
+    if len(_WCACHE) < 400:
+        _WCACHE[key] = out
+    return out
+
+
 def _clock(hour, size):
     """Analog clock face (RGBA) showing a fractional hour (e.g. 14.5 = 2:30)."""
     S = size * 3
@@ -203,7 +231,7 @@ class Story:
                 sc["hook"] = [graphics.title_text(l, int(c * s), fill=YELLOW if k % 2 else (255, 255, 255))
                               for k, (l, c) in enumerate(zip(seg["hook"]["lines"], seg["hook"].get("sizes", [110, 170])))]
                 if seg["hook"].get("pill"):
-                    sc["hook_pill"] = graphics.icon_pill("⏰", seg["hook"]["pill"], size=int(50 * s))
+                    sc["hook_pill"] = graphics.icon_pill(seg["hook"].get("pill_icon", "⏰"), seg["hook"]["pill"], size=int(50 * s))
             if seg.get("recap"):
                 sc["recap"] = self._recap_rows(si)
                 sc["recap_head"] = graphics.title_text(seg["recap"].get("title", "पूरा प्लान"), int(92 * s), fill=YELLOW)
@@ -229,7 +257,8 @@ class Story:
             if not seg.get("place"):
                 continue
             txt = f"{seg.get('time', '')}  •  {seg['place']}"
-            cost = seg.get("cost_label") or (f"₹{seg['cost']}" if seg.get("cost") else "फ़्री")
+            cost = seg.get("recap_cost") or (seg.get("cost_label") if not self.ep.get("budget") else None) \
+                or (f"₹{seg['cost']}" if seg.get("cost") else "फ़्री")
             rows.append((graphics.label_pill(txt, size=int(44 * self.s), fill=(255, 255, 255)),
                          graphics.label_pill(cost, size=int(44 * self.s))))
         return rows
@@ -309,7 +338,15 @@ def render_frame(i):
 
     # top bar: logo + clock + day progress
     frame.alpha_composite(st.logo, (int(24 * s), int(40 * s)))
-    hr = st.hour_at(t)
+    budget = st.ep.get("budget")
+    if budget and not seg.get("recap"):
+        cost = seg.get("cost") or 0
+        left = budget - sc["spent_before"] - cost * smooth((dt - 0.6) / 0.9)
+        wl = _wallet(left, budget, W)
+        frame.alpha_composite(wl, (W - wl.width - int(26 * s), int(44 * s)))
+        if "time" in sc:
+            _pop(frame, sc["time"], W - wl.width / 2 - 26 * s, 44 * s + wl.height + 14 * s + sc["time"].height / 2, dt, 0.35)
+    hr = None if budget else st.hour_at(t)
     if hr is not None and not seg.get("recap"):
         csz = int(150 * s)
         frame.alpha_composite(_clock(hr, csz), (W - csz - int(30 * s), int(40 * s)))

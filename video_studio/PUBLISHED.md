@@ -22,3 +22,4 @@
 | 18 | 2026-11-30 | भारत के 7 बेहतरीन जंगल सफ़ारी नेशनल पार्क | `episodes/ep18_jungle_safari.json` | `output/ep18_jungle_safari/ep18_jungle_safari.mp4` |
 | 19 | 2026-11-30 | भारत की 7 सबसे खूबसूरत घाटियाँ | `episodes/ep19_khoobsurat_ghatiyan.json` | `output/ep19_khoobsurat_ghatiyan/ep19_khoobsurat_ghatiyan.mp4` |
 | 20 | 2026-12-02 | एक दिन में जयपुर (नया फ़ॉर्मेट: एक शहर, एक दिन) | `episodes/ep20_ek_din_me_jaipur.json` | `output/ep20_ek_din_me_jaipur/ep20_ek_din_me_jaipur.mp4` |
+| 21 | 2026-12-02 | ₹5000 में गोवा कैसे घूमें (नया फ़ॉर्मेट: बजट ट्रिप) | `episodes/ep21_5000_me_goa.json` | `output/ep21_5000_me_goa/ep21_5000_me_goa.mp4` |
