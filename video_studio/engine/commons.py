@@ -56,10 +56,10 @@ def search(query, limit=8, width=500):
     return out
 
 
-def candidates(query, key, limit=8):
+def candidates(query, key, limit=8, width=500):
     d = os.path.join(ROOT, "output", "commons", key)
     os.makedirs(d, exist_ok=True)
-    res = search(query, limit)
+    res = search(query, limit, width)
     for i, r in enumerate(res):
         import hashlib
         path = os.path.join(d, f"cand_{i}_{hashlib.sha1(r['title'].encode()).hexdigest()[:8]}.jpg")
@@ -72,7 +72,7 @@ def candidates(query, key, limit=8):
             from PIL import Image
             import io
             im = Image.open(io.BytesIO(data)).convert("RGB")
-            im.thumbnail((1000, 1000))
+            im.thumbnail((1000, 1000) if width <= 500 else (2000, 2000))
             im.save(path, quality=92)
             time.sleep(4.0)
         r["file"] = path
