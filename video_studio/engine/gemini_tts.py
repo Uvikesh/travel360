@@ -297,6 +297,25 @@ def _estimate_words(text, dur):
     return out
 
 
+def _cut_end_burst(x, win=0.05):
+    """Some takes end with a short loud glitch after the last word (after >= 0.15 s of silence). Cut it."""
+    n = int(win * SR)
+    k = len(x) // n
+    if k < 20:
+        return x
+    r = np.sqrt((x[: k * n].reshape(k, n) ** 2).mean(1))
+    tail = 0
+    while tail < k and r[k - 1 - tail] > 0.02:
+        tail += 1
+    quiet = 0
+    while tail + quiet < k and r[k - 1 - tail - quiet] <= 0.02:
+        quiet += 1
+    if 0 < tail * win <= 0.4 and quiet * win >= 0.15:
+        print(f"  cut {tail * win:.2f}s glitch at the end of the take")
+        return x[: (k - tail - quiet // 2) * n]
+    return x
+
+
 def narrate(ep):
     """Returns [(wav_path, duration, words)] per segment."""
     if ep["tts"].get("per_segment", True):
@@ -316,6 +335,7 @@ def narrate(ep):
     if not os.path.exists(raw):
         np.save(raw, _request_any(script, voice, tts.get("models") or [model]))
     x = np.load(raw)
+    x = _cut_end_burst(x)
     if tts.get("strip_spoken_style", True):
         x = _strip_spoken_prefix_checked(x, raw)
     # reference timing from the edge-tts voice (cached, free) -> where each line should end + word positions

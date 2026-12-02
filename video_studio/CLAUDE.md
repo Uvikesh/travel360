@@ -90,6 +90,10 @@ Round stickers center-crop photos. For tall/portrait photos, statues, towers, pe
 before rendering: no cut heads, faces, tops of monuments or statues.
 
 ## Practical
+- Photo-story formats (no map): `python3 -m engine.story episodes/<ep>.json [--stills ...]`; see ep20 for the JSON
+  (segments: photo/place/time/clock/cost/cost_label/fact, hook, recap, endcard + endcard.next). Full-size photos:
+  `commons.candidates(q, key, width=1280)` then `engine.story.pick_photo(key, n, 'name.jpg')` → assets/photos (+credits).
+  Check each line with a per-segment transcription before rendering.
 - Render: `python3 -m engine.render episodes/<ep>.json [--preview|--stills 1,5]` (from `video_studio/`).
 - edge-tts goes through `HTTPS_PROXY` automatically. The free endpoint is flaky, so retries are built in.
 - Topic choice (owner's update, 2026-11-20): do NOT force "every state / all 36" lists any more, because it made
