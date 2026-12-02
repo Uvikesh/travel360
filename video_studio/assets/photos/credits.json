@@ -262,5 +262,53 @@
   "page": "https://commons.wikimedia.org/wiki/File:Photograph_of_the_Golden_Temple_at-night,_Amritsar,_Punjab,_India,_April_2023.jpg",
   "license": "CC BY-SA 4.0",
   "artist": "MaplesyrupSushi"
+ },
+ "ud_hook.jpg": {
+  "title": "File:Udaipur Lake Pichola Sunset.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Udaipur_Lake_Pichola_Sunset.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Pallav.journo"
+ },
+ "ud_city.jpg": {
+  "title": "File:City Palace, Udaipur, 20191207 0501 6900.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:City_Palace,_Udaipur,_20191207_0501_6900.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Jakub Hałun"
+ },
+ "ud_pichola.jpg": {
+  "title": "File:20191207 Łódź turystyczna na Jeziorze Pichola 1406 7139.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:20191207_%C5%81%C3%B3d%C5%BA_turystyczna_na_Jeziorze_Pichola_1406_7139.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Jakub Hałun"
+ },
+ "ud_bagore.jpg": {
+  "title": "File:Traditional Rajasthani dance at Bagore Ki Haveli.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Traditional_Rajasthani_dance_at_Bagore_Ki_Haveli.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Advaraut"
+ },
+ "ud_fateh.jpg": {
+  "title": "File:Fateh Sagar Lake, Udaipur, Rajasthan.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Fateh_Sagar_Lake,_Udaipur,_Rajasthan.jpg",
+  "license": "CC BY 3.0",
+  "artist": "LIPIKA1704"
+ },
+ "ud_thali.jpg": {
+  "title": "File:Rajasthani thali - Mahabhog Thali, Pune - Maharashtra - 001.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Rajasthani_thali_-_Mahabhog_Thali,_Pune_-_Maharashtra_-_001.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Bhuppigraphy"
+ },
+ "ud_oldcity.jpg": {
+  "title": "File:Gangaur Ghat Udaipur.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Gangaur_Ghat_Udaipur.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Deepank Ranka"
+ },
+ "ud_thumb.jpg": {
+  "title": "File:20191207 City Palace, Udaipur 1701 7325.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:20191207_City_Palace,_Udaipur_1701_7325.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Jakub Hałun"
  }
 }
