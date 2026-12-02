@@ -487,7 +487,11 @@ def main():
     creds = json.load(open(os.path.join(PHOTOS, "credits.json"), encoding="utf-8"))
     used = {sc["seg"].get("photo") for sc in st.scenes} | {ep["thumbnail"].get("photo")}
     lines = ["फ़ोटो क्रेडिट (Wikimedia Commons):"]
-    lines += [f"- {c['title'][5:]} — {c['artist']} — {c['license']} — {c['page']}" for f_, c in creds.items() if f_ in used]
+    seen = set()
+    for f_, c in creds.items():
+        if f_ in used and c["page"] not in seen:
+            seen.add(c["page"])
+            lines.append(f"- {c['title'][5:]} — {c['artist']} — {c['license']} — {c['page']}")
     lines += ["", "आवाज़: AI (Google Gemini TTS)."]
     open(os.path.join(outdir, "credits.txt"), "w", encoding="utf-8").write("\n".join(lines))
     print(f"done in {time.time() - t0:.0f}s -> {out}")

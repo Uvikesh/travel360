@@ -3,4 +3,3 @@ The top item is the video being made now. Its end card teases item 2. Move each 
 1. एक दिन में वाराणसी (एक शहर, एक दिन)
 2. ₹3000 में ऋषिकेश (बजट ट्रिप)
 3. एक दिन में अमृतसर (एक शहर, एक दिन)
-4. ₹2000 में मनाली? (बजट ट्रिप) — verify prices first
