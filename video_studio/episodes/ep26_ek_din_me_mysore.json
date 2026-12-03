@@ -1,0 +1,137 @@
+{
+ "format": "city_day",
+ "title": "एक दिन में मैसूर",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "tts": {
+  "engine": "gemini",
+  "voice": "Hali",
+  "model": "gemini-3.8-flash-tts",
+  "style": "Read this in Hindi like a fun, energetic, excited Indian YouTuber talking to friends. Fast, punchy, smiling voice, with a short pause between paragraphs:",
+  "per_segment": false
+ },
+ "logo": "assets/brand/storyspark_logo.png",
+ "logo_size": 140,
+ "music_gain_db": -21,
+ "gap": 0.05,
+ "day_hours": [
+  6,
+  20
+ ],
+ "thumbnail": {
+  "photo": "my_thumb.jpg",
+  "lines": [
+   "एक दिन में",
+   "मैसूर"
+  ],
+  "colors": [
+   "white",
+   "yellow"
+  ],
+  "size": 140,
+  "clock": 19.0,
+  "pill": "पूरा दिन सिर्फ़ ₹450 में",
+  "pill_icon": "💰"
+ },
+ "segments": [
+  {
+   "text": "मैसूर में सिर्फ़ एक दिन? पहाड़ी मंदिर से, नाचते फ़व्वारों तक, पूरा प्लान, घड़ी के साथ!",
+   "photo": "my_hook.jpg",
+   "hook": {
+    "lines": [
+     "एक दिन में",
+     "मैसूर"
+    ],
+    "pill": "सुबह से रात तक का प्लान"
+   }
+  },
+  {
+   "text": "सुबह सात बजे, चामुंडी हिल! रास्ते में, एक ही पत्थर से बना, पंद्रह फ़ीट ऊँचा नंदी। दर्शन फ़्री।",
+   "photo": "my_nandi.jpg",
+   "place": "चामुंडी हिल",
+   "time": "सुबह 7:00",
+   "clock": 7.0,
+   "cost": 0,
+   "cost_label": "दर्शन फ़्री",
+   "cost_icon": "🛕",
+   "fact": "एक ही पत्थर का नंदी"
+  },
+  {
+   "text": "दस बजे, मैसूर पैलेस! रविवार की शाम, ये क़रीब एक लाख बल्बों से जगमगाता है। टिकट, लगभग एक सौ बीस।",
+   "photo": "my_palace.jpg",
+   "place": "मैसूर पैलेस",
+   "time": "सुबह 10:00",
+   "clock": 10.0,
+   "cost": 120,
+   "cost_label": "टिकट ₹120",
+   "fact": "रविवार शाम ~1 लाख बल्ब"
+  },
+  {
+   "text": "एक बजे, लंच में, कुरकुरा मैसूर मसाला डोसा! लगभग अस्सी रुपये।",
+   "photo": "my_dosa.jpg",
+   "place": "मैसूर मसाला डोसा",
+   "time": "दोपहर 1:00",
+   "clock": 13.0,
+   "cost": 80,
+   "cost_label": "डोसा ₹80",
+   "cost_icon": "🍽️"
+  },
+  {
+   "text": "ढाई बजे, देवराज मार्केट! फूलों के ढेर, और असली मैसूर पाक। लगभग पचास रुपये।",
+   "photo": "my_market.jpg",
+   "place": "देवराज मार्केट",
+   "time": "दोपहर 2:30",
+   "clock": 14.5,
+   "cost": 50,
+   "cost_label": "मैसूर पाक ₹50",
+   "cost_icon": "🌼",
+   "fact": "फूल + मैसूर पाक"
+  },
+  {
+   "text": "साढ़े तीन बजे, सेंट फ़िलोमिना चर्च। ऊँची मीनारें, गॉथिक शैली। एंट्री फ़्री।",
+   "photo": "my_church.jpg",
+   "place": "सेंट फ़िलोमिना चर्च",
+   "time": "दोपहर 3:30",
+   "clock": 15.5,
+   "cost": 0,
+   "cost_label": "एंट्री फ़्री",
+   "cost_icon": "⛪",
+   "fact": "गॉथिक शैली"
+  },
+  {
+   "text": "और शाम साढ़े छह बजे, बृंदावन गार्डन का म्यूज़िकल फ़व्वारा! बस और टिकट मिलाकर, लगभग दो सौ।",
+   "photo": "my_brindavan.jpg",
+   "place": "बृंदावन गार्डन",
+   "time": "शाम 6:30",
+   "clock": 18.5,
+   "cost": 200,
+   "cost_label": "बस + टिकट ₹200",
+   "cost_icon": "⛲",
+   "fact": "म्यूज़िकल फ़व्वारा"
+  },
+  {
+   "text": "पूरे दिन का ख़र्च, बस साढ़े चार सौ रुपये! शहर में ऑटो का किराया अलग।",
+   "photo": "my_brindavan.jpg",
+   "recap": {
+    "title": "पूरा प्लान",
+    "total": "कुल लगभग ₹450 (ऑटो अलग)"
+   }
+  },
+  {
+   "text": "पसंद आया तो लाइक, शेयर, सब्सक्राइब! अगली वीडियो: पाँच हज़ार में मनाली कैसे घूमें। सब्सक्राइब कर लो, ताकि छूटे नहीं! और कमेंट करो, अगला शहर कौन सा?",
+   "photo": "my_hook.jpg",
+   "endcard": true
+  }
+ ],
+ "endcard": {
+  "title": "प्लान पसंद आया?",
+  "next": "₹5000 में मनाली कैसे घूमें",
+  "ask": "अगला शहर कौन सा?",
+  "ask2": "कमेंट करके बताओ"
+ },
+ "music_seed": 17,
+ "bpm": 102
+}
