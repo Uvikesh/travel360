@@ -350,6 +350,15 @@ def narrate(ep):
             print("  transcript alignment failed, using pause DP:", e)
     if parts is None:
         parts = _split(x, [r[1] for r in take_refs])
+    # manual fix for a cut in the wrong place: {"line index": seconds} moves the START of that line later (+)
+    # or earlier (-); the audio moves to/from the previous line
+    for k, sec in (tts.get("shift_cut") or {}).items():
+        i, n = int(k), int(abs(sec) * SR)
+        if 0 < i < len(parts):
+            if sec > 0:
+                parts[i - 1], parts[i] = np.concatenate([parts[i - 1], parts[i][:n]]), parts[i][n:]
+            else:
+                parts[i - 1], parts[i] = parts[i - 1][:-n], np.concatenate([parts[i - 1][-n:], parts[i]])
     bad = [i for i, (p, r) in enumerate(zip(parts, take_refs)) if len(p) / SR > 1.8 * r[1] + 1.5]
     if bad and tts.get("_retry", 0) < 2:
         # the model repeated or added text (seen in practice) -> throw this take away and record a new one
@@ -385,7 +394,7 @@ def narrate(ep):
             if tail:
                 p = p[: tail[-1][0] + int(0.08 * SR)]
         p = _trim(p)
-        wav = os.path.join(CACHE, f"gemini_{key}_{i:02d}_{hashlib.sha1((t + str(i in tts.get('drop_tail', []))).encode()).hexdigest()[:6]}.wav")
+        wav = os.path.join(CACHE, f"gemini_{key}_{i:02d}_{hashlib.sha1((t + str(i in tts.get('drop_tail', [])) + str((tts.get('shift_cut') or {}).get(str(i))) + str((tts.get('shift_cut') or {}).get(str(i + 1)))).encode()).hexdigest()[:6]}.wav")
         if not os.path.exists(wav):
             subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-",
                             "-ar", "48000", wav], input=p.astype(np.float32).tobytes(), check=True)

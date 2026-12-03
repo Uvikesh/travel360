@@ -12,7 +12,10 @@
   "voice": "Hali",
   "model": "gemini-3.8-flash-tts",
   "style": "Read this in Hindi like a fun, energetic, excited Indian YouTuber talking to friends. Fast, punchy, smiling voice, with a short pause between paragraphs:",
-  "per_segment": false
+  "per_segment": false,
+  "shift_cut": {
+   "1": 0.5
+  }
  },
  "logo": "assets/brand/storyspark_logo.png",
  "logo_size": 140,
@@ -66,7 +69,7 @@
    "cost_icon": "🛏️"
   },
   {
-   "text": "दिन एक: देवदार के जंगल में, हिडिम्बा देवी मंदिर! पंद्रह सौ तिरपन में बना। एंट्री फ़्री।",
+   "text": "दिन एक: देवदार के जंगल में, हिडिम्बा देवी मंदिर! पंद्रह सौ तिरपन में बना। और शाम को ओल्ड मनाली की गलियाँ। सब फ़्री!",
    "photo": "mn_hadimba.jpg",
    "place": "हिडिम्बा मंदिर",
    "time": "दिन 1",
@@ -74,16 +77,6 @@
    "cost_label": "एंट्री फ़्री",
    "cost_icon": "🛕",
    "fact": "1553 में बना मंदिर"
-  },
-  {
-   "text": "फिर वशिष्ठ के गर्म पानी के कुंड! कड़ाके की ठंड में, गरम पानी। फ़्री!",
-   "photo": "mn_vashisht.jpg",
-   "place": "वशिष्ठ कुंड",
-   "time": "दिन 1",
-   "cost": 0,
-   "cost_label": "फ़्री",
-   "cost_icon": "♨️",
-   "fact": "प्राकृतिक गर्म पानी"
   },
   {
    "text": "दिन दो: सोलंग घाटी! सर्दियों में यहाँ बर्फ़ मिलती है। लोकल बस और शेयर्ड टैक्सी, लगभग चार सौ।",
