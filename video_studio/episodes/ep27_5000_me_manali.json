@@ -1,0 +1,136 @@
+{
+ "format": "budget",
+ "budget": 5000,
+ "title": "₹5000 में मनाली",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "tts": {
+  "engine": "gemini",
+  "voice": "Hali",
+  "model": "gemini-3.8-flash-tts",
+  "style": "Read this in Hindi like a fun, energetic, excited Indian YouTuber talking to friends. Fast, punchy, smiling voice, with a short pause between paragraphs:",
+  "per_segment": false
+ },
+ "logo": "assets/brand/storyspark_logo.png",
+ "logo_size": 140,
+ "music_gain_db": -21,
+ "gap": 0.05,
+ "bpm": 106,
+ "music_seed": 19,
+ "thumbnail": {
+  "photo": "mn_thumb.jpg",
+  "lines": [
+   "₹5000 में",
+   "मनाली?"
+  ],
+  "colors": [
+   "yellow",
+   "white"
+  ],
+  "size": 140,
+  "pill": "दिल्ली से 3 दिन",
+  "pill_icon": "👛"
+ },
+ "segments": [
+  {
+   "text": "सिर्फ़ पाँच हज़ार रुपये में, दिल्ली से मनाली, तीन दिन! बर्फ़ीले पहाड़ों के बीच! ऊपर वॉलेट देखते रहो।",
+   "photo": "mn_hook.jpg",
+   "hook": {
+    "lines": [
+     "₹5000 में",
+     "मनाली"
+    ],
+    "pill": "दिल्ली से 3 दिन",
+    "pill_icon": "👛"
+   }
+  },
+  {
+   "text": "दिल्ली से सरकारी बस, आना-जाना, लगभग अठारह सौ।",
+   "photo": "mn_bus.jpg",
+   "place": "सरकारी बस",
+   "time": "आना-जाना",
+   "cost": 1800,
+   "cost_label": "दिल्ली-मनाली ₹1800",
+   "cost_icon": "🚌"
+  },
+  {
+   "text": "रहना: ओल्ड मनाली में हॉस्टल का डॉर्म, दो रातें, लगभग एक हज़ार।",
+   "photo": "mn_old.jpg",
+   "place": "ओल्ड मनाली हॉस्टल",
+   "time": "2 रातें",
+   "cost": 1000,
+   "cost_label": "₹500 × 2 = ₹1000",
+   "cost_icon": "🛏️"
+  },
+  {
+   "text": "दिन एक: देवदार के जंगल में, हिडिम्बा देवी मंदिर! पंद्रह सौ तिरपन में बना। एंट्री फ़्री।",
+   "photo": "mn_hadimba.jpg",
+   "place": "हिडिम्बा मंदिर",
+   "time": "दिन 1",
+   "cost": 0,
+   "cost_label": "एंट्री फ़्री",
+   "cost_icon": "🛕",
+   "fact": "1553 में बना मंदिर"
+  },
+  {
+   "text": "फिर वशिष्ठ के गर्म पानी के कुंड! कड़ाके की ठंड में, गरम पानी। फ़्री!",
+   "photo": "mn_vashisht.jpg",
+   "place": "वशिष्ठ कुंड",
+   "time": "दिन 1",
+   "cost": 0,
+   "cost_label": "फ़्री",
+   "cost_icon": "♨️",
+   "fact": "प्राकृतिक गर्म पानी"
+  },
+  {
+   "text": "दिन दो: सोलंग घाटी! सर्दियों में यहाँ बर्फ़ मिलती है। लोकल बस और शेयर्ड टैक्सी, लगभग चार सौ।",
+   "photo": "mn_solang.jpg",
+   "place": "सोलंग घाटी",
+   "time": "दिन 2",
+   "cost": 400,
+   "cost_label": "लोकल सफ़र ₹400",
+   "cost_icon": "🏔️",
+   "fact": "सर्दियों में बर्फ़"
+  },
+  {
+   "text": "दिन तीन: जोगिनी झरने तक छोटा सा ट्रेक। बिल्कुल फ़्री!",
+   "photo": "mn_jogini.jpg",
+   "place": "जोगिनी झरना",
+   "time": "दिन 3",
+   "cost": 0,
+   "cost_label": "फ़्री",
+   "cost_icon": "🥾"
+  },
+  {
+   "text": "खाना: हिमाचली सिड्डू, और गरम मैगी! तीन दिन में, लगभग एक हज़ार।",
+   "photo": "mn_siddu.jpg",
+   "place": "सिड्डू + खाना",
+   "time": "3 दिन",
+   "cost": 1000,
+   "cost_label": "खाना ₹1000",
+   "cost_icon": "🍲"
+  },
+  {
+   "text": "कुल ख़र्च, बयालीस सौ! बचे आठ सौ, गरम जैकेट किराए पर ले लो! बस, बर्फ़ में रास्ते बंद हो सकते हैं, मौसम देखकर जाना।",
+   "photo": "mn_hook.jpg",
+   "recap": {
+    "title": "पूरा बजट",
+    "total": "कुल ₹4200 • बचे ₹800"
+   }
+  },
+  {
+   "text": "पसंद आया तो लाइक, शेयर, सब्सक्राइब! अगली वीडियो: एक दिन में हैदराबाद। सब्सक्राइब कर लो, ताकि छूटे नहीं! और कमेंट करो, अगला बजट ट्रिप कहाँ का?",
+   "photo": "mn_solang.jpg",
+   "endcard": true
+  }
+ ],
+ "endcard": {
+  "title": "बजट पसंद आया?",
+  "next": "एक दिन में हैदराबाद",
+  "ask": "अगला बजट ट्रिप कहाँ का?",
+  "ask2": "कमेंट करके बताओ"
+ }
+}
