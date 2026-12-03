@@ -27,3 +27,4 @@
 | 23 | 2026-12-02 | ₹3000 में ऋषिकेश (बजट ट्रिप) | `episodes/ep23_3000_me_rishikesh.json` | `output/ep23_3000_me_rishikesh/ep23_3000_me_rishikesh.mp4` |
 | 24 | 2026-12-02 | एक दिन में अमृतसर (एक शहर, एक दिन) | `episodes/ep24_ek_din_me_amritsar.json` | `output/ep24_ek_din_me_amritsar/ep24_ek_din_me_amritsar.mp4` |
 | 25 | 2026-12-02 | ₹4000 में उदयपुर (बजट ट्रिप) | `episodes/ep25_4000_me_udaipur.json` | `output/ep25_4000_me_udaipur/ep25_4000_me_udaipur.mp4` |
+| 26 | 2026-12-03 | एक दिन में मैसूर (एक शहर, एक दिन) | `episodes/ep26_ek_din_me_mysore.json` | `output/ep26_ek_din_me_mysore/ep26_ek_din_me_mysore.mp4` |

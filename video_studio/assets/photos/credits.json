@@ -310,5 +310,53 @@
   "page": "https://commons.wikimedia.org/wiki/File:20191207_City_Palace,_Udaipur_1701_7325.jpg",
   "license": "CC BY-SA 4.0",
   "artist": "Jakub Hałun"
+ },
+ "my_hook.jpg": {
+  "title": "File:Mysuru Palace - Night View.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Mysuru_Palace_-_Night_View.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Ingo Mehling"
+ },
+ "my_nandi.jpg": {
+  "title": "File:S-KA-567 Monolithic Bull Mysore.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:S-KA-567_Monolithic_Bull_Mysore.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "MADHURANTHAKAN JAGADEESAN"
+ },
+ "my_palace.jpg": {
+  "title": "File:Mysore Palace - Amba Vilas Palace.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Mysore_Palace_-_Amba_Vilas_Palace.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Whistleraja"
+ },
+ "my_dosa.jpg": {
+  "title": "File:Mysore Masala Dosa.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Mysore_Masala_Dosa.jpg",
+  "license": "CC BY-SA 3.0",
+  "artist": "Arjunm101"
+ },
+ "my_market.jpg": {
+  "title": "File:Devaraja Market, Mysore (306989724).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Devaraja_Market,_Mysore_(306989724).jpg",
+  "license": "CC BY-SA 2.0",
+  "artist": "Avinash Bhat"
+ },
+ "my_church.jpg": {
+  "title": "File:St. Philomena's Church, Mysore 1.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:St._Philomena%27s_Church,_Mysore_1.JPG",
+  "license": "CC BY-SA 3.0",
+  "artist": "Uttej41"
+ },
+ "my_brindavan.jpg": {
+  "title": "File:Brindavan Garden Mysore fountain2.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Brindavan_Garden_Mysore_fountain2.JPG",
+  "license": "Public domain",
+  "artist": "Ezhuttukari at Malayalam Wikipedia"
+ },
+ "my_thumb.jpg": {
+  "title": "File:Mysore palace at night 17.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Mysore_palace_at_night_17.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Pinakpani"
  }
 }
