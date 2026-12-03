@@ -11,7 +11,10 @@
   "voice": "Hali",
   "model": "gemini-3.8-flash-tts",
   "style": "Read this in Hindi like a fun, energetic, excited Indian YouTuber talking to friends. Fast, punchy, smiling voice, with a short pause between paragraphs:",
-  "per_segment": false
+  "per_segment": false,
+  "shift_cut": {
+   "5": -0.35
+  }
  },
  "logo": "assets/brand/storyspark_logo.png",
  "logo_size": 140,
@@ -46,7 +49,8 @@
      "हैदराबाद"
     ],
     "pill": "सुबह से रात तक का प्लान"
-   }
+   },
+   "photo_y": 0.43
   },
   {
    "text": "सुबह आठ बजे, गोलकोंडा किला! कहते हैं, नीचे दरवाज़े पर ताली बजाओ, तो ऊपर तक सुनाई देती है। टिकट, लगभग पच्चीस।",
