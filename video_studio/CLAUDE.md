@@ -71,6 +71,14 @@ The owner uploads these Shorts to earn from Shorts ad revenue. Every decision mu
   The teased topic MUST really be the next video made. Keep the queue in `NEXT.md`: the top line is what the current
   video teases, and when a video is published, move its line to PUBLISHED.md.
 
+## Stop the swipe-away (owner's data, 2026-12-04: 73% swiped away in the first seconds)
+- **Frame 0 must already sell the video**: full-screen sharp photo (`hook.full`, default on; pick a scenic photo where
+  cropping cuts no monument), big title text visible on the very first frame (no fade/pop-in), a red badge with the
+  payoff (`hook.badge`, e.g. "₹550 बचे भी!"), fast punch-out zoom.
+- **First spoken line = the payoff/result in < 2 s**, not an intro: "दो दिन पुष्कर घूमा, ख़र्च सिर्फ़ ₹2450!" beats
+  "सिर्फ़ ₹3000 में..."; then "पूरा हिसाब देखो". Never start with greetings, the channel name or "आज हम...".
+- Keep the whole video 45–55 s and cut to the first stop by ~3 s.
+
 ## End card (every video)
 The last segment is always the CTA end card (`"beats": [{"endcard": true}]` + the episode's `"endcard"` block):
 big StorySpark logo, "वीडियो पसंद आया?", 👍 लाइक / 🔁 शेयर / 🔔 सब्सक्राइब buttons, and

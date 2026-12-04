@@ -227,6 +227,23 @@ class Story:
             if seg.get("fact"):
                 sc["fact"] = graphics.icon_pill("💡", seg["fact"], size=int(44 * s), fill=YELLOW,
                                                 outline=(255, 255, 255))
+            if seg.get("hook") and seg["hook"].get("full", True) and seg.get("photo"):
+                im = grade(Image.open(os.path.join(PHOTOS, seg["photo"])).convert("RGB"))
+                k = max(W * 1.15 / im.width, H * 1.15 / im.height)
+                im = im.resize((int(im.width * k), int(im.height * k)), Image.LANCZOS)
+                fx = seg["hook"].get("focus_x", 0.5)
+                x0 = int(min(max(fx * im.width - W * 1.15 / 2, 0), im.width - W * 1.15))
+                y0 = (im.height - int(H * 1.15)) // 2
+                sc["full"] = im.crop((x0, y0, x0 + int(W * 1.15), y0 + int(H * 1.15))).convert("RGBA")
+                g = np.zeros((H, 1), np.float32)
+                ys = np.linspace(0, 1, H)[:, None]
+                g = np.clip((ys - 0.5) / 0.5, 0, 1) ** 1.3 * 215 + np.clip((0.22 - ys) / 0.22, 0, 1) * 120
+                sc["shade"] = Image.fromarray(np.dstack([np.zeros((H, W, 3), np.uint8),
+                                                         np.repeat(g, W, 1).astype(np.uint8)]), "RGBA")
+                if seg["hook"].get("badge"):
+                    b = graphics.icon_pill(seg["hook"].get("badge_icon", "🔥"), seg["hook"]["badge"], size=int(64 * s),
+                                           fill=(235, 45, 45), fg=(255, 255, 255), outline=(255, 255, 255))
+                    sc["badge"] = b.rotate(6, resample=Image.BICUBIC, expand=True)
             if seg.get("hook"):
                 sc["hook"] = [graphics.title_text(l, int(c * s), fill=YELLOW if k % 2 else (255, 255, 255))
                               for k, (l, c) in enumerate(zip(seg["hook"]["lines"], seg["hook"].get("sizes", [110, 170])))]
@@ -311,6 +328,14 @@ def _photo_layer(sc, t, W, H):
     cw, ch = int(bg.width / bz * 1.0 / 1.0), int(bg.height / bz)
     x0, y0 = (bg.width - cw) // 2, (bg.height - ch) // 2
     frame.alpha_composite(bg.crop((x0, y0, x0 + cw, y0 + ch)).resize((W, H), Image.BILINEAR))
+    if "full" in sc:                      # hook: sharp full-screen photo, fast punch-out zoom 1.15 -> 1.0
+        f = sc["full"]
+        z = 1.0 + 0.15 * (1 - min(1, (t - sc["t0"]) / 2.2)) ** 2
+        cw, ch = int(W * z), int(H * z)
+        x0, y0 = (f.width - cw) // 2, (f.height - ch) // 2
+        frame.alpha_composite(f.crop((x0, y0, x0 + cw, y0 + ch)).resize((W, H), Image.BILINEAR))
+        frame.alpha_composite(sc["shade"])
+        return frame
     if sc["seg"].get("endcard"):
         return frame                      # end card: blurred photo only, no card behind the buttons
     card = sc["card"]
@@ -360,12 +385,20 @@ def render_frame(i):
             _pop(frame, sc["time"], W / 2, 175 * s + sc["time"].height / 2, dt, 0.35)
 
     if "hook" in sc:
-        y = H * 0.76
+        # visible on the very first frame (the frame Shorts viewers decide on), with a quick punch
+        punch = 1.0 + 0.10 * (1 - smooth(dt / 0.35))
+        y = H * (0.70 if "full" in sc else 0.76)
         for k2, im in enumerate(sc["hook"]):
-            _pop(frame, im, W / 2, y, dt - 0.15 * k2, 0.45)
+            img = im if punch == 1.0 else im.resize((int(im.width * punch), int(im.height * punch)), Image.BILINEAR)
+            _paste(frame, img, int(W / 2 - img.width / 2), int(y - img.height / 2))
             y += im.height * 0.95
+        if "badge" in sc:
+            b = sc["badge"]
+            wob = 1.0 + 0.05 * math.sin(dt * 7)
+            img = b.resize((int(b.width * wob), int(b.height * wob)), Image.BILINEAR)
+            _paste(frame, img, int(W / 2 - img.width / 2), int(H * 0.53 - img.height / 2))
         if "hook_pill" in sc:
-            _pop(frame, sc["hook_pill"], W / 2, H * 0.20, dt - 0.5, 0.4)
+            _paste(frame, sc["hook_pill"], int(W / 2 - sc["hook_pill"].width / 2), int(H * 0.17))
 
     if "title" in sc:
         _pop(frame, sc["title"], W / 2, H * 0.775, dt - 0.1, 0.4)
