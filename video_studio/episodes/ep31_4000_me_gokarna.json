@@ -12,7 +12,11 @@
   "voice": "Hali",
   "model": "gemini-3.8-flash-tts",
   "style": "Read this in Hindi like a fun, energetic, excited Indian YouTuber talking to friends. Fast, punchy, smiling voice, with a short pause between paragraphs:",
-  "per_segment": false
+  "per_segment": false,
+  "shift_cut": {
+   "3": -0.8,
+   "5": -0.63
+  }
  },
  "logo": "assets/brand/storyspark_logo.png",
  "logo_size": 140,
@@ -82,14 +86,14 @@
    "cost_icon": "🛕"
   },
   {
-   "text": "शाम को ओम बीच! ऊपर से देखो, ओम जैसा आकार। बिल्कुल फ़्री।",
+   "text": "शाम को ओम बीच पर सूर्यास्त! चट्टानों के बीच सुनहरा पानी। बिल्कुल फ़्री।",
    "photo": "go_om.jpg",
    "place": "ओम बीच",
    "time": "दिन 1 शाम",
    "cost": 0,
    "cost_label": "फ़्री",
    "cost_icon": "🏖️",
-   "fact": "ओम जैसा आकार"
+   "fact": "चट्टानों वाला बीच"
   },
   {
    "text": "दिन दो: पहाड़ी रास्ते से, हाफ़ मून और पैराडाइज़ बीच तक ट्रेक! फ़्री।",

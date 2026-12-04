@@ -562,5 +562,53 @@
   "page": "https://commons.wikimedia.org/wiki/File:Cantilever_howrah_bridge%5E_kolkatta_-_panoramio.jpg",
   "license": "CC BY 3.0",
   "artist": "rajaraman sundaram"
+ },
+ "go_hook.jpg": {
+  "title": "File:Sunset in the Arabian sea, Kudle Beach, Gokarna, Karnataka.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Sunset_in_the_Arabian_sea,_Kudle_Beach,_Gokarna,_Karnataka.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Pranabandhu Nayak"
+ },
+ "go_bus.jpg": {
+  "title": "File:Hassan KSRTC bus stand (2026), Karnataka (01).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Hassan_KSRTC_bus_stand_(2026),_Karnataka_(01).jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Gpkp"
+ },
+ "go_kudle.jpg": {
+  "title": "File:Kudle beach gokarna.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Kudle_beach_gokarna.jpg",
+  "license": "CC BY 2.5",
+  "artist": "Happyshopper"
+ },
+ "go_temple.jpg": {
+  "title": "File:Dravidian style Gopura of Mahabaleshwar temple at Gokaran.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Dravidian_style_Gopura_of_Mahabaleshwar_temple_at_Gokaran.jpg",
+  "license": "CC BY-SA 3.0",
+  "artist": "Nvvchar"
+ },
+ "go_om.jpg": {
+  "title": "File:Om Beach, Gokarna (Sunset).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Om_Beach,_Gokarna_(Sunset).jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Saransh Gupta"
+ },
+ "go_paradise.jpg": {
+  "title": "File:PXL 20260103 054657562.MP Paradise beach gokarna Paradise Beach Trail, Gokarna, Karnataka 581326 15.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:PXL_20260103_054657562.MP_Paradise_beach_gokarna_Paradise_Beach_Trail,_Gokarna,_Karnataka_581326_15.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Sourabh.biswas003"
+ },
+ "go_fish.jpg": {
+  "title": "File:Coastal Fish Thali with Rava Fried Fish.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Coastal_Fish_Thali_with_Rava_Fried_Fish.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Sannidhishetty"
+ },
+ "go_thumb.jpg": {
+  "title": "File:Kudle beach gokarna.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Kudle_beach_gokarna.jpg",
+  "license": "CC BY 2.5",
+  "artist": "Happyshopper"
  }
 }
