@@ -1,0 +1,136 @@
+{
+ "format": "budget",
+ "budget": 3000,
+ "title": "₹3000 में पुष्कर-अजमेर",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "tts": {
+  "engine": "gemini",
+  "voice": "Hali",
+  "model": "gemini-3.8-flash-tts",
+  "style": "Read this in Hindi like a fun, energetic, excited Indian YouTuber talking to friends. Fast, punchy, smiling voice, with a short pause between paragraphs:",
+  "per_segment": false
+ },
+ "logo": "assets/brand/storyspark_logo.png",
+ "logo_size": 140,
+ "music_gain_db": -21,
+ "gap": 0.05,
+ "bpm": 100,
+ "music_seed": 29,
+ "thumbnail": {
+  "photo": "pu_thumb.jpg",
+  "lines": [
+   "₹3000 में",
+   "पुष्कर?"
+  ],
+  "colors": [
+   "yellow",
+   "white"
+  ],
+  "size": 140,
+  "pill": "दिल्ली से 2 दिन",
+  "pill_icon": "👛"
+ },
+ "segments": [
+  {
+   "text": "सिर्फ़ तीन हज़ार रुपये में, दिल्ली से पुष्कर और अजमेर, दो दिन! ऊपर वॉलेट देखते रहो।",
+   "photo": "pu_hook.jpg",
+   "hook": {
+    "lines": [
+     "₹3000 में",
+     "पुष्कर-अजमेर"
+    ],
+    "pill": "दिल्ली से 2 दिन",
+    "pill_icon": "👛"
+   }
+  },
+  {
+   "text": "दिल्ली से अजमेर, सरकारी बस, आना-जाना, लगभग ग्यारह सौ।",
+   "photo": "pu_bus.jpg",
+   "place": "दिल्ली से बस",
+   "time": "आना-जाना",
+   "cost": 1100,
+   "cost_label": "दिल्ली-अजमेर ₹1100",
+   "cost_icon": "🚌"
+  },
+  {
+   "text": "दिन एक: अजमेर की आना सागर झील, किनारे की सैर। फ़्री!",
+   "photo": "pu_anasagar.jpg",
+   "place": "आना सागर झील",
+   "time": "दिन 1",
+   "cost": 0,
+   "cost_label": "फ़्री",
+   "cost_icon": "🌊"
+  },
+  {
+   "text": "फिर लोकल बस से पुष्कर, आना-जाना, लगभग सौ रुपये। रहना हॉस्टल में, लगभग पाँच सौ।",
+   "photo": "pu_lake.jpg",
+   "place": "पुष्कर पहुँचे!",
+   "time": "दिन 1 शाम",
+   "cost": 600,
+   "cost_label": "बस ₹100 + हॉस्टल ₹500",
+   "cost_icon": "🛏️",
+   "fact": "झील के चारों ओर 52 घाट"
+  },
+  {
+   "text": "शाम को पुष्कर झील के घाट, और सूर्यास्त! बिल्कुल फ़्री।",
+   "photo": "pu_sunset.jpg",
+   "place": "पुष्कर का सूर्यास्त",
+   "time": "दिन 1 शाम",
+   "cost": 0,
+   "cost_label": "फ़्री",
+   "cost_icon": "🌅"
+  },
+  {
+   "text": "दिन दो: ब्रह्मा मंदिर! दुनिया में ब्रह्मा जी के, गिने-चुने मंदिरों में से एक। दर्शन फ़्री।",
+   "photo": "pu_brahma.jpg",
+   "place": "ब्रह्मा मंदिर",
+   "time": "दिन 2",
+   "cost": 0,
+   "cost_label": "दर्शन फ़्री",
+   "cost_icon": "🛕",
+   "fact": "गिने-चुने ब्रह्मा मंदिरों में से एक"
+  },
+  {
+   "text": "फिर रोपवे से, पहाड़ी पर सावित्री मंदिर! ऊपर से पूरा पुष्कर। लगभग डेढ़ सौ।",
+   "photo": "pu_savitri.jpg",
+   "place": "सावित्री मंदिर",
+   "time": "दिन 2",
+   "cost": 150,
+   "cost_label": "रोपवे ₹150",
+   "cost_icon": "🚡",
+   "fact": "ऊपर से पूरा पुष्कर"
+  },
+  {
+   "text": "खाना: गरम मालपुआ, और राजस्थानी थाली! दो दिन में, लगभग छह सौ।",
+   "photo": "pu_malpua.jpg",
+   "place": "मालपुआ + खाना",
+   "time": "2 दिन",
+   "cost": 600,
+   "cost_label": "खाना ₹600",
+   "cost_icon": "🍽️"
+  },
+  {
+   "text": "कुल ख़र्च, चौबीस सौ पचास! बचे साढ़े पाँच सौ! बस, कार्तिक मेले के समय, दाम बहुत बढ़ जाते हैं।",
+   "photo": "pu_lake.jpg",
+   "recap": {
+    "title": "पूरा बजट",
+    "total": "कुल ₹2450 • बचे ₹550"
+   }
+  },
+  {
+   "text": "पसंद आया तो लाइक, शेयर, सब्सक्राइब! अगली वीडियो: एक दिन में कोलकाता। सब्सक्राइब कर लो, ताकि छूटे नहीं! और कमेंट करो, अगला बजट ट्रिप कहाँ का?",
+   "photo": "pu_lake.jpg",
+   "endcard": true
+  }
+ ],
+ "endcard": {
+  "title": "बजट पसंद आया?",
+  "next": "एक दिन में कोलकाता",
+  "ask": "अगला बजट ट्रिप कहाँ का?",
+  "ask2": "कमेंट करके बताओ"
+ }
+}
