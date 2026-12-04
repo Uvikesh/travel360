@@ -460,5 +460,59 @@
   "page": "https://commons.wikimedia.org/wiki/File:Charminar_Hyderabad_1.jpg",
   "license": "CC BY-SA 3.0",
   "artist": "DidierTais"
+ },
+ "pu_hook.jpg": {
+  "title": "File:Sunset on Pushkar Lake-155390024.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Sunset_on_Pushkar_Lake-155390024.jpg",
+  "license": "CC BY 4.0",
+  "artist": "Immanuelle"
+ },
+ "pu_train.jpg": {
+  "title": "File:Ajmer Junction railway station in Rajasthan 08.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Ajmer_Junction_railway_station_in_Rajasthan_08.jpg",
+  "license": "CC BY 4.0",
+  "artist": "Pinakpani"
+ },
+ "pu_anasagar.jpg": {
+  "title": "File:Ana Sagar Lake Baradari,Ajmer.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Ana_Sagar_Lake_Baradari,Ajmer.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Dharma Teja Karri"
+ },
+ "pu_lake.jpg": {
+  "title": "File:Pushkar, India, Pushkar Lake and Ghats, Twilight.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Pushkar,_India,_Pushkar_Lake_and_Ghats,_Twilight.jpg",
+  "license": "CC BY 4.0",
+  "artist": "Vyacheslav Argenberg"
+ },
+ "pu_sunset.jpg": {
+  "title": "File:Sunset on Pushkar Lake-155390457.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Sunset_on_Pushkar_Lake-155390457.jpg",
+  "license": "CC BY 4.0",
+  "artist": "Immanuelle"
+ },
+ "pu_brahma.jpg": {
+  "title": "File:Pushkar Brahma Temple, at Pushkar in Rajasthan 09.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Pushkar_Brahma_Temple,_at_Pushkar_in_Rajasthan_09.jpg",
+  "license": "CC BY 4.0",
+  "artist": "Pinakpani"
+ },
+ "pu_savitri.jpg": {
+  "title": "File:Pushkar Ropeway.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Pushkar_Ropeway.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Aparajita Dasgupta"
+ },
+ "pu_malpua.jpg": {
+  "title": "File:Bengali Holi special sweet dish.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Bengali_Holi_special_sweet_dish.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Senjuti Dey"
+ },
+ "pu_thumb.jpg": {
+  "title": "File:Pushkar, India, Pushkar Lake and Ghats, Twilight.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Pushkar,_India,_Pushkar_Lake_and_Ghats,_Twilight.jpg",
+  "license": "CC BY 4.0",
+  "artist": "Vyacheslav Argenberg"
  }
 }

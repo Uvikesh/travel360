@@ -12,7 +12,10 @@
   "voice": "Hali",
   "model": "gemini-3.8-flash-tts",
   "style": "Read this in Hindi like a fun, energetic, excited Indian YouTuber talking to friends. Fast, punchy, smiling voice, with a short pause between paragraphs:",
-  "per_segment": false
+  "per_segment": false,
+  "shift_cut": {
+   "3": 0.55
+  }
  },
  "logo": "assets/brand/storyspark_logo.png",
  "logo_size": 140,
@@ -23,7 +26,7 @@
  "thumbnail": {
   "photo": "pu_thumb.jpg",
   "lines": [
-   "₹2450 में",
+   "₹1950 में",
    "पुष्कर?"
   ],
   "colors": [
@@ -36,31 +39,31 @@
  },
  "segments": [
   {
-   "text": "दो दिन पुष्कर घूमा, ख़र्च सिर्फ़ चौबीस सौ पचास! पूरा हिसाब देखो।",
+   "text": "दो दिन पुष्कर घूमा, ख़र्च सिर्फ़ उन्नीस सौ पचास! पूरा हिसाब देखो।",
    "photo": "pu_hook.jpg",
    "hook": {
     "lines": [
-     "₹2450 में",
+     "₹1950 में",
      "पुष्कर-अजमेर"
     ],
     "sizes": [
      120,
      150
     ],
-    "badge": "₹550 बचे भी!",
+    "badge": "₹1050 बचे भी!",
     "badge_icon": "🤑",
     "pill": "दिल्ली से 2 दिन",
     "pill_icon": "👛"
    }
   },
   {
-   "text": "दिल्ली से अजमेर, सरकारी बस, आना-जाना, लगभग ग्यारह सौ।",
-   "photo": "pu_bus.jpg",
-   "place": "दिल्ली से बस",
+   "text": "दिल्ली से अजमेर, ट्रेन की स्लीपर क्लास, आना-जाना, लगभग छह सौ।",
+   "photo": "pu_train.jpg",
+   "place": "ट्रेन, स्लीपर क्लास",
    "time": "आना-जाना",
-   "cost": 1100,
-   "cost_label": "दिल्ली-अजमेर ₹1100",
-   "cost_icon": "🚌"
+   "cost": 600,
+   "cost_label": "दिल्ली-अजमेर ₹600",
+   "cost_icon": "🚆"
   },
   {
    "text": "दिन एक: अजमेर की आना सागर झील, किनारे की सैर। फ़्री!",
@@ -120,11 +123,11 @@
    "cost_icon": "🍽️"
   },
   {
-   "text": "कुल ख़र्च, चौबीस सौ पचास! बचे साढ़े पाँच सौ! बस, कार्तिक मेले के समय, दाम बहुत बढ़ जाते हैं।",
+   "text": "कुल ख़र्च, उन्नीस सौ पचास! बचे एक हज़ार पचास! बस, पुष्कर मेले के समय, दाम बहुत बढ़ जाते हैं।",
    "photo": "pu_lake.jpg",
    "recap": {
     "title": "पूरा बजट",
-    "total": "कुल ₹2450 • बचे ₹550"
+    "total": "कुल ₹1950 • बचे ₹1050"
    }
   },
   {
