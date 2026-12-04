@@ -1,0 +1,133 @@
+{
+ "format": "budget",
+ "budget": 4000,
+ "title": "₹4000 में गोकर्णा",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "tts": {
+  "engine": "gemini",
+  "voice": "Hali",
+  "model": "gemini-3.8-flash-tts",
+  "style": "Read this in Hindi like a fun, energetic, excited Indian YouTuber talking to friends. Fast, punchy, smiling voice, with a short pause between paragraphs:",
+  "per_segment": false
+ },
+ "logo": "assets/brand/storyspark_logo.png",
+ "logo_size": 140,
+ "music_gain_db": -21,
+ "gap": 0.05,
+ "bpm": 108,
+ "music_seed": 37,
+ "thumbnail": {
+  "photo": "go_thumb.jpg",
+  "lines": [
+   "₹2900 में",
+   "गोकर्णा?"
+  ],
+  "colors": [
+   "yellow",
+   "white"
+  ],
+  "size": 140,
+  "pill": "बेंगलुरु से 2 दिन",
+  "pill_icon": "👛"
+ },
+ "segments": [
+  {
+   "text": "दो दिन गोकर्णा, चार बीच, और खर्चा, सिर्फ़ उनतीस सौ! पूरा हिसाब देखो।",
+   "photo": "go_hook.jpg",
+   "hook": {
+    "lines": [
+     "₹2900 में",
+     "गोकर्णा"
+    ],
+    "sizes": [
+     120,
+     160
+    ],
+    "badge": "₹1100 बचे भी!",
+    "badge_icon": "🤑",
+    "pill": "बेंगलुरु से 2 दिन",
+    "pill_icon": "👛"
+   }
+  },
+  {
+   "text": "बेंगलुरु से रात की बस, आना-जाना, लगभग तेरह सौ।",
+   "photo": "go_bus.jpg",
+   "place": "रात की बस",
+   "time": "आना-जाना",
+   "cost": 1300,
+   "cost_label": "बेंगलुरु-गोकर्णा ₹1300",
+   "cost_icon": "🚌"
+  },
+  {
+   "text": "रहना: कुडले बीच के पास हॉस्टल, लगभग छह सौ।",
+   "photo": "go_kudle.jpg",
+   "place": "कुडले बीच",
+   "time": "1 रात",
+   "cost": 600,
+   "cost_label": "हॉस्टल ₹600",
+   "cost_icon": "🛏️",
+   "fact": "बीच के पास सस्ता रहना"
+  },
+  {
+   "text": "दिन एक: महाबलेश्वर मंदिर! पुराना शिव मंदिर, दर्शन फ़्री।",
+   "photo": "go_temple.jpg",
+   "place": "महाबलेश्वर मंदिर",
+   "time": "दिन 1",
+   "cost": 0,
+   "cost_label": "दर्शन फ़्री",
+   "cost_icon": "🛕"
+  },
+  {
+   "text": "शाम को ओम बीच! ऊपर से देखो, ओम जैसा आकार। बिल्कुल फ़्री।",
+   "photo": "go_om.jpg",
+   "place": "ओम बीच",
+   "time": "दिन 1 शाम",
+   "cost": 0,
+   "cost_label": "फ़्री",
+   "cost_icon": "🏖️",
+   "fact": "ओम जैसा आकार"
+  },
+  {
+   "text": "दिन दो: पहाड़ी रास्ते से, हाफ़ मून और पैराडाइज़ बीच तक ट्रेक! फ़्री।",
+   "photo": "go_paradise.jpg",
+   "place": "बीच ट्रेक",
+   "time": "दिन 2",
+   "cost": 0,
+   "cost_label": "फ़्री",
+   "cost_icon": "🥾",
+   "fact": "हाफ़ मून + पैराडाइज़"
+  },
+  {
+   "text": "खाना और लोकल ऑटो, दो दिन में, लगभग हज़ार।",
+   "photo": "go_fish.jpg",
+   "place": "खाना + ऑटो",
+   "time": "2 दिन",
+   "cost": 1000,
+   "cost_label": "₹1000",
+   "cost_icon": "🍛"
+  },
+  {
+   "text": "कुल ख़र्च, उनतीस सौ! बचे ग्यारह सौ! बस, ट्रेक पर पानी और जूते साथ रखना।",
+   "photo": "go_hook.jpg",
+   "recap": {
+    "title": "पूरा बजट",
+    "total": "कुल ₹2900 • बचे ₹1100"
+   }
+  },
+  {
+   "text": "पसंद आया तो लाइक, शेयर, सब्सक्राइब! अगली वीडियो: एक दिन में दिल्ली। सब्सक्राइब कर लो, ताकि छूटे नहीं! और कमेंट करो, अगला बजट ट्रिप कहाँ का?",
+   "photo": "go_om.jpg",
+   "endcard": true
+  }
+ ],
+ "endcard": {
+  "title": "बजट पसंद आया?",
+  "next": "एक दिन में दिल्ली",
+  "ask": "अगला बजट ट्रिप कहाँ का?",
+  "ask2": "कमेंट करके बताओ"
+ }
+}
