@@ -514,5 +514,53 @@
   "page": "https://commons.wikimedia.org/wiki/File:Pushkar,_India,_Pushkar_Lake_and_Ghats,_Twilight.jpg",
   "license": "CC BY 4.0",
   "artist": "Vyacheslav Argenberg"
+ },
+ "ko_hook.jpg": {
+  "title": "File:Howrah bridge or Rabindra Setu 03.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Howrah_bridge_or_Rabindra_Setu_03.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Pinakpani"
+ },
+ "ko_howrah.jpg": {
+  "title": "File:Cantilever howrah bridge^ kolkatta - panoramio.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Cantilever_howrah_bridge%5E_kolkatta_-_panoramio.jpg",
+  "license": "CC BY 3.0",
+  "artist": "rajaraman sundaram"
+ },
+ "ko_dakshin.jpg": {
+  "title": "File:Dakshineswar Kali Temple, Dakshineswar, North 24 Parganas district, India.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Dakshineswar_Kali_Temple,_Dakshineswar,_North_24_Parganas_district,_India.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Ravi Dwivedi"
+ },
+ "ko_college.jpg": {
+  "title": "File:Old second-hand books being sold by a shopkeeper at the College Street in Kolkata, West Bengal.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Old_second-hand_books_being_sold_by_a_shopkeeper_at_the_College_Street_in_Kolkata,_West_Bengal.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Billjones94"
+ },
+ "ko_puchka.jpg": {
+  "title": "File:Crispy Pani Puri.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Crispy_Pani_Puri.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Teena Sometimes"
+ },
+ "ko_victoria.jpg": {
+  "title": "File:Victoria Memorial, Kolkata - West facade 01.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Victoria_Memorial,_Kolkata_-_West_facade_01.jpg",
+  "license": "CC BY-SA 3.0",
+  "artist": "Bernard Gagnon"
+ },
+ "ko_prinsep.jpg": {
+  "title": "File:Prinsep Ghat Evening.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Prinsep_Ghat_Evening.jpg",
+  "license": "CC BY-SA 3.0",
+  "artist": "Swarnasekhar Kumar"
+ },
+ "ko_thumb.jpg": {
+  "title": "File:Cantilever howrah bridge^ kolkatta - panoramio.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Cantilever_howrah_bridge%5E_kolkatta_-_panoramio.jpg",
+  "license": "CC BY 3.0",
+  "artist": "rajaraman sundaram"
  }
 }
