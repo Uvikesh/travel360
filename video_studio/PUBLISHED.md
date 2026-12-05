@@ -33,3 +33,4 @@
 | 29 | 2026-12-04 | ₹1950 में पुष्कर-अजमेर (बजट ट्रिप, नई तेज़ शुरुआत) | `episodes/ep29_3000_me_pushkar.json` | `output/ep29_3000_me_pushkar/ep29_3000_me_pushkar.mp4` |
 | 30 | 2026-12-04 | ₹190 में पूरा कोलकाता (एक शहर, एक दिन) | `episodes/ep30_ek_din_me_kolkata.json` | `output/ep30_ek_din_me_kolkata/ep30_ek_din_me_kolkata.mp4` |
 | 31 | 2026-12-04 | ₹2900 में गोकर्णा (बजट ट्रिप) | `episodes/ep31_4000_me_gokarna.json` | `output/ep31_4000_me_gokarna/ep31_4000_me_gokarna.mp4` |
+| 32 | 2026-12-05 | ₹490 में पूरी दिल्ली (एक शहर, एक दिन) | `episodes/ep32_ek_din_me_delhi.json` | `output/ep32_ek_din_me_delhi/ep32_ek_din_me_delhi.mp4` |
