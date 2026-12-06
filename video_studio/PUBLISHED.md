@@ -37,3 +37,4 @@
 | 33 | 2026-12-06 | ₹1500 में वृंदावन-मथुरा (बजट ट्रिप) | `episodes/ep33_3000_me_vrindavan.json` | `output/ep33_3000_me_vrindavan/ep33_3000_me_vrindavan.mp4` |
 | 34 | 2026-12-06 | ₹255 में ताजमहल + आगरा (एक शहर, एक दिन) | `episodes/ep34_ek_din_me_agra.json` | `output/ep34_ek_din_me_agra/ep34_ek_din_me_agra.mp4` |
 | 35 | 2026-12-06 | ₹1550 में हम्पी (बजट ट्रिप) | `episodes/ep35_2500_me_hampi.json` | `output/ep35_2500_me_hampi/ep35_2500_me_hampi.mp4` |
+| 36 | 2026-12-06 | ₹255 में पूरा अहमदाबाद (एक शहर, एक दिन) | `episodes/ep36_ek_din_me_ahmedabad.json` | `output/ep36_ek_din_me_ahmedabad/ep36_ek_din_me_ahmedabad.mp4` |

@@ -796,5 +796,47 @@
   "page": "https://commons.wikimedia.org/wiki/File:Vittala_Temple_-_Garuda_Stone_Chariot_-_Rupesh_Sarkar_-_24.jpg",
   "license": "CC BY-SA 4.0",
   "artist": "Rupeshsarkar"
+ },
+ "ah_hook.jpg": {
+  "title": "File:Stepwell of adalaj.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Stepwell_of_adalaj.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Rahilarious"
+ },
+ "ah_adalaj.jpg": {
+  "title": "File:Adalaj Stepwell first floor View.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Adalaj_Stepwell_first_floor_View.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Pandyavaibh"
+ },
+ "ah_sabarmati.jpg": {
+  "title": "File:Hriday Kunj at Sabarmati Ashram (47580).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Hriday_Kunj_at_Sabarmati_Ashram_(47580).jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Nizil Shah"
+ },
+ "ah_dhokla.jpg": {
+  "title": "File:Gujarati Dhokla (Khaman Dhokla).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Gujarati_Dhokla_(Khaman_Dhokla).jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Bhavana Homecook"
+ },
+ "ah_sidi.jpg": {
+  "title": "File:Carved Mesh of Sidi Saiyyed Mosque Ahmedabad Gujarat DSC001.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Carved_Mesh_of_Sidi_Saiyyed_Mosque_Ahmedabad_Gujarat_DSC001.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Snehrashmi"
+ },
+ "ah_atal.jpg": {
+  "title": "File:Sabarmati riverfront and Atal Pedestrian Bridge 06.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Sabarmati_riverfront_and_Atal_Pedestrian_Bridge_06.jpg",
+  "license": "CC0",
+  "artist": "Pravega"
+ },
+ "ah_thumb.jpg": {
+  "title": "File:Carved Mesh of Sidi Saiyyed Mosque Ahmedabad Gujarat DSC001.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Carved_Mesh_of_Sidi_Saiyyed_Mosque_Ahmedabad_Gujarat_DSC001.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Snehrashmi"
  }
 }
