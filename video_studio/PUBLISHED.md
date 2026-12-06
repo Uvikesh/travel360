@@ -34,3 +34,4 @@
 | 30 | 2026-12-04 | ₹190 में पूरा कोलकाता (एक शहर, एक दिन) | `episodes/ep30_ek_din_me_kolkata.json` | `output/ep30_ek_din_me_kolkata/ep30_ek_din_me_kolkata.mp4` |
 | 31 | 2026-12-04 | ₹2900 में गोकर्णा (बजट ट्रिप) | `episodes/ep31_4000_me_gokarna.json` | `output/ep31_4000_me_gokarna/ep31_4000_me_gokarna.mp4` |
 | 32 | 2026-12-05 | ₹490 में पूरी दिल्ली (एक शहर, एक दिन) | `episodes/ep32_ek_din_me_delhi.json` | `output/ep32_ek_din_me_delhi/ep32_ek_din_me_delhi.mp4` |
+| 33 | 2026-12-06 | ₹1500 में वृंदावन-मथुरा (बजट ट्रिप) | `episodes/ep33_3000_me_vrindavan.json` | `output/ep33_3000_me_vrindavan/ep33_3000_me_vrindavan.mp4` |

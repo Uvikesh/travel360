@@ -12,7 +12,11 @@
   "voice": "Hali",
   "model": "gemini-3.8-flash-tts",
   "style": "Read this in Hindi like a fun, energetic, excited Indian YouTuber talking to friends. Fast, punchy, smiling voice, with a short pause between paragraphs:",
-  "per_segment": false
+  "per_segment": false,
+  "strip_spoken_style": true,
+  "revoice": [
+   5
+  ]
  },
  "logo": "assets/brand/storyspark_logo.png",
  "logo_size": 140,
@@ -50,7 +54,8 @@
     "badge": "आधे पैसे बचे!",
     "badge_icon": "🤑",
     "pill": "दिल्ली से 2 दिन",
-    "pill_icon": "👛"
+    "pill_icon": "👛",
+    "focus_x": 0.36
    }
   },
   {
