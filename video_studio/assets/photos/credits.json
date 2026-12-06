@@ -748,5 +748,53 @@
   "page": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_in_March_2004.jpg",
   "license": "CC BY-SA 3.0",
   "artist": "Dhirad, picture edited by J. A. Knudsen"
+ },
+ "ha_hook.jpg": {
+  "title": "File:Hampi, India, Rocky landscape of Hampi, Granite rocks of Matanga Hill.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Hampi,_India,_Rocky_landscape_of_Hampi,_Granite_rocks_of_Matanga_Hill.jpg",
+  "license": "CC BY 4.0",
+  "artist": "Vyacheslav Argenberg"
+ },
+ "ha_train.jpg": {
+  "title": "File:Indian Railway - Sleeper Class. - panoramio.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Indian_Railway_-_Sleeper_Class._-_panoramio.jpg",
+  "license": "CC BY 3.0",
+  "artist": "Pastor Sam"
+ },
+ "ha_boulders.jpg": {
+  "title": "File:Hampi 2.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Hampi_2.jpg",
+  "license": "CC BY-SA 3.0",
+  "artist": "Ksuryawanshi"
+ },
+ "ha_virupaksha.jpg": {
+  "title": "File:Complex of Virupaksha Temple, Hampi (01).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Complex_of_Virupaksha_Temple,_Hampi_(01).jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "iMahesh"
+ },
+ "ha_chariot.jpg": {
+  "title": "File:Vittala Temple - Garuda Stone Chariot - Rupesh Sarkar - 24.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Vittala_Temple_-_Garuda_Stone_Chariot_-_Rupesh_Sarkar_-_24.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Rupeshsarkar"
+ },
+ "ha_matanga.jpg": {
+  "title": "File:Sunrise from the top of Matanga hill, Hampi.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Sunrise_from_the_top_of_Matanga_hill,_Hampi.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Sangramgovardhane"
+ },
+ "ha_food.jpg": {
+  "title": "File:Mysore Masala Dosa.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Mysore_Masala_Dosa.jpg",
+  "license": "CC BY-SA 3.0",
+  "artist": "Arjunm101"
+ },
+ "ha_thumb.jpg": {
+  "title": "File:Vittala Temple - Garuda Stone Chariot - Rupesh Sarkar - 24.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Vittala_Temple_-_Garuda_Stone_Chariot_-_Rupesh_Sarkar_-_24.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Rupeshsarkar"
  }
 }
