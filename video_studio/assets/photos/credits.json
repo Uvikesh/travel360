@@ -706,5 +706,47 @@
   "page": "https://commons.wikimedia.org/wiki/File:Prem_Mandir_Vrindavan_IMG_20210731_201554.jpg",
   "license": "CC BY-SA 4.0",
   "artist": "Mettle30"
+ },
+ "ag_hook.jpg": {
+  "title": "File:Taj Mahal Agra India 2025 06.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_Agra_India_2025_06.jpg",
+  "license": "CC BY 4.0",
+  "artist": "Philip Nalangan"
+ },
+ "ag_taj.jpg": {
+  "title": "File:Taj Mahal Front.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_Front.JPG",
+  "license": "CC BY-SA 3.0",
+  "artist": "Shikhar Sharma"
+ },
+ "ag_fort.jpg": {
+  "title": "File:20191204 Czerwony Fort w Agrze 0936 6599.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:20191204_Czerwony_Fort_w_Agrze_0936_6599.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Jakub Hałun"
+ },
+ "ag_baby.jpg": {
+  "title": "File:Itimad-ud-Daulah’s Tomb.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Itimad-ud-Daulah%E2%80%99s_Tomb.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Rohit Sharma"
+ },
+ "ag_mehtab.jpg": {
+  "title": "File:View of Taj from Mehtab Bagh 08.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:View_of_Taj_from_Mehtab_Bagh_08.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Darshanavenugopal"
+ },
+ "ag_petha.jpg": {
+  "title": "File:Petha kesari.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Petha_kesari.JPG",
+  "license": "CC BY-SA 4.0",
+  "artist": "PJ.wikilovesfood"
+ },
+ "ag_thumb.jpg": {
+  "title": "File:Taj Mahal in March 2004.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_in_March_2004.jpg",
+  "license": "CC BY-SA 3.0",
+  "artist": "Dhirad, picture edited by J. A. Knudsen"
  }
 }
