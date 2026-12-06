@@ -1,0 +1,133 @@
+{
+ "format": "budget",
+ "budget": 3000,
+ "title": "₹3000 में वृंदावन-मथुरा",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "tts": {
+  "engine": "gemini",
+  "voice": "Hali",
+  "model": "gemini-3.8-flash-tts",
+  "style": "Read this in Hindi like a fun, energetic, excited Indian YouTuber talking to friends. Fast, punchy, smiling voice, with a short pause between paragraphs:",
+  "per_segment": false
+ },
+ "logo": "assets/brand/storyspark_logo.png",
+ "logo_size": 140,
+ "music_gain_db": -21,
+ "gap": 0.05,
+ "bpm": 100,
+ "music_seed": 43,
+ "thumbnail": {
+  "photo": "vr_thumb.jpg",
+  "lines": [
+   "₹1500 में",
+   "वृंदावन-मथुरा?"
+  ],
+  "colors": [
+   "yellow",
+   "white"
+  ],
+  "size": 120,
+  "pill": "दिल्ली से 2 दिन",
+  "pill_icon": "👛"
+ },
+ "segments": [
+  {
+   "text": "दो दिन वृंदावन और मथुरा, और खर्चा, सिर्फ़ पंद्रह सौ! पूरा हिसाब देखो।",
+   "photo": "vr_hook.jpg",
+   "hook": {
+    "lines": [
+     "₹1500 में",
+     "वृंदावन-मथुरा"
+    ],
+    "sizes": [
+     120,
+     130
+    ],
+    "badge": "आधे पैसे बचे!",
+    "badge_icon": "🤑",
+    "pill": "दिल्ली से 2 दिन",
+    "pill_icon": "👛"
+   }
+  },
+  {
+   "text": "दिल्ली से मथुरा, ट्रेन की स्लीपर क्लास, आना-जाना, लगभग तीन सौ।",
+   "photo": "vr_train.jpg",
+   "place": "ट्रेन, स्लीपर क्लास",
+   "time": "आना-जाना",
+   "cost": 300,
+   "cost_label": "दिल्ली-मथुरा ₹300",
+   "cost_icon": "🚆"
+  },
+  {
+   "text": "दिन एक: मथुरा में, श्रीकृष्ण जन्मभूमि और विश्राम घाट। दर्शन फ़्री।",
+   "photo": "vr_ghat.jpg",
+   "place": "विश्राम घाट, मथुरा",
+   "time": "दिन 1",
+   "cost": 0,
+   "cost_label": "दर्शन फ़्री",
+   "cost_icon": "🛕"
+  },
+  {
+   "text": "फिर ई-रिक्शा से वृंदावन, और धर्मशाला में रुकना। लगभग छह सौ।",
+   "photo": "vr_yamuna.jpg",
+   "place": "वृंदावन पहुँचे!",
+   "time": "दिन 1",
+   "cost": 600,
+   "cost_label": "रिक्शा ₹100 + धर्मशाला ₹500",
+   "cost_icon": "🛏️",
+   "fact": "यमुना किनारे केसी घाट"
+  },
+  {
+   "text": "शाम साढ़े सात बजे, प्रेम मंदिर का लाइट शो! रंग बदलती रोशनी। बिल्कुल फ़्री।",
+   "photo": "vr_premnight.jpg",
+   "place": "प्रेम मंदिर",
+   "time": "दिन 1 शाम",
+   "cost": 0,
+   "cost_label": "फ़्री",
+   "cost_icon": "✨",
+   "fact": "रंग बदलती रोशनी"
+  },
+  {
+   "text": "दिन दो: बांके बिहारी मंदिर, और इस्कॉन मंदिर। दर्शन फ़्री।",
+   "photo": "vr_banke.jpg",
+   "place": "बांके बिहारी मंदिर",
+   "time": "दिन 2",
+   "cost": 0,
+   "cost_label": "दर्शन फ़्री",
+   "cost_icon": "🛕",
+   "fact": "सर्दी में सुबह पौने नौ बजे खुलता है"
+  },
+  {
+   "text": "खाना, कचौड़ी, लस्सी, और मथुरा के पेड़े! दो दिन में, लगभग छह सौ।",
+   "photo": "vr_peda.jpg",
+   "place": "पेड़े + खाना",
+   "time": "2 दिन",
+   "cost": 600,
+   "cost_label": "खाना ₹600",
+   "cost_icon": "🍬"
+  },
+  {
+   "text": "कुल ख़र्च, पंद्रह सौ! तीन हज़ार में से, आधे बचे! बस, त्योहारों पर बहुत भीड़ होती है।",
+   "photo": "vr_hook.jpg",
+   "recap": {
+    "title": "पूरा बजट",
+    "total": "कुल ₹1500 • बचे ₹1500"
+   }
+  },
+  {
+   "text": "पसंद आया तो लाइक, शेयर, सब्सक्राइब! अगली वीडियो: एक दिन में आगरा। सब्सक्राइब कर लो, ताकि छूटे नहीं! और कमेंट करो, अगला बजट ट्रिप कहाँ का?",
+   "photo": "vr_hook.jpg",
+   "endcard": true
+  }
+ ],
+ "endcard": {
+  "title": "बजट पसंद आया?",
+  "next": "एक दिन में आगरा",
+  "ask": "अगला बजट ट्रिप कहाँ का?",
+  "ask2": "कमेंट करके बताओ"
+ }
+}
