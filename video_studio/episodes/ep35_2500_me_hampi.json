@@ -1,0 +1,132 @@
+{
+ "format": "budget",
+ "budget": 2500,
+ "title": "₹2500 में हम्पी",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "tts": {
+  "engine": "gemini",
+  "voice": "Hali",
+  "model": "gemini-3.8-flash-tts",
+  "style": "Read this in Hindi like a fun, energetic, excited Indian YouTuber talking to friends. Fast, punchy, smiling voice, with a short pause between paragraphs:",
+  "per_segment": false
+ },
+ "logo": "assets/brand/storyspark_logo.png",
+ "logo_size": 140,
+ "music_gain_db": -21,
+ "gap": 0.05,
+ "bpm": 100,
+ "music_seed": 53,
+ "thumbnail": {
+  "photo": "ha_thumb.jpg",
+  "lines": [
+   "₹1550 में",
+   "हम्पी?"
+  ],
+  "colors": [
+   "yellow",
+   "white"
+  ],
+  "size": 140,
+  "pill": "बेंगलुरु से 2 दिन",
+  "pill_icon": "👛"
+ },
+ "segments": [
+  {
+   "text": "दो दिन हम्पी, पत्थरों का शहर! और खर्चा, सिर्फ़ पंद्रह सौ पचास! पूरा हिसाब देखो।",
+   "photo": "ha_hook.jpg",
+   "hook": {
+    "lines": [
+     "₹1550 में",
+     "हम्पी"
+    ],
+    "sizes": [
+     120,
+     170
+    ],
+    "badge": "₹950 बचे भी!",
+    "badge_icon": "🤑",
+    "pill": "बेंगलुरु से 2 दिन",
+    "pill_icon": "👛"
+   }
+  },
+  {
+   "text": "बेंगलुरु से रात की ट्रेन, स्लीपर क्लास, आना-जाना, लगभग छह सौ।",
+   "photo": "ha_train.jpg",
+   "place": "रात की ट्रेन",
+   "time": "आना-जाना",
+   "cost": 600,
+   "cost_label": "बेंगलुरु-होसपेट ₹600",
+   "cost_icon": "🚆"
+  },
+  {
+   "text": "रहना: हम्पी में डॉर्म बेड, लगभग चार सौ।",
+   "photo": "ha_boulders.jpg",
+   "place": "हम्पी में डॉर्म",
+   "time": "1 रात",
+   "cost": 400,
+   "cost_label": "डॉर्म ₹400",
+   "cost_icon": "🛏️",
+   "fact": "चारों ओर बड़े-बड़े पत्थर"
+  },
+  {
+   "text": "दिन एक: किराए की साइकिल, डेढ़ सौ रोज़! और सीधे विरुपाक्ष मंदिर। दर्शन फ़्री।",
+   "photo": "ha_virupaksha.jpg",
+   "place": "विरुपाक्ष मंदिर",
+   "time": "दिन 1",
+   "cost": 150,
+   "cost_label": "साइकिल ₹150",
+   "cost_icon": "🚲",
+   "fact": "यूनेस्को विश्व धरोहर"
+  },
+  {
+   "text": "फिर विट्ठल मंदिर का पत्थर का रथ! जो पचास के नोट पर छपा है। टिकट, लगभग चालीस।",
+   "photo": "ha_chariot.jpg",
+   "place": "पत्थर का रथ",
+   "time": "दिन 1",
+   "cost": 40,
+   "cost_label": "टिकट ₹40",
+   "fact": "₹50 के नोट पर छपा"
+  },
+  {
+   "text": "दिन दो: सुबह मतंग पहाड़ी से सूर्योदय! पूरा हम्पी, पैरों के नीचे। फ़्री।",
+   "photo": "ha_matanga.jpg",
+   "place": "मतंग पहाड़ी",
+   "time": "दिन 2",
+   "cost": 0,
+   "cost_label": "फ़्री",
+   "cost_icon": "🌅"
+  },
+  {
+   "text": "खाना, दो दिन में, लगभग तीन सौ साठ।",
+   "photo": "ha_food.jpg",
+   "place": "खाना",
+   "time": "2 दिन",
+   "cost": 360,
+   "cost_label": "खाना ₹360",
+   "cost_icon": "🍛"
+  },
+  {
+   "text": "कुल ख़र्च, पंद्रह सौ पचास! बचे साढ़े नौ सौ! बस, दोपहर की धूप तेज़ होती है, पानी और टोपी साथ रखना।",
+   "photo": "ha_hook.jpg",
+   "recap": {
+    "title": "पूरा बजट",
+    "total": "कुल ₹1550 • बचे ₹950"
+   }
+  },
+  {
+   "text": "पसंद आया तो लाइक, शेयर, सब्सक्राइब! अगली वीडियो: एक दिन में अहमदाबाद। सब्सक्राइब कर लो, ताकि छूटे नहीं! और कमेंट करो, अगला बजट ट्रिप कहाँ का?",
+   "photo": "ha_hook.jpg",
+   "endcard": true
+  }
+ ],
+ "endcard": {
+  "title": "बजट पसंद आया?",
+  "next": "एक दिन में अहमदाबाद",
+  "ask": "अगला बजट ट्रिप कहाँ का?",
+  "ask2": "कमेंट करके बताओ"
+ }
+}
