@@ -1,0 +1,133 @@
+{
+ "format": "budget",
+ "budget": 4000,
+ "title": "₹4000 में ऊटी",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "tts": {
+  "engine": "gemini",
+  "voice": "Hali",
+  "model": "gemini-3.8-flash-tts",
+  "style": "Read this in Hindi like a fun, energetic, excited Indian YouTuber talking to friends. Fast, punchy, smiling voice, with a short pause between paragraphs:",
+  "per_segment": false
+ },
+ "logo": "assets/brand/storyspark_logo.png",
+ "logo_size": 140,
+ "music_gain_db": -21,
+ "gap": 0.05,
+ "bpm": 100,
+ "music_seed": 61,
+ "thumbnail": {
+  "photo": "oo_thumb.jpg",
+  "lines": [
+   "₹2350 में",
+   "ऊटी?"
+  ],
+  "colors": [
+   "yellow",
+   "white"
+  ],
+  "size": 140,
+  "pill": "बेंगलुरु से 2 दिन",
+  "pill_icon": "👛"
+ },
+ "segments": [
+  {
+   "text": "दो दिन ऊटी, खिलौना ट्रेन के साथ! और खर्चा, सिर्फ़ तेईस सौ पचास! पूरा हिसाब देखो।",
+   "photo": "oo_hook.jpg",
+   "hook": {
+    "lines": [
+     "₹2350 में",
+     "ऊटी"
+    ],
+    "sizes": [
+     120,
+     170
+    ],
+    "badge": "टॉय ट्रेन भी!",
+    "badge_icon": "🚂",
+    "pill": "बेंगलुरु से 2 दिन",
+    "pill_icon": "👛"
+   }
+  },
+  {
+   "text": "बेंगलुरु से रात की सरकारी बस, आना-जाना, लगभग एक हज़ार।",
+   "photo": "oo_bus.jpg",
+   "place": "सरकारी बस",
+   "time": "आना-जाना",
+   "cost": 1000,
+   "cost_label": "बेंगलुरु-ऊटी ₹1000",
+   "cost_icon": "🚌"
+  },
+  {
+   "text": "रहना: ऊटी में हॉस्टल का डॉर्म, लगभग पाँच सौ।",
+   "photo": "oo_hills.jpg",
+   "place": "ऊटी में डॉर्म",
+   "time": "1 रात",
+   "cost": 500,
+   "cost_label": "डॉर्म ₹500",
+   "cost_icon": "🛏️",
+   "fact": "ठंड है, जैकेट साथ रखो"
+  },
+  {
+   "text": "दिन एक: बॉटनिकल गार्डन! रंग-बिरंगे फूल, और हरी घास। टिकट, लगभग पचास।",
+   "photo": "oo_botanical.jpg",
+   "place": "बॉटनिकल गार्डन",
+   "time": "दिन 1",
+   "cost": 50,
+   "cost_label": "टिकट ₹50",
+   "cost_icon": "🌸"
+  },
+  {
+   "text": "फिर चाय के बाग़ान! पहाड़ों पर हरी चादर। देखना फ़्री।",
+   "photo": "oo_tea.jpg",
+   "place": "चाय के बाग़ान",
+   "time": "दिन 1 शाम",
+   "cost": 0,
+   "cost_label": "फ़्री",
+   "cost_icon": "🍃",
+   "fact": "नीलगिरि की चाय"
+  },
+  {
+   "text": "दिन दो: नीलगिरि की खिलौना ट्रेन! ये यूनेस्को विश्व धरोहर है। ऊटी से कुन्नूर, लगभग दो सौ।",
+   "photo": "oo_train.jpg",
+   "place": "नीलगिरि टॉय ट्रेन",
+   "time": "दिन 2",
+   "cost": 200,
+   "cost_label": "टिकट ₹200",
+   "cost_icon": "🚂",
+   "fact": "यूनेस्को विश्व धरोहर"
+  },
+  {
+   "text": "खाना, और ऊटी की घर की बनी चॉकलेट! दो दिन में, लगभग छह सौ।",
+   "photo": "oo_choc.jpg",
+   "place": "खाना + चॉकलेट",
+   "time": "2 दिन",
+   "cost": 600,
+   "cost_label": "₹600",
+   "cost_icon": "🍫"
+  },
+  {
+   "text": "कुल ख़र्च, तेईस सौ पचास! बचे सोलह सौ पचास! बस, टॉय ट्रेन का टिकट, पहले से बुक करना।",
+   "photo": "oo_hook.jpg",
+   "recap": {
+    "title": "पूरा बजट",
+    "total": "कुल ₹2350 • बचे ₹1650"
+   }
+  },
+  {
+   "text": "पसंद आया तो लाइक, शेयर, सब्सक्राइब! अगली वीडियो: एक दिन में चंडीगढ़। सब्सक्राइब कर लो, ताकि छूटे नहीं! और कमेंट करो, अगला बजट ट्रिप कहाँ का?",
+   "photo": "oo_hook.jpg",
+   "endcard": true
+  }
+ ],
+ "endcard": {
+  "title": "बजट पसंद आया?",
+  "next": "एक दिन में चंडीगढ़",
+  "ask": "अगला बजट ट्रिप कहाँ का?",
+  "ask2": "कमेंट करके बताओ"
+ }
+}
