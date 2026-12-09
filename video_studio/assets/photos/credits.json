@@ -838,5 +838,53 @@
   "page": "https://commons.wikimedia.org/wiki/File:Carved_Mesh_of_Sidi_Saiyyed_Mosque_Ahmedabad_Gujarat_DSC001.jpg",
   "license": "CC BY-SA 4.0",
   "artist": "Snehrashmi"
+ },
+ "oo_hook.jpg": {
+  "title": "File:NMR up train at Kateri Road 05-02-28 04.jpeg",
+  "page": "https://commons.wikimedia.org/wiki/File:NMR_up_train_at_Kateri_Road_05-02-28_04.jpeg",
+  "license": "CC BY 2.5",
+  "artist": "No machine-readable author provided. AHEMSLTD~commonswiki assumed (based on copyright claims)."
+ },
+ "oo_bus.jpg": {
+  "title": "File:Hassan KSRTC bus stand (2026), Karnataka (01).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Hassan_KSRTC_bus_stand_(2026),_Karnataka_(01).jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Gpkp"
+ },
+ "oo_hills.jpg": {
+  "title": "File:Ooty landscape views (5).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Ooty_landscape_views_(5).jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Vinayaraj"
+ },
+ "oo_botanical.jpg": {
+  "title": "File:Botanical Gardens - Ootacamund (Ooty) - India 03.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Botanical_Gardens_-_Ootacamund_(Ooty)_-_India_03.JPG",
+  "license": "CC BY-SA 3.0",
+  "artist": "Adam Jones Adam63"
+ },
+ "oo_tea.jpg": {
+  "title": "File:Glendale Tea Fields Kattery Jul25 A7CR 06095.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Glendale_Tea_Fields_Kattery_Jul25_A7CR_06095.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Timothy A. Gonsalves"
+ },
+ "oo_train.jpg": {
+  "title": "File:Nilgiri Mountain Train.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Nilgiri_Mountain_Train.jpg",
+  "license": "CC BY 2.0",
+  "artist": "Enchant_me"
+ },
+ "oo_food.jpg": {
+  "title": "File:Mysore masala dosa (2912728481).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Mysore_masala_dosa_(2912728481).jpg",
+  "license": "CC0",
+  "artist": "Mike Linksvayer from Oakland, California"
+ },
+ "oo_thumb.jpg": {
+  "title": "File:NMR up train at Kateri Road 05-02-28 04.jpeg",
+  "page": "https://commons.wikimedia.org/wiki/File:NMR_up_train_at_Kateri_Road_05-02-28_04.jpeg",
+  "license": "CC BY 2.5",
+  "artist": "No machine-readable author provided. AHEMSLTD~commonswiki assumed (based on copyright claims)."
  }
 }

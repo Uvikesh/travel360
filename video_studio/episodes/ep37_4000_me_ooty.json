@@ -12,7 +12,11 @@
   "voice": "Hali",
   "model": "gemini-3.8-flash-tts",
   "style": "Read this in Hindi like a fun, energetic, excited Indian YouTuber talking to friends. Fast, punchy, smiling voice, with a short pause between paragraphs:",
-  "per_segment": false
+  "per_segment": false,
+  "shift_cut": {
+   "3": -0.72,
+   "5": -0.8
+  }
  },
  "logo": "assets/brand/storyspark_logo.png",
  "logo_size": 140,
@@ -102,13 +106,13 @@
    "fact": "यूनेस्को विश्व धरोहर"
   },
   {
-   "text": "खाना, और ऊटी की घर की बनी चॉकलेट! दो दिन में, लगभग छह सौ।",
-   "photo": "oo_choc.jpg",
-   "place": "खाना + चॉकलेट",
+   "text": "खाना, गरम डोसा, और नीलगिरि की चाय! दो दिन में, लगभग छह सौ।",
+   "photo": "oo_food.jpg",
+   "place": "डोसा + चाय",
    "time": "2 दिन",
    "cost": 600,
-   "cost_label": "₹600",
-   "cost_icon": "🍫"
+   "cost_label": "खाना ₹600",
+   "cost_icon": "☕"
   },
   {
    "text": "कुल ख़र्च, तेईस सौ पचास! बचे सोलह सौ पचास! बस, टॉय ट्रेन का टिकट, पहले से बुक करना।",
