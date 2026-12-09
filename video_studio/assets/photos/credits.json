@@ -886,5 +886,47 @@
   "page": "https://commons.wikimedia.org/wiki/File:NMR_up_train_at_Kateri_Road_05-02-28_04.jpeg",
   "license": "CC BY 2.5",
   "artist": "No machine-readable author provided. AHEMSLTD~commonswiki assumed (based on copyright claims)."
+ },
+ "ch_hook.jpg": {
+  "title": "File:Sunrise over Sukhna.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Sunrise_over_Sukhna.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Unpetitprole"
+ },
+ "ch_sukhna.jpg": {
+  "title": "File:Shikara - Sukhna Lake - Chandigarh 2016-08-07 (edit).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Shikara_-_Sukhna_Lake_-_Chandigarh_2016-08-07_(edit).jpg",
+  "license": "CC BY 3.0",
+  "artist": "Original:  Biswarup Ganguly\n\nDerivative work:  UnpetitproleX"
+ },
+ "ch_rock.jpg": {
+  "title": "File:Men at rock garden chandigarh.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Men_at_rock_garden_chandigarh.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Anilsahu84"
+ },
+ "ch_chole.jpg": {
+  "title": "File:Chole Bhature 1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Chole_Bhature_1.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Gaurav Dhwaj Khadka"
+ },
+ "ch_rose.jpg": {
+  "title": "File:Zakir Hussain Rose Garden 20180907 154724.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Zakir_Hussain_Rose_Garden_20180907_154724.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Vengolis"
+ },
+ "ch_city.jpg": {
+  "title": "File:Chandigarh Road.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Chandigarh_Road.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Unpetitprole"
+ },
+ "ch_thumb.jpg": {
+  "title": "File:Men at rock garden chandigarh.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Men_at_rock_garden_chandigarh.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Anilsahu84"
  }
 }

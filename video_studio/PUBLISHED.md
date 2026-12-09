@@ -39,3 +39,4 @@
 | 35 | 2026-12-06 | ₹1550 में हम्पी (बजट ट्रिप) | `episodes/ep35_2500_me_hampi.json` | `output/ep35_2500_me_hampi/ep35_2500_me_hampi.mp4` |
 | 36 | 2026-12-06 | ₹255 में पूरा अहमदाबाद (एक शहर, एक दिन) | `episodes/ep36_ek_din_me_ahmedabad.json` | `output/ep36_ek_din_me_ahmedabad/ep36_ek_din_me_ahmedabad.mp4` |
 | 37 | 2026-12-09 | ₹2350 में ऊटी (बजट ट्रिप) | `episodes/ep37_4000_me_ooty.json` | `output/ep37_4000_me_ooty/ep37_4000_me_ooty.mp4` |
+| 38 | 2026-12-09 | ₹130 में पूरा चंडीगढ़ (एक शहर, एक दिन) | `episodes/ep38_ek_din_me_chandigarh.json` | `output/ep38_ek_din_me_chandigarh/ep38_ek_din_me_chandigarh.mp4` |
