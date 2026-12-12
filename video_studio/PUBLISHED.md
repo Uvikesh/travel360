@@ -40,3 +40,4 @@
 | 36 | 2026-12-06 | ₹255 में पूरा अहमदाबाद (एक शहर, एक दिन) | `episodes/ep36_ek_din_me_ahmedabad.json` | `output/ep36_ek_din_me_ahmedabad/ep36_ek_din_me_ahmedabad.mp4` |
 | 37 | 2026-12-09 | ₹2350 में ऊटी (बजट ट्रिप) | `episodes/ep37_4000_me_ooty.json` | `output/ep37_4000_me_ooty/ep37_4000_me_ooty.mp4` |
 | 38 | 2026-12-09 | ₹130 में पूरा चंडीगढ़ (एक शहर, एक दिन) | `episodes/ep38_ek_din_me_chandigarh.json` | `output/ep38_ek_din_me_chandigarh/ep38_ek_din_me_chandigarh.mp4` |
+| 39 | 2026-12-12 | ₹2400 में शिमला (बजट ट्रिप) | `episodes/ep39_3000_me_shimla.json` | `output/ep39_3000_me_shimla/ep39_3000_me_shimla.mp4` |

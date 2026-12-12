@@ -304,6 +304,15 @@ def _cut_end_burst(x, win=0.05):
     if k < 20:
         return x
     r = np.sqrt((x[: k * n].reshape(k, n) ** 2).mean(1))
+    # a rising loud ramp in the last windows (no pause before it) is the same glitch: cut it
+    ramp = 0
+    while ramp + 1 < k and r[k - 1 - ramp] > r[k - 2 - ramp] and r[k - 1 - ramp] > 0.25:
+        ramp += 1
+    if ramp >= 3:
+        print(f"  cut {ramp * win:.2f}s rising glitch at the end of the take")
+        x = x[: (k - ramp) * n]
+        k -= ramp
+        r = r[:k]
     tail = 0
     while tail < k and r[k - 1 - tail] > 0.02:
         tail += 1
