@@ -976,5 +976,47 @@
   "page": "https://commons.wikimedia.org/wiki/File:Christ_Church_-_The_Ridge_Shimla.jpg",
   "license": "CC BY-SA 4.0",
   "artist": "Virusism"
+ },
+ "mu_hook.jpg": {
+  "title": "File:Queen Necklace.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Queen_Necklace.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Jineshpanchal"
+ },
+ "mu_gateway.jpg": {
+  "title": "File:Gateway Of India.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Gateway_Of_India.jpg",
+  "license": "CC BY-SA 3.0",
+  "artist": "Joe Ravi"
+ },
+ "mu_elephanta.jpg": {
+  "title": "File:Elephanta Caves Trimurti.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Elephanta_Caves_Trimurti.jpg",
+  "license": "CC BY 2.0",
+  "artist": "Christian Haugen"
+ },
+ "mu_vadapav.jpg": {
+  "title": "File:Vada Pav.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Vada_Pav.jpg",
+  "license": "CC BY 3.0",
+  "artist": "Deepeshmd"
+ },
+ "mu_cst.jpg": {
+  "title": "File:Close-up of Chhatrapati Shivaji Terminus.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Close-up_of_Chhatrapati_Shivaji_Terminus.jpg",
+  "license": "CC BY-SA 3.0",
+  "artist": "Joe Ravi"
+ },
+ "mu_marine.jpg": {
+  "title": "File:Bombay21.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Bombay21.jpg",
+  "license": "Public domain",
+  "artist": "No machine-readable author provided. Aam422~commonswiki assumed (based on copyright claims)."
+ },
+ "mu_thumb.jpg": {
+  "title": "File:Gateway of India in the evening, Mumbai, India.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Gateway_of_India_in_the_evening,_Mumbai,_India.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "SriSriChinmaya"
  }
 }
