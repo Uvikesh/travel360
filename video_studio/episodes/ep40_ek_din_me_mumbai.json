@@ -1,0 +1,132 @@
+{
+ "format": "city_day",
+ "title": "एक दिन में मुंबई",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "tts": {
+  "engine": "gemini",
+  "voice": "Hali",
+  "model": "gemini-3.8-flash-tts",
+  "style": "Read this in Hindi like a fun, energetic, excited Indian YouTuber talking to friends. Fast, punchy, smiling voice, with a short pause between paragraphs:",
+  "per_segment": false
+ },
+ "logo": "assets/brand/storyspark_logo.png",
+ "logo_size": 140,
+ "music_gain_db": -21,
+ "gap": 0.05,
+ "day_hours": [
+  6,
+  22
+ ],
+ "thumbnail": {
+  "photo": "mu_thumb.jpg",
+  "lines": [
+   "₹500 में",
+   "पूरी मुंबई?"
+  ],
+  "colors": [
+   "yellow",
+   "white"
+  ],
+  "size": 130,
+  "clock": 20.0,
+  "pill": "समंदर पार गुफाएँ भी!",
+  "pill_icon": "⛴️"
+ },
+ "segments": [
+  {
+   "text": "पूरी मुंबई, एक दिन में! समंदर पार की गुफाएँ भी! और खर्चा, सिर्फ़ पाँच सौ! घड़ी के साथ देखो।",
+   "photo": "mu_hook.jpg",
+   "hook": {
+    "lines": [
+     "₹500 में",
+     "पूरी मुंबई"
+    ],
+    "sizes": [
+     120,
+     140
+    ],
+    "badge": "समंदर पार गुफाएँ!",
+    "badge_icon": "⛴️",
+    "pill": "सुबह से रात तक"
+   }
+  },
+  {
+   "text": "सुबह आठ बजे, गेटवे ऑफ़ इंडिया! समंदर के किनारे, शानदार दरवाज़ा। देखना फ़्री।",
+   "photo": "mu_gateway.jpg",
+   "place": "गेटवे ऑफ़ इंडिया",
+   "time": "सुबह 8:00",
+   "clock": 8.0,
+   "cost": 0,
+   "cost_label": "फ़्री",
+   "cost_icon": "🌊"
+  },
+  {
+   "text": "नौ बजे, यहीं से नाव पकड़ो, एलिफेंटा की गुफाएँ! चट्टान में तराशी, यूनेस्को धरोहर। नाव और टिकट, लगभग तीन सौ। सोमवार बंद!",
+   "photo": "mu_elephanta.jpg",
+   "place": "एलिफेंटा गुफाएँ",
+   "time": "सुबह 9:00",
+   "clock": 9.0,
+   "cost": 300,
+   "cost_label": "नाव + टिकट ₹300",
+   "cost_icon": "⛴️",
+   "fact": "सोमवार बंद"
+  },
+  {
+   "text": "दो बजे, मुंबई का असली स्वाद, वड़ा पाव! लगभग तीस रुपये।",
+   "photo": "mu_vadapav.jpg",
+   "place": "वड़ा पाव",
+   "time": "दोपहर 2:00",
+   "clock": 14.0,
+   "cost": 30,
+   "cost_label": "वड़ा पाव ₹30",
+   "cost_icon": "🍔"
+  },
+  {
+   "text": "फिर छत्रपति शिवाजी महाराज टर्मिनस! ये रेलवे स्टेशन भी, यूनेस्को विश्व धरोहर है। बाहर से देखना फ़्री।",
+   "photo": "mu_cst.jpg",
+   "place": "सीएसएमटी स्टेशन",
+   "time": "दोपहर 3:00",
+   "clock": 15.0,
+   "cost": 0,
+   "cost_label": "फ़्री",
+   "cost_icon": "🚉",
+   "fact": "स्टेशन जो धरोहर है"
+  },
+  {
+   "text": "और रात को, मरीन ड्राइव! रोशनी में, क्वीन्स नेकलेस। साथ में पाव भाजी, लगभग एक सौ सत्तर।",
+   "photo": "mu_marine.jpg",
+   "place": "मरीन ड्राइव",
+   "time": "रात 8:00",
+   "clock": 20.0,
+   "cost": 170,
+   "cost_label": "पाव भाजी ₹170",
+   "cost_icon": "✨",
+   "fact": "क्वीन्स नेकलेस"
+  },
+  {
+   "text": "पूरे दिन का ख़र्च, बस पाँच सौ! लोकल ट्रेन और टैक्सी का किराया अलग।",
+   "photo": "mu_marine.jpg",
+   "recap": {
+    "title": "पूरा प्लान",
+    "total": "कुल लगभग ₹500 (लोकल ट्रेन अलग)"
+   }
+  },
+  {
+   "text": "पसंद आया तो लाइक, शेयर, सब्सक्राइब! अगली वीडियो: साढ़े तीन हज़ार में दार्जिलिंग। सब्सक्राइब कर लो, ताकि छूटे नहीं! और कमेंट में बताओ, अगला शहर कौन सा? बताओ ज़रूर!",
+   "photo": "mu_hook.jpg",
+   "endcard": true
+  }
+ ],
+ "endcard": {
+  "title": "प्लान पसंद आया?",
+  "next": "₹3500 में दार्जिलिंग",
+  "ask": "अगला शहर कौन सा?",
+  "ask2": "कमेंट करके बताओ"
+ },
+ "music_seed": 73,
+ "bpm": 108
+}
