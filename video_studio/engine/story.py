@@ -383,7 +383,7 @@ def render_frame(i):
         sb = G["series_badge"]
         frame.alpha_composite(sb, (W - sb.width - int(22 * s), int(44 * s)))
         if "time" in sc:
-            _pop(frame, sc["time"], W - sb.width / 2 - 22 * s, 44 * s + sb.height + 14 * s + sc["time"].height / 2, dt, 0.35)
+            _pop(frame, sc["time"], min(W - sb.width / 2 - 22 * s, W - sc["time"].width / 2 - 22 * s), 44 * s + sb.height + 14 * s + sc["time"].height / 2, dt, 0.35)
     hr = None if (budget or series) else st.hour_at(t)
     if hr is not None and not seg.get("recap"):
         csz = int(150 * s)
