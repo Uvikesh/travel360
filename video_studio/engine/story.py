@@ -374,7 +374,17 @@ def render_frame(i):
         frame.alpha_composite(wl, (W - wl.width - int(26 * s), int(44 * s)))
         if "time" in sc:
             _pop(frame, sc["time"], W - wl.width / 2 - 26 * s, 44 * s + wl.height + 14 * s + sc["time"].height / 2, dt, 0.35)
-    hr = None if budget else st.hour_at(t)
+    series = st.ep.get("series")
+    if series and not seg.get("recap"):
+        if "series_badge" not in G:
+            G["series_badge"] = graphics.icon_pill(series.get("icon", "📅"), f"भाग {series['part']}/{series['of']}",
+                                                  size=int(46 * s), fill=(235, 45, 45), fg=(255, 255, 255),
+                                                  outline=(255, 255, 255))
+        sb = G["series_badge"]
+        frame.alpha_composite(sb, (W - sb.width - int(22 * s), int(44 * s)))
+        if "time" in sc:
+            _pop(frame, sc["time"], W - sb.width / 2 - 22 * s, 44 * s + sb.height + 14 * s + sc["time"].height / 2, dt, 0.35)
+    hr = None if (budget or series) else st.hour_at(t)
     if hr is not None and not seg.get("recap"):
         csz = int(150 * s)
         frame.alpha_composite(_clock(hr, csz), (W - csz - int(30 * s), int(40 * s)))

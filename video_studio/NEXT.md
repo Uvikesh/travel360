@@ -1,6 +1,6 @@
-# Next-video queue: two formats in turn, "एक शहर, एक दिन" ↔ "बजट ट्रिप" (owner's choice, 2026-12-02)
-The top item is the video being made now. Its end card teases item 2. Move each line to PUBLISHED.md once it is published.
-1. ₹3500 में दार्जिलिंग (बजट ट्रिप) — verify prices
-2. एक दिन में जोधपुर (एक शहर, एक दिन)
-3. ₹3000 में मसूरी (बजट ट्रिप) — verify prices
-4. एक दिन में लखनऊ (एक शहर, एक दिन)
+भाग 2 — T20 वर्ल्ड कप 2026: लगातार दूसरी बार (सीरीज़ 2026 क्या खोया क्या पाया)
+भाग 3 — मेडल वाला साल: एशियन गेम्स + कॉमनवेल्थ
+(सीरीज़ ख़त्म होने के बाद) ₹3500 में दार्जिलिंग (बजट ट्रिप)
+एक दिन में जोधपुर
+₹3000 में मसूरी
+एक दिन में लखनऊ
