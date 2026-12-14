@@ -42,4 +42,4 @@
 | 38 | 2026-12-09 | ₹130 में पूरा चंडीगढ़ (एक शहर, एक दिन) | `episodes/ep38_ek_din_me_chandigarh.json` | `output/ep38_ek_din_me_chandigarh/ep38_ek_din_me_chandigarh.mp4` |
 | 39 | 2026-12-12 | ₹2400 में शिमला (बजट ट्रिप) | `episodes/ep39_3000_me_shimla.json` | `output/ep39_3000_me_shimla/ep39_3000_me_shimla.mp4` |
 | 40 | 2026-12-12 | ₹500 में पूरी मुंबई (एक शहर, एक दिन) | `episodes/ep40_ek_din_me_mumbai.json` | `output/ep40_ek_din_me_mumbai/ep40_ek_din_me_mumbai.mp4` |
-| S1 | 2026-12-13 | सीरीज़ 2026 भाग 1/15: 2026 में भारत ने क्या पाया, टॉप 5 | output/s01_2026_top5_paya |
+| S1 | 2026-12-14 | सीरीज़ 2026 भाग 1/15: रुलाया भी, झुमाया भी (पूरा साल 1 मिनट में) | output/s01_2026_rulaya_jhumaya |

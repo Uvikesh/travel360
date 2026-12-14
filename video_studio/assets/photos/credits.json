@@ -1054,5 +1054,23 @@
   "page": "https://commons.wikimedia.org/wiki/File:India_Gate_-_Night.jpg",
   "license": "CC BY-SA 4.0",
   "artist": "Dhimant chovatia"
+ },
+ "s1_trophy.jpg": {
+  "title": "File:ICC Men's T20 World Cup Trophy at COA - BugWarp (10).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:ICC_Men%27s_T20_World_Cup_Trophy_at_COA_-_BugWarp_(10).jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "BugWarp"
+ },
+ "s1_asha.jpg": {
+  "title": "File:RDBurman and Asha Bhosle MI'81.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:RDBurman_and_Asha_Bhosle_MI%2781.JPG",
+  "license": "Public domain",
+  "artist": "Aditijain"
+ },
+ "s1_fireworks.jpg": {
+  "title": "File:Bratislava New Year Fireworks.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Bratislava_New_Year_Fireworks.jpg",
+  "license": "Public domain",
+  "artist": "Ondrejk"
  }
 }

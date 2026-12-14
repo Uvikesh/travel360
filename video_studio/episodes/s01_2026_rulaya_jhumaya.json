@@ -1,0 +1,141 @@
+{
+ "format": "cine",
+ "title": "2026: रुलाया भी, झुमाया भी",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "tts": {
+  "engine": "gemini",
+  "voice": "Hali",
+  "model": "gemini-3.8-flash-tts",
+  "style": "Read this in Hindi like a gripping, emotional Indian YouTube storyteller recapping the year 2026. Energetic and proud for the wins, slow and soft for the sad part about Asha Bhosle ji. Short pause between paragraphs:",
+  "per_segment": false
+ },
+ "logo": "assets/brand/storyspark_logo.png",
+ "logo_size": 140,
+ "music_gain_db": -18,
+ "gap": 0.05,
+ "bpm": 120,
+ "music_seed": 26,
+ "series": {
+  "part": 1,
+  "of": 15
+ },
+ "thumbnail": {
+  "split": [
+   {
+    "f": "s1_trophy.jpg",
+    "fy": 0.35
+   },
+   {
+    "f": "s1_asha.jpg",
+    "bw": true,
+    "fx": 0.62,
+    "fy": 0.3
+   }
+  ],
+  "big": "2026",
+  "lines": [
+   "रुलाया भी,",
+   "झुमाया भी!"
+  ],
+  "labels": [
+   "पाया",
+   "खोया"
+  ]
+ },
+ "endcard": {
+  "title": "वीडियो पसंद आया?",
+  "next": "वर्ल्ड कप फ़ाइनल की पूरी कहानी",
+  "next_part": "भाग 2/15",
+  "ask": "2026 का आपका यादगार पल?"
+ },
+ "segments": [
+  {
+   "text": "दो हज़ार छब्बीस! जिस साल, भारत ने वर्ल्ड कप जीता, और एक अनमोल आवाज़ खो दी। पूरा साल, एक मिनट में!",
+   "photos": [
+    "s1_fireworks.jpg"
+   ],
+   "hook": {
+    "big": "2026",
+    "lines": [
+     "रुलाया भी,",
+     "झुमाया भी!"
+    ],
+    "badge": "1 मिनट में पूरा साल",
+    "badge_icon": "⏱️"
+   }
+  },
+  {
+   "text": "जनवरी! पहली वंदे भारत स्लीपर, पटरी पर दौड़ी! अब रात का सफ़र भी, वंदे भारत में!",
+   "photos": [
+    "s1_vbs.jpg"
+   ],
+   "month": 0,
+   "verdict": "पाया"
+  },
+  {
+   "text": "मार्च! अहमदाबाद, वर्ल्ड कप फ़ाइनल! भारत के, दो सौ पचपन रन! बुमराह के, चार विकेट! और भारत, लगातार दूसरी बार, वर्ल्ड चैंपियन!",
+   "photos": [
+    {
+     "f": "s1_hook.jpg",
+     "fy": 0.7
+    },
+    "s1_t20.jpg",
+    {
+     "f": "s1_trophy.jpg",
+     "fy": 0.45
+    }
+   ],
+   "month": 2,
+   "verdict": "पाया",
+   "counter": {
+    "to": 255,
+    "suffix": " रन",
+    "at": 2.6
+   }
+  },
+  {
+   "text": "पर अप्रैल में, एक आवाज़, हमेशा के लिए ख़ामोश हो गई। आशा भोसले जी। बानवे साल, बारह हज़ार से ज़्यादा गाने।",
+   "photos": [
+    "s1_asha.jpg"
+   ],
+   "month": 3,
+   "verdict": "खोया",
+   "mood": "sad"
+  },
+  {
+   "text": "अक्टूबर! एशियन गेम्स में, भारत के पचासी मेडल! इक्कीस गोल्ड!",
+   "photos": [
+    "s1_asiad.jpg"
+   ],
+   "month": 9,
+   "verdict": "पाया",
+   "counter": {
+    "to": 85,
+    "suffix": " मेडल",
+    "at": 1.6
+   }
+  },
+  {
+   "text": "और दिसंबर! यूएन की रिपोर्ट, भारत पहली बार, हाई ह्यूमन डेवलपमेंट वाले देशों में!",
+   "photos": [
+    {
+     "f": "s1_school.jpg",
+     "fx": 0.52
+    }
+   ],
+   "month": 11,
+   "verdict": "पाया"
+  },
+  {
+   "text": "ये तो बस ट्रेलर था! अगला भाग: वर्ल्ड कप फ़ाइनल की पूरी कहानी। सब्सक्राइब कर लो, ताकि छूटे नहीं! और बताओ, दो हज़ार छब्बीस का, आपका सबसे यादगार पल? बताओ ज़रूर!",
+   "photos": [
+    "s1_fireworks.jpg"
+   ],
+   "endcard": true
+  }
+ ]
+}
