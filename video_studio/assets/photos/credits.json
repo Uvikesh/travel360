@@ -1072,5 +1072,47 @@
   "page": "https://commons.wikimedia.org/wiki/File:Bratislava_New_Year_Fireworks.jpg",
   "license": "Public domain",
   "artist": "Ondrejk"
+ },
+ "s2_aerial.jpg": {
+  "title": "File:Aerial view of Narendra Modi Stadium.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Narendra_Modi_Stadium.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Brihaspati"
+ },
+ "s2_evening.jpg": {
+  "title": "File:Narendra modi stadium 2023 Final between India and Australia.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Narendra_modi_stadium_2023_Final_between_India_and_Australia.jpg",
+  "license": "CC0",
+  "artist": "Ishi6181"
+ },
+ "s2_crowd.jpg": {
+  "title": "File:Narendra Modi Stadium Ahmedabad.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Narendra_Modi_Stadium_Ahmedabad.jpg",
+  "license": "CC0",
+  "artist": "Ishi6181"
+ },
+ "s2_bat.jpg": {
+  "title": "File:Cricket bat at Fenner's Field ground, Cambridge University Cricket Club, England 01.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Cricket_bat_at_Fenner%27s_Field_ground,_Cambridge_University_Cricket_Club,_England_01.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Acabashi"
+ },
+ "s2_stumps_sky.jpg": {
+  "title": "File:Cricket stumps without bails.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Cricket_stumps_without_bails.jpg",
+  "license": "CC BY-SA 3.0",
+  "artist": "Aravind Sivaraj"
+ },
+ "s2_stumps.jpg": {
+  "title": "File:Highgate Cricket Club wicket at Crouch End, Haringey, London, England 01.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Highgate_Cricket_Club_wicket_at_Crouch_End,_Haringey,_London,_England_01.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Acabashi"
+ },
+ "s2_stumps_y.jpg": {
+  "title": "File:Bayford Cricket Club stumps and bails, Bayford, Hertfordshire, England.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Bayford_Cricket_Club_stumps_and_bails,_Bayford,_Hertfordshire,_England.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Acabashi"
  }
 }

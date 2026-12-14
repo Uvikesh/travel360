@@ -94,6 +94,9 @@ class Cine(Story):
                 if seg.get("mood") == "sad":
                     g = ImageEnhance.Color(big).enhance(0.0)
                     big = ImageEnhance.Brightness(g).enhance(0.78)
+                elif seg.get("mood") == "tense":
+                    g = ImageEnhance.Color(big).enhance(0.3)
+                    big = ImageEnhance.Brightness(g).enhance(0.8)
                 shots.append({"im": big, "t0": sc["t0"] + j * span, "dir": (j + k) % 4})
             sc["shots"] = shots
             # captions
@@ -115,6 +118,8 @@ class Cine(Story):
                 ic, col = VERDICT.get(seg["verdict"], ("⭐", (40, 90, 230)))
                 v = graphics.icon_pill(ic, seg["verdict"], size=int(60 * s), fill=col, fg=WHITE, outline=WHITE)
                 sc["verdict"] = v.rotate(-6, resample=Image.BICUBIC, expand=True)
+            if seg.get("name"):
+                sc["name"] = _player_card(seg["name"], W, s)
             if seg.get("hook"):
                 hk = seg["hook"]
                 sc["hbig"] = graphics.title_text(hk.get("big", "2026"), int(330 * s), fill=GOLD, stroke=(30, 12, 0),
@@ -199,6 +204,66 @@ def _caption(st, sc, t):
     return G[key], t - c["t0"]
 
 
+def _player_card(nm, W, s):
+    """Broadcast player card (no photo needed): emoji badge, role, big name, stat chips."""
+    cw = int(W * 0.84)
+    ef = graphics.ImageFont.truetype(graphics.EMOJI_FONT, 109)
+    e = Image.new("RGBA", (160, 160), (0, 0, 0, 0))
+    ImageDraw.Draw(e).text((80, 80), nm.get("icon", "🏏"), font=ef, embedded_color=True, anchor="mm")
+    e = e.crop(e.getbbox()).resize((int(120 * s), int(120 * s)), Image.LANCZOS)
+    role = _tag(nm.get("role", "हीरो"), int(36 * s))
+    name = _fit(nm["n"], cw - int(60 * s), int(104 * s), int(60 * s), fill=WHITE)
+    chips = [graphics.label_pill(x, size=int(46 * s), fill=GOLD) for x in nm.get("stats", [])]
+    rowh = max([c.height for c in chips] or [0])
+    ch = int(30 * s) + e.height + role.height + name.height + rowh + int(60 * s)
+    card = Image.new("RGBA", (cw + 24, ch + 24), (0, 0, 0, 0))
+    d = ImageDraw.Draw(card)
+    d.rounded_rectangle((12, 22, cw + 12, ch + 22), radius=int(34 * s), fill=(0, 0, 0, 140))
+    d.rounded_rectangle((4, 4, cw + 4, ch + 4), radius=int(34 * s), fill=(14, 22, 60, 238), outline=GOLD + (255,),
+                        width=int(6 * s))
+    d.rectangle((4 + int(34 * s), 4, cw + 4 - int(34 * s), 4 + int(10 * s)), fill=(255, 153, 51, 255))
+    y = int(30 * s)
+    card.alpha_composite(e, ((cw - e.width) // 2 + 4, y)); y += e.height + int(6 * s)
+    card.alpha_composite(role, ((cw - role.width) // 2 + 4, y)); y += role.height
+    card.alpha_composite(name, ((cw - name.width) // 2 + 4, y)); y += name.height
+    tw = sum(c.width for c in chips) + int(14 * s) * max(0, len(chips) - 1)
+    x = (cw - tw) // 2 + 4
+    for c in chips:
+        card.alpha_composite(c, (x, y)); x += c.width + int(14 * s)
+    return card
+
+
+def _scorebar(frame, st, t, k, W, s):
+    """Broadcast-style score bug: team | runs/wkts (counts up) | overs / target."""
+    sc = st.scenes[k]
+    sb = sc["seg"].get("score")
+    if not sb:
+        return
+    prev = next((x["seg"]["score"] for x in reversed(st.scenes[:k]) if x["seg"].get("score")), None)
+    r0 = prev["r"] if prev and prev["team"] == sb["team"] else 0
+    q = smooth((t - sc["t0"] - 0.3) / 1.4)
+    runs = int(round(r0 + (sb["r"] - r0) * q))
+    key = ("sb", k, runs)
+    if key not in G:
+        h = int(96 * s)
+        team = graphics.label_pill(sb["team"], size=int(44 * s), fill=(20, 60, 160) if sb["team"] == "भारत" else (20, 20, 24),
+                                   fg=WHITE)
+        sc_txt = graphics.title_text(f"{runs}/{sb['w']}", int(66 * s), fill=GOLD, stroke_w=int(5 * s))
+        ov = graphics.label_pill(f"{sb['o']} ओवर" if sb.get("o") else sb.get("note", ""), size=int(38 * s), fill=WHITE)
+        w = team.width + sc_txt.width + ov.width + int(50 * s)
+        im = Image.new("RGBA", (w + 16, h + 16), (0, 0, 0, 0))
+        d = ImageDraw.Draw(im)
+        d.rounded_rectangle((6, 12, w + 6, h + 12), radius=h // 2, fill=(0, 0, 0, 120))
+        d.rounded_rectangle((2, 2, w + 2, h + 2), radius=h // 2, fill=(10, 12, 30, 235), outline=GOLD + (255,), width=int(4 * s))
+        x = int(12 * s)
+        for part in (team, sc_txt, ov):
+            im.alpha_composite(part, (x, 2 + (h - part.height) // 2 + (int(4 * s) if part is sc_txt else 0)))
+            x += part.width + int(12 * s)
+        G[key] = im
+    im = G[key]
+    _paste(frame, im, (W - im.width) // 2, int(150 * s))
+
+
 def _timeline(frame, st, t, k, W, s):
     m = st.months[k]
     if m is None:
@@ -245,7 +310,7 @@ def render_frame(i):
     sc = st.scenes[k]
     seg = sc["seg"]
     dt = t - sc["t0"]
-    sad = seg.get("mood") == "sad"
+    sad = seg.get("mood") in ("sad", "tense")
     shots = sc["shots"]
     j = max([q for q, sh in enumerate(shots) if sh["t0"] <= t] or [0])
     t_end = shots[j + 1]["t0"] if j + 1 < len(shots) else sc["t1"]
@@ -285,7 +350,12 @@ def render_frame(i):
         # top bar
         frame.alpha_composite(st.logo_sm, (int(22 * s), int(26 * s)))
         frame.alpha_composite(st.part_tag, (W - st.part_tag.width - int(22 * s), int(40 * s)))
-        _timeline(frame, st, t, k, W, s)
+        if st.ep.get("scorebar"):
+            _scorebar(frame, st, t, k, W, s)
+        else:
+            _timeline(frame, st, t, k, W, s)
+        if "name" in sc:
+            _pop(frame, sc["name"], W / 2, H * 0.445, dt - 0.3, 0.4)
         if "hbig" in sc:
             punch = 1.0 + 0.14 * (1 - smooth(dt / 0.4))
             b = sc["hbig"]
@@ -315,7 +385,7 @@ def render_frame(i):
         if cnt:
             q = smooth((dt - cnt.get("at", 0.8)) / 1.1)
             if q > 0:
-                val = int(round(cnt["to"] * q))
+                val = int(round(cnt.get("from", 0) + (cnt["to"] - cnt.get("from", 0)) * q))
                 key = ("cnt", k, val)
                 if key not in G:
                     G[key] = graphics.title_text(f"{val}{cnt.get('suffix', '')}", int(180 * s), fill=GOLD,

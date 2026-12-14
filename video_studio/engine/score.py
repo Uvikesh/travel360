@@ -123,7 +123,7 @@ def score(duration, sections, cuts=(), bpm=120, seed=5):
         for m in chord:
             for det in (-0.08, 0.0, 0.09):
                 x += _saw(_hz(m) * 2 ** (det / 12), L, rng.random())
-        x = _lp(x, 900 if mood == "sad" else 1800) * env * (0.045 if mood == "sad" else 0.035)
+        x = _lp(x, {"sad": 900, "tense": 650}.get(mood, 1800)) * env * (0.045 if mood in ("sad", "tense") else 0.035)
         _add(pad, x.astype(np.float32), t0 * SR)
         if mood in ("hype", "end"):
             # pumping saw bass on 8ths
@@ -156,10 +156,15 @@ def score(duration, sections, cuts=(), bpm=120, seed=5):
         elif mood == "hook":
             if k % 2 == 0:
                 _add(drums, kick * 0.8, t * SR)
+        elif mood == "tense":            # heartbeat: lub-dub every 2 beats + ticking hat
+            if k % 2 == 0:
+                _add(drums, kick * 0.9, t * SR)
+                _add(drums, kick * 0.6, (t + 0.22) * SR)
+            _add(drums, hat * 0.7, t * SR)
 
     for c in cuts:
         m = mood_at(c + 0.05)
-        _add(fx, _impact(rng) * (0.5 if m == "sad" else 1.0), c * SR)
+        _add(fx, _impact(rng) * (0.5 if m in ("sad", "tense") else 1.0), c * SR)
         if m != "sad" and c > 1.5:
             r = _riser(rng)
             _add(fx, r, (c - len(r) / SR) * SR)
