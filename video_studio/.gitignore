@@ -24,3 +24,6 @@ output/commons16/
 output/commons17/
 output/commons18/
 output/commons19/
+output/**/clips/
+output/**/still_thumb.jpg
+output/**/voice_clean.wav
