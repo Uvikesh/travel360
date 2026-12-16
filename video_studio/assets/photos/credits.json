@@ -1390,5 +1390,23 @@
   "page": "https://commons.wikimedia.org/wiki/File:Indian_coffee_beans.jpg",
   "license": "CC BY 2.0",
   "artist": "Abdulla Al Muhairi"
+ },
+ "l2_del_landing.jpg": {
+  "title": "File:Cathay DelhiLanding.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Cathay_DelhiLanding.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Pranorup"
+ },
+ "l2_del_t3.jpg": {
+  "title": "File:Delhi Airport in July, 2018 10.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Delhi_Airport_in_July,_2018_10.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Jnanaranjan sahu"
+ },
+ "l2_nalanda.jpg": {
+  "title": "File:Nalanda Univercity.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Nalanda_Univercity.JPG",
+  "license": "CC BY-SA 3.0",
+  "artist": "Arunava de Sarkar"
  }
 }
