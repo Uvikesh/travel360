@@ -42,6 +42,8 @@ def search(query, limit=8, width=500):
          "gsrnamespace": 6, "gsrlimit": limit, "prop": "imageinfo",
          "iiprop": "url|extmetadata|size|mime", "iiurlwidth": width}
     d = json.loads(_get(API + "?" + urllib.parse.urlencode(q)))
+    if "error" in d:
+        raise RuntimeError(d["error"].get("code", "api error"))
     out = []
     for p in sorted(d.get("query", {}).get("pages", {}).values(), key=lambda p: p.get("index", 0)):
         ii = p["imageinfo"][0]

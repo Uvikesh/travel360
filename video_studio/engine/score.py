@@ -123,7 +123,7 @@ def score(duration, sections, cuts=(), bpm=120, seed=5):
         for m in chord:
             for det in (-0.08, 0.0, 0.09):
                 x += _saw(_hz(m) * 2 ** (det / 12), L, rng.random())
-        x = _lp(x, {"sad": 900, "tense": 650}.get(mood, 1800)) * env * (0.045 if mood in ("sad", "tense") else 0.035)
+        x = _lp(x, {"sad": 900, "tense": 650, "travel": 1300}.get(mood, 1800)) * env * (0.045 if mood in ("sad", "tense") else 0.035)
         _add(pad, x.astype(np.float32), t0 * SR)
         if mood in ("hype", "end"):
             # pumping saw bass on 8ths
@@ -137,6 +137,11 @@ def score(duration, sections, cuts=(), bpm=120, seed=5):
             arp = chord + [chord[0] + 12, chord[1] + 12, chord[2], chord[1], chord[0] + 12]
             for e in range(8):
                 _add(lead, _pluck(arp[e % len(arp)] + 12), (t0 + e * beat / 2) * SR)
+        elif mood == "travel":           # soft bed under a talking voice: pad + gentle quarter-note pluck
+            arp = [chord[0], chord[1], chord[2], chord[1] + 12 - 12]
+            for e in range(4):
+                _add(lead, _pluck(arp[e % 4] + 12) * 0.45, (t0 + e * beat) * SR)
+            _add(bass, _piano(root - 12, 3.0) * 0.45, t0 * SR)
         elif mood == "sad":
             for e, m in enumerate([chord[0], chord[1] + 12, chord[2] + 12, chord[1] + 12]):
                 _add(lead, _piano(m + 12), (t0 + e * beat) * SR)
@@ -153,6 +158,10 @@ def score(duration, sections, cuts=(), bpm=120, seed=5):
             _add(drums, hat, (t + beat / 2) * SR)
             if k % 4 == 3:
                 _add(drums, ohat, (t + beat / 2) * SR)
+        elif mood == "travel":
+            if k % 4 == 0:
+                _add(drums, kick * 0.35, t * SR)
+            _add(drums, hat * 0.18, (t + beat / 2) * SR)
         elif mood == "hook":
             if k % 2 == 0:
                 _add(drums, kick * 0.8, t * SR)
