@@ -805,7 +805,10 @@ def main():
     t0 = time.time()
     clips = []
     if ep.get("tts") and not args.silent:
-        clips, tend = build_voice(ep)
+        if ep["tts"].get("continuous"):     # each part = one unbroken take, laid out without gaps
+            clips, tend = build_voice(ep, gap_line=0.0, gap_block=0.0, lead=0.1, gap_part=0.8)
+        else:
+            clips, tend = build_voice(ep)
         resolve(ep)
         duration = tend + ep.get("tail", 10)
     else:      # layout test without voice: estimate line times from word counts

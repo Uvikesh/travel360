@@ -11,7 +11,8 @@
   "voice": "Hali",
   "model": "gemini-3.8-flash-tts",
   "per_segment": false,
-  "style": "Read this in Hindi like a friendly Indian travel YouTuber explaining a government report to a friend: clear, curious, confident and warm, excited at surprising numbers, natural conversational pace, short pause between paragraphs:"
+  "style": "Read this in Hindi like a friendly Indian travel YouTuber explaining a government report to a friend: clear, curious, confident and warm, excited at surprising numbers, natural conversational pace, short pause between paragraphs:",
+  "continuous": true
  },
  "tail": 14,
  "music_gain_db": -24,
@@ -714,7 +715,7 @@
     }
    ],
    "lines": [
-    "तो रिपोर्ट का सार, ये रहा।",
+    "तो दोस्तों, ये रहा, इस पूरी रिपोर्ट का सार।",
     "इक्यानवे लाख विदेशी, सबसे ज़्यादा अमेरिका से। सबसे बड़ी वजह, घूमना। सबसे आगे, उत्तर प्रदेश और महाराष्ट्र। और स्मारकों में, ताजमहल नंबर एक।",
     "जो जगहें देखने, विदेशी हज़ारों किलोमीटर दूर से आते हैं, वो आपके घर के पास हैं। और आपके लिए, कई गुना सस्ती।",
     "अब आप बताओ, इनमें से कौन सी जगह, आपने अभी तक नहीं देखी? कमेंट में लिखो!"
@@ -758,8 +759,12 @@
    }
   },
   "5": {
-   "revoice": [
-    0
+   "take_texts": [
+    "तो रिपोर्ट का सार, ये रहा।",
+    "इक्यानवे लाख विदेशी, सबसे ज़्यादा अमेरिका से। सबसे बड़ी वजह, घूमना। सबसे आगे, उत्तर प्रदेश और महाराष्ट्र। और स्मारकों में, ताजमहल नंबर एक।",
+    "जो जगहें देखने, विदेशी हज़ारों किलोमीटर दूर से आते हैं, वो आपके घर के पास हैं। और आपके लिए, कई गुना सस्ती।",
+    "अब आप बताओ, इनमें से कौन सी जगह, आपने अभी तक नहीं देखी? कमेंट में लिखो!",
+    "वीडियो अच्छी लगी, तो लाइक करो। और बजट ट्रैवल की, ऐसी ही रिपोर्ट के लिए, चैनल सब्सक्राइब कर लो। मिलते हैं, अगली वीडियो में!"
    ],
    "shift_cut": {
     "4": 1.1

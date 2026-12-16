@@ -538,7 +538,7 @@ def clean_voice(src, out, cuts=(), max_pause=0.55):
     return out
 
 
-def build_voice(ep, gap_line=0.30, gap_block=0.75, lead=0.25):
+def build_voice(ep, gap_line=0.30, gap_block=0.75, lead=0.25, gap_part=None):
     """AI narration (Gemini TTS, one request per "part"): voices every block's "lines", lays them out one after
     another, sets each block's start "t", per-line times "_lt" and word captions. Returns [(t, samples)], end time."""
     from . import gemini_tts
@@ -572,6 +572,8 @@ def build_voice(ep, gap_line=0.30, gap_block=0.75, lead=0.25):
                             cur = []
                 t += dur + gap_line
             t += gap_block - gap_line
+        if gap_part is not None:
+            t += gap_part - (gap_block - gap_line) - gap_line
     for k in range(len(caps) - 1):
         caps[k][1] = min(caps[k][1], caps[k + 1][0])
     ep["captions"] = caps

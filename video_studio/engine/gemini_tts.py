@@ -402,8 +402,14 @@ def narrate(ep):
             tail = [r for r in runs if r[0] > len(p) - 3 * SR and (r[1] - r[0]) > 0.12 * SR]
             if tail:
                 p = p[: tail[-1][0] + int(0.08 * SR)]
-        p = _trim(p)
-        wav = os.path.join(CACHE, f"gemini_{key}_{i:02d}_{hashlib.sha1((t + str(i in tts.get('drop_tail', [])) + str((tts.get('shift_cut') or {}).get(str(i))) + str((tts.get('shift_cut') or {}).get(str(i + 1)))).encode()).hexdigest()[:6]}.wav")
+        patched = i >= len(take_texts) or t != take_texts[i] or i in tts.get("revoice", [])
+        cont = tts.get("continuous") and not patched
+        # "continuous": keep the take's own audio at the line edges (no silence trim), so that the lines laid
+        # end to end give back the original, unbroken take (no clipped word starts/ends)
+        p = p if cont else (_trim(p, 0.006) if tts.get("continuous") else _trim(p))
+        if tts.get("continuous") and patched:
+            p = np.concatenate([np.zeros(int(0.12 * SR), np.float32), p, np.zeros(int(0.35 * SR), np.float32)])
+        wav = os.path.join(CACHE, f"gemini_{key}_{i:02d}_{'c' if cont else ''}{hashlib.sha1((t + str(i in tts.get('drop_tail', [])) + str((tts.get('shift_cut') or {}).get(str(i))) + str((tts.get('shift_cut') or {}).get(str(i + 1)))).encode()).hexdigest()[:6]}.wav")
         if not os.path.exists(wav):
             subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-",
                             "-ar", "48000", wav], input=p.astype(np.float32).tobytes(), check=True)
