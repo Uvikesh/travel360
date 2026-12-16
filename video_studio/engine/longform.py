@@ -131,9 +131,17 @@ class Long:
 
     # ------------------------------------------------------------ preparation
     def _img(self, p):
-        key = ("img", p["f"], self.W)
+        key = ("img", p["f"], p.get("fx", 0.5), p.get("fy", 0.5), self.W)
         if key not in G:
-            im = grade(Image.open(os.path.join(PHOTOS, p["f"])).convert("RGB"))
+            imgs = [k for k in G if isinstance(k, tuple) and k[0] == "img"]
+            if len(imgs) >= 8:                     # keep memory per worker small
+                del G[imgs[0]]
+            fp = os.path.join(PHOTOS, p["f"])
+            if not os.path.exists(fp):
+                print("  MISSING PHOTO", p["f"])
+                im = Image.new("RGB", (1920, 1080), (90, 90, 90))
+            else:
+                im = grade(Image.open(fp).convert("RGB"))
             G[key] = _cover(im, int(self.W * 1.18), int(self.H * 1.18), p.get("fx", 0.5), p.get("fy", 0.5))
         return G[key]
 
@@ -184,11 +192,14 @@ class Long:
         if b["kind"] == "search":
             b["_q"] = b.get("query", "")
             b["_badge"] = _tag(b.get("badge", ""), int(54 * s)) if b.get("badge") else None
-            b["_lines"] = [graphics.title_text(x, int(64 * s)) for x in b.get("lines", [])]
+            b["_lines"] = [(x.get("at", 0.8 + 0.4 * q), graphics.title_text(x["text"], int(64 * s), fill=GOLD if q else WHITE))
+                           for q, x in enumerate(b.get("search_lines", []))]
         if b["kind"] == "outro":
             tiles = []
             for r in sorted(self.ranks, key=lambda r: r["rank"]):
                 p = _shots(r)[0] if _shots(r) and not _shots(r)[0].get("clip") else None
+                if p and not os.path.exists(os.path.join(PHOTOS, p["f"])):
+                    p = None
                 tw, th = int(340 * s), int(250 * s)
                 im = _cover(grade(Image.open(os.path.join(PHOTOS, p["f"])).convert("RGB")), tw, th,
                             p.get("fx", 0.5), p.get("fy", 0.5)).convert("RGBA") if p else Image.new("RGBA", (tw, th), GLASS + (255,))
@@ -271,10 +282,10 @@ def _clip_frame(st, p, t):
     return bg
 
 
-def _rail(frame, st, t, cur_rank):
+def _rail(frame, st, t, cur_rank, hide_cur=False):
     """Right-hand countdown 10 → 1."""
     W, H, s = st.W, st.H, st.s
-    key = ("rail", cur_rank, W)
+    key = ("rail", cur_rank, hide_cur, W)
     if key not in G:
         rw, rh = int(250 * s), int(64 * s)
         im = Image.new("RGBA", (rw + 20, rh * 10 + 20), (0, 0, 0, 0))
@@ -289,7 +300,7 @@ def _rail(frame, st, t, cur_rank):
                                 outline=(255, 255, 255, 90), width=2)
             fg = (20, 16, 10) if now else WHITE
             d.text((10 + int(20 * s), y + rh // 2), f"{r['rank']}", font=fn, fill=fg if now else GOLD, anchor="lm")
-            name = r["name"] if (done or now or cur_rank == 0) else "? ? ?"
+            name = r["name"] if (done or (now and not hide_cur) or cur_rank == 0) else "? ? ?"
             d.text((10 + int(70 * s), y + rh // 2), name, font=f, fill=fg if (done or now) else (200, 200, 210),
                    anchor="lm")
         G[key] = im
@@ -311,7 +322,7 @@ def _search(frame, st, b, dt):
     d.text((x0 + int(120 * s), y0 + bh // 2), txt, font=graphics.font(int(48 * s), weight="Bold"), fill=(30, 30, 40),
            anchor="lm")
     # rising search-interest graph
-    g0 = 1.6
+    g0 = b.get("graph_at", 1.6)
     if dt > g0:
         u = smooth((dt - g0) / 2.0)
         gx0, gy0, gw, gh = int(W * 0.22), int(H * 0.92), int(W * 0.56), int(H * 0.30)
@@ -330,8 +341,8 @@ def _search(frame, st, b, dt):
         if b["_badge"] is not None:
             _pop(frame, b["_badge"], gx0 + gw * 0.62, gy0 - gh * 0.80, dt - g0 - 1.8, 0.4)
     y = int(H * 0.36)
-    for k, li in enumerate(b["_lines"]):
-        _pop(frame, li, W / 2, y + li.height / 2, dt - 0.8 - 0.3 * k, 0.35)
+    for k, (at, li) in enumerate(b["_lines"]):
+        _pop(frame, li, W / 2, y + li.height / 2, dt - at, 0.35)
         y += li.height
 
 
@@ -367,21 +378,29 @@ def render_frame(i):
     kind = b["kind"]
     cur_rank = b.get("rank") if kind == "rank" else (0 if kind in ("outro", "end") else None)
     if kind == "rank":
-        intro = dt < 3.2
+        rv = b.get("reveal_at", 0.0)           # name hidden ("? ? ?") until it is spoken
+        hidden = dt < rv
+        T = rv + 3.2                            # intro ends 3.2 s after the reveal
+        intro = dt < T
         if intro:
-            frame.alpha_composite(Image.new("RGBA", (W, H), (0, 0, 0, int(120 * (1 - smooth((dt - 2.6) / 0.6))))))
+            frame.alpha_composite(Image.new("RGBA", (W, H), (0, 0, 0, int(120 * (1 - smooth((dt - T + 0.6) / 0.6))))))
             q = smooth(dt / 0.25)
             n = b["_num"]
-            z = 1.0 + 0.8 * (1 - q)
-            img = _alpha(n.resize((int(n.width * z), int(n.height * z)), Image.BILINEAR), q * (1 - smooth((dt - 2.7) / 0.5)))
+            pul = 1.0 + (0.04 * math.sin(dt * 6) if hidden else 0.0)
+            z = (1.0 + 0.8 * (1 - q)) * pul
+            img = _alpha(n.resize((int(n.width * z), int(n.height * z)), Image.BILINEAR), q * (1 - smooth((dt - T + 0.5) / 0.5)))
             _paste(frame, img, (W - img.width) // 2, int(H * 0.36 - img.height / 2))
-            fo = (dt - 2.7) / 0.5 if dt > 2.7 else None
-            _pop(frame, b["_name"], W / 2, H * 0.60, dt - 0.35, 0.4, fade_out=fo)
-            if b["_sub"] is not None:
-                _pop(frame, b["_sub"], W / 2, H * 0.72, dt - 0.6, 0.4, fade_out=fo)
+            fo = (dt - T + 0.5) / 0.5 if dt > T - 0.5 else None
+            if hidden:
+                qm = G.setdefault(("qmark", W), _highlight("? ? ?", int(110 * s)))
+                _pop(frame, qm, W / 2, H * 0.60, dt - 0.35, 0.4)
+            else:
+                _pop(frame, b["_name"], W / 2, H * 0.60, dt - max(0.35, rv), 0.4, fade_out=fo)
+                if b["_sub"] is not None:
+                    _pop(frame, b["_sub"], W / 2, H * 0.72, dt - max(0.6, rv + 0.25), 0.4, fade_out=fo)
         else:
             sm = b["_small"]
-            _pop(frame, sm, int(28 * s) + sm.width / 2, H * 0.17 + sm.height / 2 + 8 * s, dt - 3.2, 0.35)
+            _pop(frame, sm, int(28 * s) + sm.width / 2, H * 0.17 + sm.height / 2 + 8 * s, dt - T, 0.35)
         live = [c for c in b["_cards"] if c[0] <= t < c[1]]
         if live and not is_clip:
             c0, c1, im = live[-1]
@@ -396,14 +415,15 @@ def render_frame(i):
             _paste(frame, ti, (W - ti.width) // 2, y)
             y += ti.height - int(14 * s)
         n = len(b["_wrong"])
+        hide = b.get("wrong_until") is not None and dt >= b["wrong_until"]
         for q, (ta, card, x) in enumerate(b["_wrong"]):
-            if t < ta:
+            if t < ta or hide:
                 continue
             cx = W / 2 + (q - (n - 1) / 2) * (card.width + 40 * s)
             _pop(frame, card, cx, H * 0.60, t - ta, 0.35)
             if t - ta > 0.6:
                 _pop(frame, x, cx, H * 0.60, t - ta - 0.6, 0.25)
-        if b["_big"] is not None and b.get("big_at") is not None and dt >= b["big_at"]:
+        if b["_big"] is not None and b.get("big_at") is not None and dt >= b["big_at"] and not hide:
             frame.alpha_composite(Image.new("RGBA", (W, H), (0, 0, 0, int(120 * smooth((dt - b["big_at"]) / 0.3)))))
             _pop(frame, b["_big"], W / 2, H * 0.55, dt - b["big_at"], 0.35)
     elif kind == "search":
@@ -438,7 +458,7 @@ def render_frame(i):
     if kind not in ("end",):
         frame.alpha_composite(st.tag, (int(24 * s) + st.logo.width + int(16 * s), int(20 * s) + (st.logo.height - st.tag.height) // 2))
     if kind == "rank" or (kind == "outro" and dt < 1):
-        _rail(frame, st, t, cur_rank)
+        _rail(frame, st, t, cur_rank, hide_cur=kind == "rank" and dt < b.get("reveal_at", 0.0))
     for a, bb, im in st.captions:
         if a <= t < bb and kind not in ("end",):
             _paste(frame, im, (W - im.width) // 2, int(H * 0.965 - im.height))
@@ -518,6 +538,79 @@ def clean_voice(src, out, cuts=(), max_pause=0.55):
     return out
 
 
+def build_voice(ep, gap_line=0.30, gap_block=0.75, lead=0.25):
+    """AI narration (Gemini TTS, one request per "part"): voices every block's "lines", lays them out one after
+    another, sets each block's start "t", per-line times "_lt" and word captions. Returns [(t, samples)], end time."""
+    from . import gemini_tts
+    clips, caps, t = [], [], 0.15
+    for pn in sorted({b.get("part", 1) for b in ep["blocks"]}):
+        bl = [b for b in ep["blocks"] if b.get("part", 1) == pn]
+        sub = {"tts": dict(ep["tts"], **ep.get("tts_parts", {}).get(str(pn), {})), "segments": [{"text": x} for b in bl for x in b["lines"]]}
+        res = gemini_tts.narrate(sub)
+        k = 0
+        for b in bl:
+            b["t"] = max(0.0, t - lead) if b is not ep["blocks"][0] else 0.0
+            b["_lt"] = []
+            for x in b["lines"]:
+                wav, dur, words = res[k]
+                k += 1
+                t += b.get("pre", {}).get(str(len(b["_lt"])), 0)
+                b["_lt"].append(t)
+                b.setdefault("_lw", []).append(words)
+                clips.append((t, audio.read_wav(wav)))
+                cur = []
+                toks = x.split()
+                if len(toks) == len(words):        # show the script's own words (with punctuation)
+                    words = [dict(w, w=tk) for w, tk in zip(words, toks)]
+                for q, w in enumerate(words):
+                    cur.append(w)
+                    end_p = w["w"][-1:] in ",!?।…:"
+                    if len(cur) >= 7 or q == len(words) - 1 or (end_p and len(cur) >= 2):
+                        if len(cur) >= 2 or q == len(words) - 1:
+                            caps.append([t + cur[0]["t"], t + cur[-1]["t"] + cur[-1]["d"] + 0.15,
+                                         " ".join(c["w"] for c in cur)])
+                            cur = []
+                t += dur + gap_line
+            t += gap_block - gap_line
+    for k in range(len(caps) - 1):
+        caps[k][1] = min(caps[k][1], caps[k + 1][0])
+    ep["captions"] = caps
+    return clips, t
+
+
+def resolve_anchors(ep):
+    """{"line": k, "off": s} on shots / cards / wrong items -> "at" relative to the block start."""
+    for b in ep["blocks"]:
+        lt = b.get("_lt")
+        if not lt:
+            continue
+        def at(x):
+            return lt[min(x["line"], len(lt) - 1)] - b["t"] + x.get("off", 0)
+        for key in ("shots", "cards", "wrong", "search_lines"):
+            for x in b.get(key, []):
+                if isinstance(x, dict) and "line" in x:
+                    x["at"] = at(x)
+        if "big_line" in b:
+            b["big_at"] = at({"line": b["big_line"], "off": b.get("big_off", 0)})
+        if b.get("reveal_word"):
+            for li, ws in enumerate(b.get("_lw", [])):
+                hit = [w for w in ws if b["reveal_word"] in w["w"]]
+                if hit:
+                    b["reveal_at"] = lt[li] - b["t"] + hit[0]["t"]
+                    break
+        if "wrong_until_line" in b:
+            b["wrong_until"] = at({"line": b["wrong_until_line"]})
+        if "graph_line" in b:
+            b["graph_at"] = at({"line": b["graph_line"]})
+        if "ask_line" in b:
+            b["ask_at"] = at({"line": b["ask_line"]})
+        cs = b.get("cards", [])
+        for q, c in enumerate(cs):
+            if "dur" not in c:
+                nxt = cs[q + 1]["at"] if q + 1 < len(cs) else None
+                c["dur"] = (nxt - c["at"] - 0.2) if nxt is not None else 7.0
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("episode")
@@ -536,7 +629,12 @@ def main():
     os.makedirs(outdir, exist_ok=True)
     t0 = time.time()
     voice = None
-    if ep.get("voice"):
+    clips = []
+    if ep.get("tts"):
+        clips, tend = build_voice(ep)
+        resolve_anchors(ep)
+        duration = tend + ep.get("tail", 10)
+    elif ep.get("voice"):
         voice = os.path.join(outdir, "voice_clean.wav")
         vc = ep.get("voice_clean", {})
         if not os.path.exists(voice) or os.path.getmtime(voice) < os.path.getmtime(args.episode):
@@ -568,9 +666,10 @@ def main():
         print("stills ->", outdir)
         return
     music = score.score(duration, st.sections(), st.cuts, bpm=ep.get("bpm", 96), seed=ep.get("music_seed", 11))
-    clips = [(0.0, audio.read_wav(voice))] if voice else []
+    if voice:
+        clips = [(0.0, audio.read_wav(voice))]
     wav = audio.mix(duration, clips, [], music, ep.get("music_gain_db", -22), os.path.join(outdir, "mix.wav"),
-                    voice_fx=None)
+                    voice_fx=None if voice else ep.get("voice_fx", audio.VOICE_FX))
     n = int(duration * fps)
     out = os.path.join(outdir, f"{name}{'_preview' if args.preview else ''}.mp4")
     ff = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
@@ -579,10 +678,12 @@ def main():
                            "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-shortest",
                            "-movflags", "+faststart", out], stdin=subprocess.PIPE)
     with mp.get_context("fork").Pool(args.workers) as pool:
-        for k, buf in enumerate(pool.imap(render_frame, range(n), chunksize=8)):
-            ff.stdin.write(buf)
-            if k % (fps * 30) == 0:
-                print(f"  {k}/{n} frames ({time.time() - t0:.0f}s)", flush=True)
+        step = fps * 10            # bounded batches: workers must not run ahead of the encoder (memory)
+        for a in range(0, n, step):
+            for buf in pool.map(render_frame, range(a, min(n, a + step)), chunksize=8):
+                ff.stdin.write(buf)
+            if a % (fps * 30) == 0:
+                print(f"  {a}/{n} frames ({time.time() - t0:.0f}s)", flush=True)
     ff.stdin.close()
     ff.wait()
     if not args.preview:
@@ -607,8 +708,11 @@ def main():
         if f_ in used and c["page"] not in seen:
             seen.add(c["page"])
             lines.append(f"- {c['title'][5:]} — {c['artist']} — {c['license']} — {c['page']}")
-    lines += ["", "आवाज़: चैनल के होस्ट की अपनी आवाज़. संगीत: चैनल का अपना (सिंथेसाइज़्ड)."]
+    lines += ["", ("आवाज़: चैनल के होस्ट की अपनी आवाज़." if voice else "आवाज़: AI (Google Gemini TTS).") + " संगीत: चैनल का अपना (सिंथेसाइज़्ड)."]
     open(os.path.join(outdir, "credits.txt"), "w", encoding="utf-8").write("\n".join(lines))
+    json.dump({"blocks": [{"id": b["id"], "t": b["t"], "lt": b.get("_lt")} for b in ep["blocks"]],
+               "captions": ep.get("captions", [])}, open(os.path.join(outdir, "timing.json"), "w"),
+              ensure_ascii=False, indent=0)
     print(f"done in {time.time() - t0:.0f}s -> {out}")
 
 

@@ -44,3 +44,4 @@
 | 40 | 2026-12-12 | ₹500 में पूरी मुंबई (एक शहर, एक दिन) | `episodes/ep40_ek_din_me_mumbai.json` | `output/ep40_ek_din_me_mumbai/ep40_ek_din_me_mumbai.mp4` |
 | S1 | 2026-12-14 | सीरीज़ 2026 भाग 1/15: रुलाया भी, झुमाया भी (पूरा साल 1 मिनट में) | output/s01_2026_rulaya_jhumaya |
 | S2 | 2026-12-14 | सीरीज़ 2026 भाग 2/15: वर्ल्ड कप फ़ाइनल की पूरी कहानी | output/s02_wc_final_kahani |
+| L1 | 2026-12-16 | लंबी वीडियो: 2026 में Google पर सबसे ज़्यादा खोजी गई 10 जगहें (16:9, 8 मिनट) | `episodes/long01_google_top10_2026.json` | `output/long01_google_top10_2026/` (mp4 git में नहीं, 290 MB) |
