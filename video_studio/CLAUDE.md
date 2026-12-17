@@ -116,3 +116,12 @@ is weak, change the stop/item. `engine.story` also applies a gentle colour grade
   a full state list, cover all 28 states + 8 UTs. Vary the format so videos don't look mass-produced.
 - Map: assets/map/india36_osm.geojson (Ladakh separate, DNHDD merged, official depiction; credit
   "© OpenStreetMap contributors (ODbL)"). Ids: an ap ar as br ch ct dh dl ga gj hp hr jh jk ka kl la ld mh ml mn mp mz nl or pb py rj sk tg tn tr up ut wb.
+## Long videos: voice must flow, animation must be rich (owner's feedback, 2026-12-17)
+"Animation kam h, voice atak atak ke chal rha h... ek hi baar me final dena". Check BOTH before delivering; deliver once.
+- **Voice:** Gemini pauses ~0.6–1 s at every comma. Write the script with FEW commas (only where a speaker breathes),
+  no "एक। दो। तीन।" list reading, short flowing sentences. Always set `"tts": {"max_pause": 0.45}` (longform.compress_pauses).
+  If the take repeats a passage, cut it with `tts_parts[n].drop_spans` (keep the single original take; avoid patching
+  lines one by one, separately voiced lines sound different). QC: rate fluency with gemini-2.5-flash on 70 s chunks of
+  the FINAL mp4; every chunk must score ≥ 8 and have no clipped words.
+- **Animation:** something must move on screen at all times: a camera that zooms or follows (map zoom), push/slide
+  photo transitions, write-on text, animated meters/gauges/counters, particles. A still photo with a static card is not enough.
