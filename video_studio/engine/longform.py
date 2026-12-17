@@ -720,3 +720,66 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+def compress_pauses(ep, clips, tend, maxp=0.45, keep_after=0.20, keep_before=0.17, th=0.012):
+    """Shorten long silences in the narration (Gemini storytelling takes pause a lot at every comma, which sounds
+    halting). Every pause longer than `maxp` becomes keep_after+keep_before seconds. All timings set by build_voice
+    (block/line starts, word times, captions) are moved with the audio. Returns ([(0, voice)], new end time)."""
+    import numpy as np
+    SR = audio.SR
+    n = int((tend + 3) * SR)
+    v = np.zeros(n, np.float32)
+    for t0, x in clips:
+        s = int(t0 * SR)
+        v[s:s + len(x)] += x[: n - s]
+    hop = int(0.01 * SR)
+    m = len(v) // hop
+    rms = np.sqrt(np.mean(v[: m * hop].reshape(m, hop) ** 2, axis=1))
+    sil = rms < th
+    cuts, k = [], 0
+    while k < m:
+        if sil[k]:
+            j = k
+            while j < m and sil[j]:
+                j += 1
+            if (j - k) / 100 > maxp and k > 0 and j < m:
+                a, b = k / 100 + keep_after, j / 100 - keep_before
+                if b > a:
+                    cuts.append((a, b))
+            k = j
+        else:
+            k += 1
+    keep, last = [], 0
+    fade = int(0.01 * SR)
+    for a, b in cuts:
+        seg = v[int(last * SR): int(a * SR)].copy()
+        if len(seg) > 2 * fade:
+            seg[:fade] *= np.linspace(0, 1, fade)
+            seg[-fade:] *= np.linspace(1, 0, fade)
+        keep.append(seg)
+        last = b
+    keep.append(v[int(last * SR):])
+    out = np.concatenate(keep)
+    starts = [a for a, _ in cuts]
+    cum = np.cumsum([0.0] + [b - a for a, b in cuts])
+
+    def f(t):
+        import bisect
+        q = bisect.bisect_right(starts, t)          # cuts starting at or before t
+        if q and t < cuts[q - 1][1]:                 # inside a removed span -> its start
+            return cuts[q - 1][0] - cum[q - 1]
+        return t - cum[q]
+
+    for b in ep["blocks"]:
+        lt = b.get("_lt", [])
+        if "_lw" in b:
+            for L, ws in zip(lt, b["_lw"]):
+                for w in ws:
+                    a0, a1 = f(L + w["t"]), f(L + w["t"] + w["d"])
+                    w["t"], w["d"] = a0 - f(L), max(0.05, a1 - a0)
+        b["t"] = f(b["t"])
+        b["_lt"] = [f(x) for x in lt]
+    ep["captions"] = [[f(a), f(c), txt] for a, c, txt in ep.get("captions", [])]
+    print(f"  pauses: shortened {len(cuts)} long pauses, saved {cum[-1]:.1f}s")
+    return [(0.0, out)], f(tend)

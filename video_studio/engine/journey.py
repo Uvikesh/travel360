@@ -98,8 +98,10 @@ def _chalk_note(head, text, s, maxw=720):
     x0, y0 = 12 + fr + pad, 10 + fr + pad // 2
     d.text((x0, y0 + hh // 2), head, font=fh, fill=YEL, anchor="lm")
     d.line((x0, y0 + hh - int(4 * s), x0 + int(120 * s), y0 + hh - int(4 * s)), fill=YEL + (200,), width=int(3 * s))
+    blank = im.copy()
     for k, z in enumerate(lines):
         d.text((x0, y0 + hh + k * lh + lh // 2), z, font=fb, fill=CHALK, anchor="lm")
+    im._blank = blank
     return im
 
 
@@ -159,9 +161,11 @@ class Journey:
         self._route()
         self.cuts = []
         self.events = []          # (t, route index, state)
+        self.named = []           # (t, station name) for the map label
         for b in bl:
             self._prep(b)
         self.events.sort()
+        self.named.sort()
         self.captions = []
         f = F(44 * s, "Bold")
         for a, bb, txt in ep.get("captions", []):
@@ -273,6 +277,8 @@ class Journey:
         for x in b.get("stations", []):
             t = b["t"] + x.get("at", 0)
             self.events.append((t, self.rid[x["id"]], x.get("state")))
+            if x.get("name"):
+                self.named.append((t, x["name"]))
             if x.get("board", True):
                 b["_boards"].append((t, _signboard(x["name"], x.get("sub", ""), s)))
         for q, (t, im) in enumerate(b["_boards"]):
@@ -354,25 +360,96 @@ def _background(st, b, t):
     act = [q for q, p in enumerate(sh) if p["t0"] <= t] or [0]
     q = act[-1]
     im = _kb(st, sh[q], t, W, H)
-    if q > 0 and t - sh[q]["t0"] < 0.5:
-        im = Image.blend(_kb(st, sh[q - 1], t, W, H), im, smooth((t - sh[q]["t0"]) / 0.5))
+    if q > 0 and t - sh[q]["t0"] < 0.6:
+        u = (t - sh[q]["t0"]) / 0.6
+        old = _kb(st, sh[q - 1], t, W, H)
+        if q % 2:                       # push: new photo slides in from the right, old one drifts left
+            e = _e(u)
+            out = Image.new("RGBA", (W, H))
+            out.paste(old, (int(-0.35 * W * e), 0))
+            out.paste(im, (int(W * (1 - e)), 0))
+            dark = Image.new("RGBA", (W, H), (0, 0, 0, int(90 * math.sin(math.pi * u))))
+            out.alpha_composite(dark)
+            im = out
+        else:
+            im = Image.blend(old, im, smooth(u))
+    return im
+
+
+ZHI = 2.4   # resolution of the zoomable map layer (relative to the on-screen panel)
+
+
+def _zoom_target(b):
+    if "map_zoom" in b:
+        return b["map_zoom"]
+    if b["kind"] == "leg" and any(x.get("name") for x in b.get("stations", [])):
+        return 2.1
+    return 1.0
+
+
+def _zoom_at(st, t):
+    k = st.block_at(t)
+    b = st.blocks[k]
+    z1 = _zoom_target(b)
+    z0 = _zoom_target(st.blocks[k - 1]) if k > 0 else z1
+    u = _e((t - b["t"] - 0.3) / 1.6)
+    return z0 + (z1 - z0) * u
+
+
+def _hi_layer(st, lit):
+    """Map content (states, lit states, dashed route) drawn at ZHI x panel resolution; cached per lit-set."""
+    key = ("maphi", frozenset(lit))
+    if key in G:
+        return G[key]
+    olds = [k for k in G if isinstance(k, tuple) and k[0] == "maphi"]
+    if len(olds) >= 4:
+        del G[olds[0]]
+    s = st.s
+    x0, y0, x1, y1 = [int(v * s) for v in MAPBOX]
+    Z = ZHI
+    im = Image.new("RGBA", (int((x1 - x0) * Z), int((y1 - y0) * Z)), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    H = lambda x, y: ((st.P(x, y)[0] - x0) * Z, (st.P(x, y)[1] - y0) * Z)
+    for sid, v in st.states.items():
+        on = sid in lit
+        for r in v["rings"]:
+            if len(r) > 2:
+                d.polygon([H(x, y) for x, y in r], fill=(120, 150, 60, 255) if on else (46, 92, 76, 255),
+                          outline=(170, 200, 110, 255) if on else (90, 140, 120, 255), width=max(1, int(1.5 * s * Z / 2)))
+    pts = [((a - x0) * Z, (b - y0) * Z) for a, b in st.rpts]
+    for q in range(len(pts) - 1):
+        a, b = pts[q], pts[q + 1]
+        n = max(1, int(math.hypot(b[0] - a[0], b[1] - a[1]) / (10 * s * Z / 1.6)))
+        for j in range(0, n, 2):
+            u0, u1 = j / n, min(1, (j + 1) / n)
+            d.line((a[0] + (b[0] - a[0]) * u0, a[1] + (b[1] - a[1]) * u0, a[0] + (b[0] - a[0]) * u1,
+                    a[1] + (b[1] - a[1]) * u1), fill=(230, 230, 210, 150), width=int(3 * s * Z / 1.6))
+    G[key] = im
     return im
 
 
 def _map(frame, st, t, full=False):
     s = st.s
-    frame.alpha_composite(st.mapbase)
+    x0, y0, x1, y1 = [int(v * s) for v in MAPBOX]
+    pw, ph = x1 - x0, y1 - y0
+    Z = ZHI
+    if "panel_bg" not in G:
+        bg = Image.new("RGBA", (st.W, st.H), (0, 0, 0, 0))
+        ImageDraw.Draw(bg).rounded_rectangle((x0, y0, x1, y1), radius=int(26 * s), fill=GREEN + (228,),
+                                             outline=YEL + (160,), width=int(3 * s))
+        G["panel_bg"] = bg
+        m = Image.new("L", (pw, ph), 0)
+        ImageDraw.Draw(m).rounded_rectangle((int(4 * s), int(4 * s), pw - int(4 * s), ph - int(4 * s)),
+                                            radius=int(22 * s), fill=255)
+        G["panel_mask"] = m
+    frame.alpha_composite(G["panel_bg"])
     pos, lit = st.train_at(t)
     if full:
         pos, lit = st.rcum[-1], {e[2] for e in st.events if e[2]}
-    d = ImageDraw.Draw(frame)
-    for sid in lit:
-        if sid in st.states:
-            for r in st.states[sid]["rings"]:
-                if len(r) > 2:
-                    d.polygon([st.P(x, y) for x, y in r], fill=(120, 150, 60, 255), outline=(170, 200, 110, 255))
-    # travelled path
-    pts = st.rpts
+    z = 1.0 if full else _zoom_at(st, t)
+    layer = _hi_layer(st, lit).copy()
+    d = ImageDraw.Draw(layer)
+    pts = [((a - x0) * Z, (b - y0) * Z) for a, b in st.rpts]
     path = [pts[0]]
     for q in range(len(pts) - 1):
         if st.rcum[q + 1] <= pos:
@@ -382,17 +459,40 @@ def _map(frame, st, t, full=False):
             u = (pos - st.rcum[q]) / seg if seg else 0
             path.append((pts[q][0] + (pts[q + 1][0] - pts[q][0]) * u, pts[q][1] + (pts[q + 1][1] - pts[q][1]) * u))
             break
+    lw = s * Z / max(1.0, z * 0.8)          # keep strokes a sensible on-screen size at every zoom
     if len(path) > 1:
-        d.line(path, fill=(255, 150, 0, 140), width=int(14 * s), joint="curve")
-        d.line(path, fill=YEL + (255,), width=int(6 * s), joint="curve")
+        d.line(path, fill=(255, 150, 0, 140), width=int(14 * lw), joint="curve")
+        d.line(path, fill=YEL + (255,), width=int(6 * lw), joint="curve")
+    for q in range(1, len(path) - 1):       # stations already passed
+        x, y = path[q]
+        d.ellipse((x - 5 * lw, y - 5 * lw, x + 5 * lw, y + 5 * lw), fill=WHITE + (255,), outline=BLACK + (255,), width=max(1, int(1.5 * lw)))
     for q in (0, len(pts) - 1):
         x, y = pts[q]
-        d.ellipse((x - 9 * s, y - 9 * s, x + 9 * s, y + 9 * s), fill=WHITE + (255,), outline=BLACK + (255,), width=int(3 * s))
+        d.ellipse((x - 9 * lw, y - 9 * lw, x + 9 * lw, y + 9 * lw), fill=WHITE + (255,), outline=BLACK + (255,), width=int(3 * lw))
     x, y = path[-1]
-    r = (16 + 4 * math.sin(t * 5)) * s
-    d.ellipse((x - r - 8 * s, y - r - 8 * s, x + r + 8 * s, y + r + 8 * s), fill=(255, 60, 60, 70))
-    d.ellipse((x - r, y - r, x + r, y + r), fill=RED + (255,), outline=WHITE + (255,), width=int(4 * s))
-    x0, y0 = int(MAPBOX[0] * s), int(MAPBOX[1] * s)
+    r = (16 + 4 * math.sin(t * 5)) * lw
+    for k in range(3):                       # radar rings around the train
+        ph_ = ((t * 0.9 + k / 3) % 1.0)
+        rr = r + ph_ * 46 * lw
+        d.ellipse((x - rr, y - rr, x + rr, y + rr), outline=(255, 80, 80, int(200 * (1 - ph_))), width=max(1, int(3 * lw)))
+    d.ellipse((x - r, y - r, x + r, y + r), fill=RED + (255,), outline=WHITE + (255,), width=int(4 * lw))
+    # camera: follow the train, zoom z (1 = whole India)
+    ww, wh = layer.width / z, layer.height / z
+    cx = min(max(x, ww / 2), layer.width - ww / 2)
+    cy = min(max(y, wh / 2), layer.height - wh / 2)
+    view = layer.crop((int(cx - ww / 2), int(cy - wh / 2), int(cx + ww / 2), int(cy + wh / 2))).resize((pw, ph), Image.BILINEAR)
+    frame.paste(view, (x0, y0), Image.fromarray(np.minimum(np.array(view.split()[3]), np.array(G["panel_mask"]))))
+    if z > 1.3 and not full:                 # name of the last station next to the train
+        nm = [n for tt, n in st.named if tt <= t]
+        if nm:
+            tag = G.setdefault(("mtag", nm[-1], st.W), _chip(nm[-1], 0.6 * s, fill=WHITE, fg=BLACK))
+            sx = x0 + (x - (cx - ww / 2)) * pw / ww
+            sy = y0 + (y - (cy - wh / 2)) * ph / wh
+            a = min(1.0, (z - 1.3) / 0.5)
+            tx = int(sx - tag.width - 22 * s) if sx > x0 + pw * 0.55 else int(sx + 22 * s)
+            tx = min(max(tx, x0 + int(8 * s)), x1 - tag.width - int(8 * s))
+            ty = min(max(int(sy - tag.height / 2), y0 + int(60 * s)), y1 - tag.height - int(8 * s))
+            _paste(frame, _alpha(tag, a), tx, ty)
     frame.alpha_composite(st.map_title, (x0 + int(28 * s), y0 + int(14 * s)))
     return pos
 
@@ -436,6 +536,12 @@ def _notes(frame, st, b, t):
     for t0, t1, im in b["_notes"]:
         if t0 <= t < t1:
             q = _e((t - t0) / 0.35) * (1 - _e((t - t1 + 0.35) / 0.35))
+            rv = _e((t - t0 - 0.15) / 0.8)
+            if rv < 1 and hasattr(im, "_blank"):   # chalk text is written in, left to right
+                cut = int(im.width * (0.08 + 0.92 * rv))
+                im2 = im._blank.copy()
+                im2.paste(im.crop((0, 0, cut, im.height)), (0, 0))
+                im = im2
             _paste(frame, _alpha(im, q), int(40 * s - (1 - q) * 120 * s), int(st.H * 0.84 - im.height))
 
 
@@ -554,6 +660,63 @@ def _kind_board(frame, st, b, dt):
             _pop(frame, b["_ask"], (bx + bx1) / 2 - int(30 * s), by1 - int(70 * s), dt - b["ask_at"], 0.35)
 
 
+def _gauge(frame, st, b, t):
+    """Speedometer: needle swings up to the value, digits count up (block key "gauge")."""
+    g = b.get("gauge")
+    if not g or "at" not in g:
+        return
+    dt = t - b["t"] - g["at"]
+    end = g.get("until", 1e9)
+    if dt < 0 or t - b["t"] > end:
+        return
+    s = st.s
+    R = int(200 * s)
+    key = ("gauge_dial", st.W)
+    if key not in G:
+        sz = 2 * R + int(60 * s)
+        im = Image.new("RGBA", (sz, sz), (0, 0, 0, 0))
+        d = ImageDraw.Draw(im)
+        c = sz // 2
+        d.ellipse((c - R - int(16 * s), c - R - int(16 * s), c + R + int(16 * s), c + R + int(16 * s)), fill=(122, 84, 46, 255))
+        d.ellipse((c - R, c - R, c + R, c + R), fill=BOARD + (255,))
+        f = F(26 * s, "Bold")
+        mx = g.get("max", 140)
+        for v in range(0, mx + 1, 10):
+            a = math.radians(225 - 270 * v / mx)
+            r0 = R - int((30 if v % 20 == 0 else 18) * s)
+            d.line((c + r0 * math.cos(a), c - r0 * math.sin(a), c + (R - 8 * s) * math.cos(a), c - (R - 8 * s) * math.sin(a)),
+                   fill=CHALK, width=int((4 if v % 20 == 0 else 2) * s))
+            if v % 20 == 0:
+                rt = R - int(58 * s)
+                d.text((c + rt * math.cos(a), c - rt * math.sin(a)), str(v), font=f, fill=CHALK, anchor="mm")
+        # red zone
+        d.arc((c - R + 8 * s, c - R + 8 * s, c + R - 8 * s, c + R - 8 * s), start=-45 - 270 * 20 / mx, end=-45,
+              fill=(220, 60, 50, 255), width=int(8 * s))
+        d.text((c, c + int(R * 0.78)), g.get("unit", "किमी/घंटा"), font=F(28 * s, "Bold"), fill=YEL, anchor="mm")
+        G[key] = im
+        G[("gauge_label", st.W)] = _chip(g.get("label", "औसत रफ़्तार"), 0.8 * s)
+    dial = G[key]
+    q = _e(dt / 0.4) * (1 - _e((t - b["t"] - end + 0.4) / 0.4))
+    cx, cy = int(st.W * 0.31), int(st.H * 0.45)
+    layer = dial.copy()
+    d = ImageDraw.Draw(layer)
+    c = layer.width // 2
+    mx = g.get("max", 140)
+    u = min(1.0, dt / 1.2)
+    over = 1 + 0.12 * math.sin(min(1.0, max(0.0, (dt - 1.2) / 0.8)) * math.pi) if dt > 1.2 else _e(u)
+    v = g["value"] * (over if dt > 1.2 else _e(u))
+    v += 0.8 * math.sin(t * 9) * min(1.0, max(0.0, dt - 2.0))     # needle shiver like a real train
+    a = math.radians(225 - 270 * v / mx)
+    L = R - int(36 * s)
+    d.line((c, c, c + L * math.cos(a), c - L * math.sin(a)), fill=(235, 70, 60, 255), width=int(9 * s))
+    d.ellipse((c - 20 * s, c - 20 * s, c + 20 * s, c + 20 * s), fill=YEL + (255,))
+    shown = int(round(g["value"] * _e(min(1.0, dt / 1.4))))
+    d.text((c, c + int(R * 0.47)), str(shown), font=F(78 * s, "ExtraBold"), fill=WHITE, anchor="mm")
+    _paste(frame, _alpha(layer, q), cx - c, cy - c)
+    lb = G[("gauge_label", st.W)]
+    _paste(frame, _alpha(lb, q), cx - lb.width // 2, cy - c - lb.height + int(10 * s))
+
+
 def render_frame(i):
     st, W, H, fps = G["st"], G["W"], G["H"], G["fps"]
     s = st.s
@@ -603,6 +766,7 @@ def render_frame(i):
         if dt > T - 0.3:
             _kind_board(frame, st, b, dt - max(0.0, T - 0.3))
     if kind not in ("coaches", "fare", "tips", "outro"):
+        _gauge(frame, st, b, t)
         _board(frame, st, b, t)
         _notes(frame, st, b, t)
     if T and dt < T:
@@ -657,6 +821,11 @@ def resolve(ep):
             for x in b.get(key, []):
                 if isinstance(x, dict) and "line" in x:
                     x["at"] = at(x)
+        g = b.get("gauge")
+        if g:
+            g["at"] = at(g)
+            if "until_line" in g:
+                g["until"] = at({"line": g["until_line"], "off": 0}) - 0.2
         if "ask_line" in b:
             b["ask_at"] = at({"line": b["ask_line"], "off": b.get("ask_off", 0)})
 
@@ -681,6 +850,9 @@ def main():
     clips = []
     if not args.silent:
         clips, tend = build_voice(ep, gap_line=0.0, gap_block=0.0, lead=0.1, gap_part=0.8)
+        if ep["tts"].get("max_pause"):
+            from .longform import compress_pauses
+            clips, tend = compress_pauses(ep, clips, tend, maxp=ep["tts"]["max_pause"])
     else:
         t = 0.15
         for b in ep["blocks"]:

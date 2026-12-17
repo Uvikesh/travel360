@@ -348,13 +348,21 @@ def narrate(ep):
     x = _cut_end_burst(x)
     if tts.get("strip_spoken_style", True):
         x = _strip_spoken_prefix_checked(x, raw)
+    # "drop_spans": [[a, b], ...] seconds of the take to remove (e.g. the model read a passage twice)
+    tsrc = raw
+    if tts.get("drop_spans"):
+        for a, b in sorted(tts["drop_spans"], reverse=True):
+            x = np.concatenate([x[: int(a * SR)], x[int(b * SR):]])
+        tag = hashlib.sha1(str(tts["drop_spans"]).encode()).hexdigest()[:6]
+        tsrc = raw.replace(".npy", f"_d{tag}.npy")
+        key = key + "d" + tag
     # reference timing from the edge-tts voice (cached, free) -> where each line should end + word positions
     from . import tts as edge
     take_refs = [edge.synth(t, "hi-IN-MadhurNeural", "+22%") for t in take_texts]
     parts = None
     if tts.get("align", "transcript") == "transcript":
         try:
-            parts = _split_by_transcript(x, take_texts, raw)
+            parts = _split_by_transcript(x, take_texts, tsrc)
         except Exception as e:  # fall back to the pause-based DP split
             print("  transcript alignment failed, using pause DP:", e)
     if parts is None:
