@@ -535,7 +535,7 @@ def _panel(frame, st, b, t, pl, dt, alpha):
     Z = st.MZ
     px, py = st.MP(*geo.project(pl["lon"], pl["lat"]))
     z = 1.0 + 2.0 * _e((dt - 2.6) / 1.8)
-    z *= 1.0 + 0.03 * math.sin(t * 0.5)
+    z = max(1.0, z * (1.0 + 0.03 * math.sin(t * 0.5)))
     ww, wh = lay.width / (z), lay.height / (z)
     cx = min(max(px, ww / 2), lay.width - ww / 2)
     cy = min(max(py, wh / 2), lay.height - wh / 2)
@@ -967,6 +967,8 @@ def resolve(ep):
             for key in ("alt", "snow", "total"):
                 if f"{key}_line" in pl:
                     pl[f"{key}_at"] = at({"line": pl[f"{key}_line"], "off": pl.get(f"{key}_off", 0)})
+            if pl.get("bill") and "total_at" in pl:     # the total never comes before the last bill line
+                pl["total_at"] = max(pl["total_at"], max(x.get("at", 0) for x in pl["bill"]) + 0.9)
             if pl.get("alt2") and "line" in pl["alt2"]:
                 pl["alt2"]["at"] = at(pl["alt2"])
 
