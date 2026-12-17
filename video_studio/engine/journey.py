@@ -283,6 +283,7 @@ class Journey:
         for q, x in enumerate(ns):
             t = b["t"] + x.get("at", 0)
             t1 = b["t"] + ns[q + 1].get("at", 0) - 0.2 if q + 1 < len(ns) else b["t1"]
+            t1 = min(t1, t + x.get("dur", 10.0))
             b["_notes"].append((t, t1, _chalk_note(x.get("head", "सफ़र का फ़ैक्ट"), x["text"], s)))
         if b.get("chapter_no"):
             b["_ticket"] = _ticket(b["chapter_no"], b["chapter_title"], self.n_ch, s)
