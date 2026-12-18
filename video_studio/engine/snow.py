@@ -248,12 +248,12 @@ def _bill_img(bill, total, s, upto, typed, stamp_u, show_total):
         d.line((12 + int(24 * s), yy, 12 + w - int(24 * s), yy), fill=INK, width=max(2, int(3 * s)))
         d.line((12 + int(24 * s), yy + int(8 * s), 12 + w - int(24 * s), yy + int(8 * s)), fill=INK, width=max(1, int(2 * s)))
         d.text((12 + int(28 * s), yy + int(56 * s)), "कुल", font=ft, fill=INK, anchor="lm")
-        d.text((12 + w - int(28 * s), yy + int(56 * s)), "≈ ₹" + _rs(total), font=ft, fill=RED, anchor="rm")
+        d.text((12 + w - int(28 * s), yy + int(56 * s)), "₹" + _rs(total), font=ft, fill=RED, anchor="rm")
         if stamp_u > 0:
             st_im = G.get(("stamp", s))
             if st_im is None:
-                fs = F(46 * s)
-                sw, shh = int(250 * s), int(84 * s)
+                fs = F(36 * s)
+                sw, shh = int(190 * s), int(66 * s)
                 st_im = Image.new("RGBA", (sw, shh), (0, 0, 0, 0))
                 sd = ImageDraw.Draw(st_im)
                 sd.rounded_rectangle((3, 3, sw - 4, shh - 4), radius=int(12 * s), outline=RED + (230,), width=int(6 * s))
@@ -263,7 +263,7 @@ def _bill_img(bill, total, s, upto, typed, stamp_u, show_total):
             z = 1.0 + 0.7 * (1 - _e(stamp_u / 0.25))
             sti = st_im.resize((int(st_im.width * z), int(st_im.height * z)), Image.BILINEAR)
             sti = _alpha(sti, min(1.0, stamp_u / 0.12))
-            _paste(im, sti, int(12 + w * 0.52 - sti.width / 2), int(yy - int(70 * s) - sti.height / 2 + int(10 * s)))
+            _paste(im, sti, int(12 + w * 0.43 - sti.width / 2), int(yy + int(58 * s) - sti.height / 2))
     return im
 
 
@@ -967,8 +967,21 @@ def resolve(ep):
             for key in ("alt", "snow", "total"):
                 if f"{key}_line" in pl:
                     pl[f"{key}_at"] = at({"line": pl[f"{key}_line"], "off": pl.get(f"{key}_off", 0)})
+            nb = ep["blocks"][ep["blocks"].index(b) + 1] if b is not ep["blocks"][-1] else None
+            dur = (nb["t"] - b["t"]) if nb else 99.0
+            for key in ("bill", "route"):         # offsets written for a slower read: squeeze them into the block
+                xs = [x for x in pl.get(key, []) if "at" in x]
+                lim = dur - (2.2 if key == "bill" else 3.0)
+                if xs and max(x["at"] for x in xs) > lim:
+                    a0 = min(x["at"] for x in xs if x["at"] > lim - 6) if key == "bill" else xs[0]["at"]
+                    a0 = min(a0, lim - 1.0)
+                    mx = max(x["at"] for x in xs)
+                    for x in xs:
+                        if x["at"] > a0:
+                            x["at"] = a0 + (x["at"] - a0) * (lim - a0) / max(0.01, mx - a0)
             if pl.get("bill") and "total_at" in pl:     # the total never comes before the last bill line
                 pl["total_at"] = max(pl["total_at"], max(x.get("at", 0) for x in pl["bill"]) + 0.9)
+                pl["total_at"] = min(pl["total_at"], dur - 1.0)
             if pl.get("alt2") and "line" in pl["alt2"]:
                 pl["alt2"]["at"] = at(pl["alt2"])
 
