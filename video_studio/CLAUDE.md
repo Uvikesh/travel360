@@ -125,3 +125,4 @@ is weak, change the stop/item. `engine.story` also applies a gentle colour grade
   the FINAL mp4; every chunk must score ≥ 8 and have no clipped words.
 - **Animation:** something must move on screen at all times: a camera that zooms or follows (map zoom), push/slide
   photo transitions, write-on text, animated meters/gauges/counters, particles. A still photo with a static card is not enough.
+- **Hali is a FEMALE voice: write every first-person line in the feminine form** (बताऊँगी, दिखाऊँगी, गई थी, चाहती हूँ — never बताऊँगा/गया था). The owner noticed "लड़की की आवाज़, स्क्रिप्ट लड़के की" (2026-12-19). Grep the script for ऊँगा/ूँगा/गया हूँ/रहा हूँ before voicing.
