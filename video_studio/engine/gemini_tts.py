@@ -361,11 +361,16 @@ def narrate(ep):
     take_refs = [edge.synth(t, "hi-IN-MadhurNeural", "+22%") for t in take_texts]
     parts = None
     if tts.get("align", "transcript") == "transcript":
-        try:
-            parts = _split_by_transcript(x, take_texts, tsrc)
-        except Exception as e:  # fall back to the pause-based DP split
-            print("  transcript alignment failed, using pause DP:", e)
+        for attempt in range(3):     # a malformed JSON answer happens now and then: ask again before falling back
+            try:
+                parts = _split_by_transcript(x, take_texts, tsrc)
+                break
+            except Exception as e:
+                print(f"  transcript alignment failed (try {attempt + 1}/3):", e)
+                time.sleep(8)
+    split_tag = "t" if parts is not None else "p"     # cached line files must not mix split methods
     if parts is None:
+        print("  using pause DP split")
         parts = _split(x, [r[1] for r in take_refs])
     # manual fix for a cut in the wrong place: {"line index": seconds} moves the START of that line later (+)
     # or earlier (-); the audio moves to/from the previous line
@@ -417,7 +422,7 @@ def narrate(ep):
         p = p if cont else (_trim(p, 0.006) if tts.get("continuous") else _trim(p))
         if tts.get("continuous") and patched:
             p = np.concatenate([np.zeros(int(0.12 * SR), np.float32), p, np.zeros(int(0.35 * SR), np.float32)])
-        wav = os.path.join(CACHE, f"gemini_{key}_{i:02d}_{'c' if cont else ''}{hashlib.sha1((t + str(i in tts.get('drop_tail', [])) + str((tts.get('shift_cut') or {}).get(str(i))) + str((tts.get('shift_cut') or {}).get(str(i + 1)))).encode()).hexdigest()[:6]}.wav")
+        wav = os.path.join(CACHE, f"gemini_{key}_{i:02d}_{split_tag}{'c' if cont else ''}{hashlib.sha1((t + str(i in tts.get('drop_tail', [])) + str((tts.get('shift_cut') or {}).get(str(i))) + str((tts.get('shift_cut') or {}).get(str(i + 1)))).encode()).hexdigest()[:6]}.wav")
         if not os.path.exists(wav):
             subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-",
                             "-ar", "48000", wav], input=p.astype(np.float32).tobytes(), check=True)

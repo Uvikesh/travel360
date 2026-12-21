@@ -16,6 +16,7 @@
   "max_pause": 0.45
  },
  "tail": 8,
+ "voice_fx": "highpass=f=70,lowpass=f=15000,equalizer=f=180:t=q:w=1.0:g=2.5,equalizer=f=3200:t=q:w=1.2:g=3,equalizer=f=7500:t=q:w=2:g=-2,acompressor=threshold=-20dB:ratio=3.5:attack=4:release=90:makeup=3,asoftclip=type=tanh:threshold=0.9",
  "music_gain_db": -24,
  "bpm": 96,
  "music_seed": 41,

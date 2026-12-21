@@ -126,3 +126,8 @@ is weak, change the stop/item. `engine.story` also applies a gentle colour grade
 - **Animation:** something must move on screen at all times: a camera that zooms or follows (map zoom), push/slide
   photo transitions, write-on text, animated meters/gauges/counters, particles. A still photo with a static card is not enough.
 - **Hali is a FEMALE voice: write every first-person line in the feminine form** (बताऊँगी, दिखाऊँगी, गई थी, चाहती हूँ — never बताऊँगा/गया था). The owner noticed "लड़की की आवाज़, स्क्रिप्ट लड़के की" (2026-12-19). Grep the script for ऊँगा/ूँगा/गया हूँ/रहा हूँ before voicing.
+- **No double voice (owner: "बीच बीच में डबल वॉइस", 2026-12-21).** Cause: a failed transcript alignment fell back to the
+  pause split and those wrong line cuts stayed cached, so two lines played on top of each other. Fixed in gemini_tts
+  (3 retries, split method in the cache name). Before EVERY render run `python3 -m engine.voicecheck episodes/<ep>.json`
+  (must say "none"), and in the final QC also ask "do two voices ever overlap or echo?" on each 70 s chunk.
+  Long videos use `voice_fx` without `aecho`.
