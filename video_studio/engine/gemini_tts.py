@@ -164,7 +164,7 @@ def _split_by_transcript(x, texts, cache_path):
             "generationConfig": {"responseMimeType": "application/json"}}
         d = _ask(body)
         json.dump(json.loads(d["candidates"][0]["content"]["parts"][0]["text"]), open(meta, "w"), ensure_ascii=False)
-    phrases = json.load(open(meta))["phrases"]
+    phrases = [p for p in json.load(open(meta))["phrases"] if isinstance(p, dict) and "text" in p and "start" in p]
     dur = len(x) / SR
     # Gemini sometimes writes times as "m.sss" (0.057 = 0:05.7, 1.083 = 1:08.3), for the whole list or only
     # after the first minute -> repair to seconds
@@ -195,12 +195,19 @@ def _split_by_transcript(x, texts, cache_path):
         p["start"] = cand
         prev = cand
     NUM = {"एक": "1", "दो": "2", "तीन": "3", "चार": "4", "पांच": "5", "पाँच": "5", "दस": "10", "बीस": "20",
-           "तीस": "30", "अट्ठाईस": "28", "छत्तीस": "36", "चौबीस": "24", "बारह": "12", "आठ": "8"}
+           "तीस": "30", "अट्ठाईस": "28", "छत्तीस": "36", "चौबीस": "24", "बारह": "12", "आठ": "8",
+           "छह": "6", "छः": "6", "सात": "7", "नौ": "9", "ग्यारह": "11", "तेरह": "13", "चौदह": "14", "पंद्रह": "15",
+           "सोलह": "16", "सत्रह": "17", "अठारह": "18", "उन्नीस": "19", "इक्कीस": "21", "बाईस": "22", "पच्चीस": "25",
+           "छब्बीस": "26", "सत्ताईस": "27", "पैंतीस": "35", "चालीस": "40", "छियालीस": "46", "पचास": "50",
+           "साठ": "60", "बहत्तर": "72", "सौ": "100", "हज़ार": "1000", "हजार": "1000"}
 
     def norm(t):
         t = " ".join(NUM.get(w.strip("।,!?"), w) for w in t.split())
         return re.sub(r"[^\u0900-\u097F\w]", "", t.replace("ँ", "ं").replace("़", ""))
-    starts, k = [0.0], 0
+    starts, k, kpos = [0.0], 0, 0
+
+    def p_end(i):
+        return float(phrases[i + 1]["start"]) if i + 1 < len(phrases) else dur
     for t in texts[1:]:
         head = norm(" ".join(t.split()[:3]))
         best, score = None, 0.0
@@ -211,10 +218,25 @@ def _split_by_transcript(x, texts, cache_path):
                 best, score = idx, sc
             if sc > 0.85:
                 break
-        if best is None or score < 0.5:
+        if best is not None and score >= 0.5:
+            k, kpos = best, 0
+            starts.append(float(phrases[best]["start"]))
+            continue
+        # the transcript may merge several short lines into one phrase: look for the line's opening words
+        # INSIDE a phrase (from the current one on) and estimate its time from the character position
+        found = None
+        key = head[: max(6, len(head) - 2)]
+        for idx in range(k, min(len(phrases), k + 4)):
+            P = norm(phrases[idx]["text"])
+            pos = P.find(key, kpos + 1 if idx == k else 1)
+            if pos > 0:
+                a0 = float(phrases[idx]["start"])
+                found = (idx, pos, a0 + (p_end(idx) - a0) * pos / max(1, len(P)))
+                break
+        if found is None:
             raise ValueError(f"line not found in transcript: {t[:30]} ({score:.2f})")
-        k = best
-        starts.append(float(phrases[best]["start"]))
+        k, kpos = found[0], found[1]
+        starts.append(found[2])
     if any(b <= a for a, b in zip(starts, starts[1:])) or starts[-1] >= dur:
         raise ValueError(f"bad alignment {starts}")
     runs, first, last = _silences(x)
@@ -367,6 +389,9 @@ def narrate(ep):
                 break
             except Exception as e:
                 print(f"  transcript alignment failed (try {attempt + 1}/3):", e)
+                bad = tsrc.replace(".npy", "_transcript.json")
+                if os.path.exists(bad):      # never re-use a transcript that failed: ask again
+                    os.remove(bad)
                 time.sleep(8)
     split_tag = "t" if parts is not None else "p"     # cached line files must not mix split methods
     if parts is None:
