@@ -201,15 +201,24 @@ def _split_by_transcript(x, texts, cache_path):
            "छब्बीस": "26", "सत्ताईस": "27", "पैंतीस": "35", "चालीस": "40", "छियालीस": "46", "पचास": "50",
            "साठ": "60", "बहत्तर": "72", "सौ": "100", "हज़ार": "1000", "हजार": "1000"}
 
+    NUMW = {"निन्यानवे", "तिरेपन", "तैंतीस", "तैंतालीस", "चौंतीस", "पचासी", "छप्पन", "उनसठ", "अड़तालीस", "बत्तीस", "तेईस",
+            "दशमलव", "करोड़", "लाख"}
     def norm(t):
-        t = " ".join(NUM.get(w.strip("।,!?"), w) for w in t.split())
+        # numbers are compared without their digits/number words: the transcript writes "1999" for
+        # "उन्नीस सौ निन्यानवे", and the NUM map can never list every number word
+        t = " ".join(w for w in t.split() if not is_num(w))
+        t = re.sub(r"\d", "", t)
         return re.sub(r"[^\u0900-\u097F\w]", "", t.replace("ँ", "ं").replace("़", ""))
+
+    def is_num(w):
+        w = w.strip("।,!?")
+        return w in NUM or w in NUMW or bool(re.match(r"^[\d.,:]+$", w))
     starts, k, kpos = [0.0], 0, 0
 
     def p_end(i):
         return float(phrases[i + 1]["start"]) if i + 1 < len(phrases) else dur
     for t in texts[1:]:
-        head = norm(" ".join(t.split()[:3]))
+        head = norm(" ".join([w for w in t.split() if not is_num(w)][:3]))
         best, score = None, 0.0
         for idx in range(k + 1, len(phrases)):
             p = norm(phrases[idx]["text"])[: len(head) + 4]
@@ -226,6 +235,8 @@ def _split_by_transcript(x, texts, cache_path):
         # INSIDE a phrase (from the current one on) and estimate its time from the character position
         found = None
         key = head[: max(6, len(head) - 2)]
+        if len(key) < 6:
+            raise ValueError(f"line opening too short to find: {t[:30]}")
         for idx in range(k, min(len(phrases), k + 4)):
             P = norm(phrases[idx]["text"])
             pos = P.find(key, kpos + 1 if idx == k else 1)
@@ -237,7 +248,7 @@ def _split_by_transcript(x, texts, cache_path):
             raise ValueError(f"line not found in transcript: {t[:30]} ({score:.2f})")
         k, kpos = found[0], found[1]
         starts.append(found[2])
-    if any(b <= a for a, b in zip(starts, starts[1:])) or starts[-1] >= dur:
+    if any(b - a < 0.6 for a, b in zip(starts, starts[1:])) or starts[-1] >= dur:
         raise ValueError(f"bad alignment {starts}")
     runs, first, last = _silences(x)
     cuts = [max(0, first - int(0.05 * SR))]
