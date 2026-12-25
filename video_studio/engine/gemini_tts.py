@@ -159,11 +159,21 @@ def _split_by_transcript(x, texts, cache_path):
         body = {"contents": [{"parts": [
             {"inlineData": {"mimeType": "audio/mp3", "data": base64.b64encode(mp3).decode()}},
             {"text": "Transcribe this Hindi audio in Devanagari as short phrases (split at every comma, pause and "
-                     "sentence end). Answer only JSON: {\"phrases\": [{\"start\": seconds_with_2_decimals, "
+                     "sentence end). The speaker reads (roughly) this script, so spell names as it does: "
+                     + " ".join(texts) + "\nAnswer only JSON: {\"phrases\": [{\"start\": seconds_with_2_decimals, "
                      "\"text\": \"...\"}, ...]}"}]}],
             "generationConfig": {"responseMimeType": "application/json"}}
         d = _ask(body)
-        json.dump(json.loads(d["candidates"][0]["content"]["parts"][0]["text"]), open(meta, "w"), ensure_ascii=False)
+        raw_txt = d["candidates"][0]["content"]["parts"][0]["text"]
+        try:
+            ans = json.loads(raw_txt)
+        except ValueError:
+            # malformed JSON (an unescaped quote, a cut-off tail): pull the phrases out one by one
+            ans = {"phrases": [{"start": float(m.group(1)), "text": m.group(2)} for m in
+                               re.finditer(r'"start"\s*:\s*"?([\d.]+)"?\s*,\s*"text"\s*:\s*"(.*?)"\s*}', raw_txt)]}
+            if len(ans["phrases"]) < max(3, len(texts) // 2):
+                raise
+        json.dump(ans, open(meta, "w"), ensure_ascii=False)
     phrases = [p for p in json.load(open(meta))["phrases"] if isinstance(p, dict) and "text" in p and "start" in p]
     dur = len(x) / SR
     # Gemini sometimes writes times as "m.sss" (0.057 = 0:05.7, 1.083 = 1:08.3), for the whole list or only
