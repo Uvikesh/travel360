@@ -202,7 +202,7 @@ def _split_by_transcript(x, texts, cache_path):
            "साठ": "60", "बहत्तर": "72", "सौ": "100", "हज़ार": "1000", "हजार": "1000"}
 
     NUMW = {"निन्यानवे", "तिरेपन", "तैंतीस", "तैंतालीस", "चौंतीस", "पचासी", "छप्पन", "उनसठ", "अड़तालीस", "बत्तीस", "तेईस",
-            "दशमलव", "करोड़", "लाख"}
+            "दशमलव", "करोड़", "लाख", "अट्ठानवे", "अस्सी", "नब्बे", "साढ़े", "सौ", "हज़ार", "बत्तीस"}
     def norm(t):
         # numbers are compared without their digits/number words: the transcript writes "1999" for
         # "उन्नीस सौ निन्यानवे", and the NUM map can never list every number word
